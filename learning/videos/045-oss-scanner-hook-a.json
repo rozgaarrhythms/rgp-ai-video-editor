@@ -1,0 +1,55 @@
+{
+ "id": "045-oss-scanner-hook-a",
+ "type": 7,
+ "brand": "RR",
+ "date": "2026-10-26",
+ "runtime_s": 39.57,
+ "source": {
+  "clips": 1,
+  "resolution": "1920x1080 24 fps (Flow FINAL_1080p)",
+  "orientation": "landscape",
+  "room": "NYC street walk, selfie",
+  "audio": "voice -19.3 LUFS"
+ },
+ "settings": {
+  "master": "1080x1920",
+  "style": "Type 7 dark, street kept, wide/off only",
+  "silence_trim": "46.04 s to 35.96 s",
+  "music": "bg-music.mp3 pre-gain -7.2 dB; bed 10.0 LU under voice",
+  "mix_lufs": -20.1,
+  "graphic_font": "Plus Jakarta Sans",
+  "captions": "Type 5 locked, reflowed to 22 chars"
+ },
+ "decisions": [
+  {
+   "question": "square/Lower and pip",
+   "measured": "kit Lower spans x 96-984, crosses 887 below 860",
+   "chose": "wide and off only; email and CTA live in the wide band"
+  },
+  {
+   "question": "'almost 200 projects'",
+   "measured": "GitHub API 26 Oct: 184 folders under projects/",
+   "chose": "counter shows 184 · 26 Oct; recount on post day"
+  },
+  {
+   "question": "'email you the fix'",
+   "measured": "README: proposed patch where available",
+   "chose": "email beat flags WHERE AVAILABLE"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "frame 0 black on every Type 7 talking-head reel",
+   "fix": "speaker.tsx: no fade-in at film start, only after an off beat; hook windows at=-0.4"
+  },
+  {
+   "problem": "kit captions up to 30 chars cross x 887 at y 1432",
+   "fix": "CAPS reflowed to 22 chars after emit"
+  },
+  {
+   "problem": "1.1 s of street noise before the first word survived the silence trim",
+   "fix": "edl keep[0] starts at 1.0 s"
+  }
+ ],
+ "verdict": "pending"
+}

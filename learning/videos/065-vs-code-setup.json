@@ -1,0 +1,58 @@
+{
+ "type": "9 walk and talk (tools/walk/build.py)",
+ "date": "2026-11-13",
+ "source": {
+  "clips": 8,
+  "resolution": "3840x2160 HEVC 60 fps, iPhone, rotation 90, bt709 SDR",
+  "orientation": "portrait selfie, handheld, walking outdoors under trees",
+  "room": "street, bright sky and leaves, maroon printed tee, backpack, clip mic in hand",
+  "audio": "clip mic, gain per clip -1.9 to +2.5 dB to reach -17 LUFS"
+ },
+ "verdict": "awaiting Manvendra",
+ "id": "065-vs-code-setup",
+ "runtime_s": 193.4,
+ "settings": {
+  "master": "1080x1920, base joined at 1296x2304",
+  "takes": "8 of 8 clips, reordered 0059, 0058, 0063, 0060, 0061, 0062, 0065, 0066; 5 hand cuts; 64 pieces; 233 s raw to 189.8 s",
+  "exposure": "per-clip gamma to face luma 118 (0.92 to 1.03)",
+  "music": "bg-music.mp3, bed 12.0 LU under voice",
+  "cues": "173 in 190 s, levels baked per sound class",
+  "mix_lufs": -15.5,
+  "graphic_font": "Plus Jakarta Sans",
+  "inserts": "20 cards, 3 proofs, 3 memes, ident, 3 pins"
+ },
+ "decisions": [
+  {
+   "question": "Clip order",
+   "measured": "0058 opens 'It's a free code editor' with no subject; 0059 ends 'and this allows that'",
+   "chose": "0059 then 0058; install steps (0063) before the panel tour (0060 to 0062) though shot after it"
+  },
+  {
+   "question": "Flubs inside a clip",
+   "measured": "'how how how', a repeated 'inside your computer', a tangled tail, a doubled sign-off, an opener with no subject",
+   "chose": "new walk.json 'cut' ranges, each edge set at the 20 ms RMS floor, words inside dropped from the transcript"
+  },
+  {
+   "question": "How to draw a 32 s tour of three panels",
+   "measured": "one card that long outlives a thought",
+   "chose": "one shared Editor component in four cards (left, centre, right, all) with him between them"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Proof pages captured dark",
+   "cause": "OpenAI and Claude docs default to a dark theme in headless Chrome; the selection sweep inverts wrongly on dark",
+   "fix": "proof.py forces preferredColorScheme light"
+  },
+  {
+   "problem": "VS Code FAQ captured blank",
+   "cause": "the text fragment breaks that page in headless Chrome",
+   "fix": "tools/walk/proof_dom.py: Playwright, scroll to the element id, measure the quote with a DOM Range"
+  },
+  {
+   "problem": "Words from cut ranges reappeared clamped to piece edges",
+   "cause": "transcribe carried every clip word through the EDL",
+   "fix": "transcribe skips words whose midpoint is in a cut range"
+  }
+ ]
+}

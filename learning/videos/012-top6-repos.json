@@ -1,0 +1,87 @@
+{
+    "id": "012-top6-repos",
+    "type": 7,
+    "brand": "RR",
+    "date": "2026-09-25",
+    "runtime_s": 72.767,
+    "source": {
+        "clips": 7,
+        "resolution": "1920x1080",
+        "orientation": "landscape",
+        "camera": "seven generated 10s takes, hard cuts at exactly 10, 20 ... 60, 69.97",
+        "room": "New York street, different spot per take",
+        "framing": "Apple Vision per second: face cx 823-1032 (median 945), eyeline 296-396 (~345)",
+        "audio": "untouched, -16.6 LUFS",
+        "note": "visual research pack was keyed to an 80s cut (FINAL_1080p.mp4); retimed from a fresh whisper pass"
+    },
+    "settings": {
+        "master": "1080x1920",
+        "beats": 28,
+        "beat_mean_s": 2.6,
+        "speaker_modes": [
+            "off",
+            "wide",
+            "hero",
+            "pip"
+        ],
+        "morph_s": 0.4,
+        "caption_px": 31,
+        "caption_max_chars": 34,
+        "label_px": "22-24",
+        "rank_px": 170,
+        "music_bed_db": -18,
+        "mix_lufs": -16.5,
+        "proof_assets": 14,
+        "sfx_cues": 0
+    },
+    "decisions": [
+        {
+            "question": "cut him out or keep the street",
+            "measured": "busy real street in every take",
+            "chose": "keep the room: carded and hero frames only, no matte",
+            "why": "keep-the-room rule; the street is the set"
+        },
+        {
+            "question": "one crop or per-take crops",
+            "measured": "face cx varies 209px across 73 samples, no systematic per-take jump",
+            "chose": "one measured face point (945, 345)",
+            "why": "per-take crops would jump at every 10s cut for no gain"
+        },
+        {
+            "question": "which research assets",
+            "measured": "opened every clip and page; ledger rights column",
+            "chose": "official pages and clips only (z.ai, HF, GitHub, PrismML, AWS, Unsloth, NVIDIA, ARTEMIS README); ARTEMIS logs beat drawn in code",
+            "why": "third-party YouTube cuts need credit; GLM motion card said 254B against a verified 320B; Bonsai spec clip carried a stranger's face-cam"
+        },
+        {
+            "question": "how to handle the unsourced claims",
+            "measured": "brief: 'world's fastest' unsourced, 200 tok/s is FlashX API",
+            "chose": "no 'fastest' on screen; amber FLASHX API tag on the speed readout",
+            "why": "same honesty move as Jev 2's vendor-benchmark frame"
+        },
+        {
+            "question": "list structure",
+            "measured": "six items, ~10s each",
+            "chose": "RankSlam per item plus a persistent six-cell rank rail",
+            "why": "in a countdown the rank is what the viewer tracks"
+        }
+    ],
+    "problems": [
+        {
+            "what": "caption split 'No.' from its number",
+            "cause": "treated 'No.' as a sentence end",
+            "fix": "exempt 'No.' from sentence and pause breaks"
+        },
+        {
+            "what": "name fixes missed across line breaks and punctuation",
+            "cause": "FIX applied to finished lines",
+            "fix": "apply FIX at word level before measuring, matching through trailing punctuation"
+        },
+        {
+            "what": "hook chips sat on the caption line",
+            "cause": "layout drawn to 1400 against a caption at 1428",
+            "fix": "keep scene content above y 1390 in off beats"
+        }
+    ],
+    "verdict": "pending Manvendra's review"
+}

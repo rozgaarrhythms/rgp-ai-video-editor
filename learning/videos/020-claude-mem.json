@@ -1,0 +1,94 @@
+{
+  "id": "020-claude-mem",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-06",
+  "runtime_s": 23.633,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p), talking head only",
+    "orientation": "landscape",
+    "camera": "24 fps, 20.04 s, one hard cut at 10.042 s (take change)",
+    "room": "Manvendra's pink set, sticky notes, desk, lamp, plant",
+    "framing": "Apple Vision at 4 fps: face width ~245 px (shot 1), ~275 px (shot 2)",
+    "audio": "voice only; AAC packs 64 ms of shot 1's tail into 16 ms of timeline at the cut",
+    "note": "Gemini sparkle mark bottom right (~1740, 900 master px); no b-roll, proof is dark-mode Playwright captures of the repo, docs and site"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 9,
+    "beat_mean_s": 2.23,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "reframe": "Type 7 Speaker, per-shot face track (cuts [0, 10.0417])",
+    "caption_px": 54,
+    "caption_max_chars": 30,
+    "caption_split": "balanced, fewest lines, commas preferred",
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical 108 frames",
+    "sfx_cues": 0,
+    "mix_lufs": -16.4,
+    "graphic_font": "Plus Jakarta Sans",
+    "mux": "ffmpeg AAC from mix.wav onto stream-copied Remotion picture",
+    "voice_extract": "aresample=async=1:min_hard_comp=0.001:first_pts=0 (timestamp placement)"
+  },
+  "decisions": [
+    {
+      "question": "Manvendra: 'similar to apple edit video, use dark mode'",
+      "measured": "Apple V1 (dark) approved; V2/V3-light were the light experiments",
+      "chose": "Type 5 on Apple V1's dark stage and code path, composition ClaudeMem",
+      "why": "same grammar Manvendra approved, dark as asked"
+    },
+    {
+      "question": "no script in the Content Repository",
+      "measured": "whisper small read is clean apart from 'Clot' for Claude",
+      "chose": "transcript is the script; every claim checked against the GitHub API and repo tree",
+      "why": "96,560 stars, Apache-2.0, .codex-plugin + claude-mem-cursor, npx claude-mem install all confirmed"
+    },
+    {
+      "question": "what carries 'records / compresses / remembers'",
+      "measured": "claude-mem.ai's own example is a retry-loop fix with observation #142",
+      "chose": "one retry-loop session runs through 01, 02 and 03 as mechanisms, the site card as proof",
+      "why": "the motion tells the product's own story instead of an invented one"
+    },
+    {
+      "question": "greedy captions orphaned 'GitHub.'",
+      "measured": "'and it got 96,000 stars on' / 'GitHub.'",
+      "chose": "balanced splitter, 30-char lines, comma bonus",
+      "why": "even lines, no orphans; 30 chars of Helvetica Bold 54 is ~900 px inside the 1008 card"
+    },
+    {
+      "question": "AI-generation sparkle mark in frame",
+      "measured": "visible only in wide crops",
+      "chose": "left untouched, flagged",
+      "why": "a provenance mark is not ours to mask"
+    }
+  ],
+  "problems": [
+    {
+      "what": "voice after the 10.04 cut was 48 ms late against the source",
+      "cause": "render's AAC has 3 packets (64 ms) in ~16 ms of timeline at the cut; a straight decode keeps them all",
+      "fix": "extract the voice with aresample async (timestamp placement), shift word timings after the cut by 48 ms; verified 0 ms on both sides"
+    },
+    {
+      "what": "No. 01 label ran under the proof window",
+      "cause": "'RECORDS EVERYTHING' at mono 34 is ~470 px wide against a window at x 520",
+      "fix": "'RECORDS IT ALL', window to x 560"
+    },
+    {
+      "what": "stars beat lower half empty for ~1.3 s",
+      "cause": "counter and chart keyed to '96,000' and 'stars'",
+      "fix": "counter frame and chart window arrive on 'fixes', curve draws from '96,000'"
+    },
+    {
+      "what": "Python had no Playwright",
+      "cause": "not installed for python3",
+      "fix": "npx playwright screenshot --channel chrome --color-scheme dark (tools/capture.sh)"
+    }
+  ],
+  "verdict": "pending: V1 awaiting Manvendra's review"
+}

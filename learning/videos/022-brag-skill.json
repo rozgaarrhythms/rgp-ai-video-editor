@@ -1,0 +1,80 @@
+{
+  "id": "022-brag-skill",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-06",
+  "runtime_s": 23.633,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 20.04 s, cuts at 7.25 and 10.042",
+    "room": "Manvendra's pink set",
+    "framing": "Apple Vision 4 fps, face ~245-280 px",
+    "audio": "AAC packs 64 ms into 16 ms at the 10 s chunk join",
+    "note": "Gemini sparkle mark; proof is the latent-spaces/brag repo plus /brag's own example videos"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 9,
+    "beat_mean_s": 2.23,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "style": "print on beige graph paper (src/Print/, lifted from 011 V3-light)",
+    "him": "halftone mono for the hook only, colour after",
+    "caption_px": 54,
+    "caption_max_chars": 30,
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical outside the paper",
+    "mix_lufs": -16.7,
+    "graphic_font": "Plus Jakarta Sans",
+    "voice_extract": "aresample=async=1 (timestamp placement)"
+  },
+  "decisions": [
+    {
+      "question": "Manvendra: 'edit the two videos in the beige background style'",
+      "measured": "the only beige build is 011 V3-light (#EFEADD paper, ink + #CF2029)",
+      "chose": "lift light/print.tsx into a shared src/Print/ kit + PrintFilm shell; Apple's copy frozen",
+      "why": "two more films in the style means it is a kit now, as the light-print memory said it would be"
+    },
+    {
+      "question": "what proves 'it renders a launch video'",
+      "measured": "the repo ships /brag's own outputs (examples/*/brag.mp4, docs/assets/brag-about-brag.mp4, brag-slim)",
+      "chose": "play them in colour inside ink clippings; storyboard frames are horse-tinder stills in ink that turn into the colour clip",
+      "why": "colour rationed to the thing being bragged about, like Apple's lens"
+    },
+    {
+      "question": "whisper hears 'Bragg'",
+      "measured": "every instance",
+      "chose": "FIX to /brag and BRAG for the trigger",
+      "why": "the product is /brag"
+    }
+  ],
+  "problems": [
+    {
+      "what": "print kit imports were one level too deep after the move",
+      "cause": "copied from AppleDesign/light/",
+      "fix": "../Type7/ in src/Print/print.tsx"
+    },
+    {
+      "what": "WORRIED? stamp sat on DESIGNERS",
+      "cause": "112 px type is ~615 px wide",
+      "fix": "stamp to x 700 under the line"
+    },
+    {
+      "what": "EVERY FRAME, ITSELF wrapped to two lines",
+      "cause": "inline-block stamp in a 440 px column",
+      "fix": "nowrap, 30 px"
+    },
+    {
+      "what": "grain texture printed over his talking head (Manvendra's V1 note)",
+      "cause": "PaperStage drew grain.png multiplied AFTER its children",
+      "fix": "grain drawn on the paper, before the children (src/Print/print.tsx); V2"
+    }
+  ],
+  "verdict": "V1: Manvendra flagged grain over his face; V2 with grain behind him, awaiting review"
+}

@@ -1,0 +1,191 @@
+{
+  "system": "Motion Edit 1 — Editorial Card Split Reel",
+  "version": "1.0",
+  "renderer": "Remotion 4.x (React)",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "aspect": "9:16" },
+
+  "safe_zone": {
+    "top": 258, "bottom": 430, "left": 80, "right": 80,
+    "note": "All text must stay within y:258–1490, x:80–1000"
+  },
+
+  "themes": {
+    "BW": {
+      "accent": "#ffffff",
+      "cardBg": "#111111",
+      "cardBorder": "#2a2a2a",
+      "halftoneFrom": "#d0d0d0",
+      "halftoneTo": "#aaaaaa",
+      "tagColor": "#555555",
+      "textLight": "#111111",
+      "textDark": "#eeeeee"
+    },
+    "RR": {
+      "accent": "#F0313D",
+      "cardBg": "#0D0D0D",
+      "cardBorder": "#3a0a0d",
+      "halftoneFrom": "#d5cfc8",
+      "halftoneTo": "#b8b0a8",
+      "tagColor": "#F0313D",
+      "textLight": "#0D0D0D",
+      "textDark": "#F5F0E8"
+    }
+  },
+
+  "components": {
+    "HalftoneBg": {
+      "description": "Full-frame background with radial-gradient + halftone dot pattern overlay",
+      "props": { "dark": "boolean — switches to cardBg color", "theme": "Theme" },
+      "implementation": "Two AbsoluteFill layers: gradient base + radial-gradient dot pattern at 11px spacing"
+    },
+    "NumberCard": {
+      "description": "Octagonal dark card showing a large skill number. No photo — pure CSS.",
+      "props": { "num": "string (e.g. '01')", "scale": "number 0–1", "theme": "Theme" },
+      "structure": [
+        { "layer": "outer", "inset": 0, "fill": "theme.accent", "clipPath": "OCT_FULL" },
+        { "layer": "gap",   "inset": 4, "fill": "theme.cardBg",  "clipPath": "OCT_FULL" },
+        { "layer": "inner", "inset": 8, "fill": "theme.accent",  "clipPath": "OCT_FULL" },
+        { "layer": "content","inset":12,"fill": "theme.cardBg",  "clipPath": "OCT_FULL",
+          "children": "number text — fontSize:240, fontWeight:900, color:theme.accent" }
+      ]
+    },
+    "SplitPanel": {
+      "description": "One half (L or R) of the NumberCard, animated to slide apart",
+      "props": { "num": "string", "side": "'L'|'R'", "translateX": "number 0–660", "theme": "Theme" },
+      "animation": "translateX applied to the half-octagon container. Left goes negative, right goes positive."
+    },
+    "WordReveal": {
+      "description": "Word-by-word animated text reveal — each word fades in with translateY",
+      "props": {
+        "words": "Array<{ text, bold?, size?, color? }>",
+        "frame": "current local frame",
+        "startAt": "frame when first word appears",
+        "stagger": "frames between each word (default 8)",
+        "defaultColor": "fallback text color"
+      },
+      "per_word_animation": {
+        "opacity": "interpolate [f0, f0+7] → [0, 1]",
+        "translateY": "interpolate [f0, f0+10] → [18, 0] with Easing.out(Easing.cubic)"
+      },
+      "font_sizes": { "normal": 48, "bold": 94 },
+      "font_weights": { "normal": 300, "bold": 900 }
+    }
+  },
+
+  "clip_paths": {
+    "OCT_FULL": "polygon(22% 0%, 78% 0%, 100% 17%, 100% 83%, 78% 100%, 22% 100%, 0% 83%, 0% 17%)",
+    "OCT_LEFT": "polygon(22% 0%, 50% 0%, 50% 100%, 22% 100%, 0% 83%, 0% 17%)",
+    "OCT_RIGHT": "polygon(50% 0%, 78% 0%, 100% 17%, 100% 83%, 78% 100%, 50% 100%)"
+  },
+
+  "easings": {
+    "card_scale_in":  "Easing.out(Easing.exp) — buttery deceleration from fast to resting",
+    "card_split":     "Easing.out(Easing.exp) — slides out fast, graceful stop at 660px",
+    "object_scale_in":"Easing.out(Easing.cubic) — clean, no overshoot",
+    "word_reveal_y":  "Easing.out(Easing.cubic)",
+    "scene_fade":     "linear"
+  },
+
+  "compositions": {
+    "Hook": {
+      "duration_frames": 90,
+      "duration_seconds": 3,
+      "layers": [
+        { "name": "bg_image", "type": "Img", "src": "skills-assets/00_hook.png", "objectFit": "cover",
+          "animation": { "scale": "1.08 → 1.0 over 90f", "opacity": "0 → 1 over 22f" } },
+        { "name": "gradient_overlay", "type": "div",
+          "style": "linear-gradient top: rgba(0,0,0,0.85) 45% → transparent 100%" },
+        { "name": "hook_text", "type": "WordReveal",
+          "position": "bottom, padding-bottom: SZ.bottom (430px)",
+          "words": "mixed bold/normal, white/light colors",
+          "startAt": 12, "stagger": 5 }
+      ]
+    },
+    "SkillScene": {
+      "duration_frames": 300,
+      "duration_seconds": 10,
+      "internal_timeline": {
+        "F0":   "Scene fades in (0→1 over 10f)",
+        "F0–55": "NumberCard scales in (0.07→1.0, Easing.out(Easing.exp))",
+        "F55–65": "Card holds at full size",
+        "F65":  "Split begins — both panels slide apart simultaneously",
+        "F65–97": "slideX: 0→660px (Easing.out(Easing.exp))",
+        "F68–85": "Tag label fades in (opacity 0→1)",
+        "F80–115": "Object image scales in (0→1, Easing.out(Easing.cubic))",
+        "F80–105": "Object image opacity 0→1",
+        "F115":  "Word reveal begins (stagger 8f per word)",
+        "F285–300": "Scene fades out (1→0)"
+      },
+      "layers": [
+        { "name": "halftone_bg", "type": "HalftoneBg", "dark": "false for light scenes, true for dark" },
+        { "name": "number_card", "visible": "F0–65 (pre-split)", "type": "NumberCard" },
+        { "name": "split_L",   "visible": "F65+", "type": "SplitPanel", "side": "L" },
+        { "name": "split_R",   "visible": "F65+", "type": "SplitPanel", "side": "R" },
+        { "name": "object_img","visible": "F65+", "type": "Img", "size": "700x700", "centered": true },
+        { "name": "text_block","visible": "F65+", "type": "WordReveal",
+          "position": "top, paddingTop: SZ.top (258px)" }
+      ]
+    },
+    "CTA": {
+      "duration_frames": 185,
+      "duration_seconds": 6.2,
+      "layers": [
+        { "name": "bg", "style": "background: theme.cardBg", "opacity": "0→1 over 20f" },
+        { "name": "cta_text", "type": "static text block", "centered": true,
+          "content": ["Want 20 more skills?", "Follow", "+ comment", "\"skill\""],
+          "fonts": ["36px/300", "88px/900", "44px/300", "108px/900"] }
+      ]
+    }
+  },
+
+  "sound_design": {
+    "voiceover": {
+      "src": "voiceover.mp3", "volume": 1.0,
+      "generation": "ElevenLabs eleven_multilingual_v2",
+      "voice_settings": { "stability": 0.45, "similarity_boost": 0.82, "style": 0.15, "speaker_boost": true }
+    },
+    "ambient": {
+      "src": "sfx/ambient.mp3", "volume": 0.055, "loop": true,
+      "description": "Cinematic ambient electronic hum, plays entire duration"
+    },
+    "camera_click": {
+      "src": "sfx/camera_click.mp3", "volume": 0.55, "duration_frames": 20,
+      "triggers": "F0 (hook), each SKILL_START + i*SKILL_DUR, CTA_START"
+    },
+    "paper_torn": {
+      "src": "sfx/paper_torn.mp3", "volume": 0.45, "duration_frames": 25,
+      "triggers": "SKILL_START + i*SKILL_DUR + 65 (at split moment of each skill)"
+    },
+    "keyboard": {
+      "src": "sfx/keyboard.mp3", "volume": 0.11, "duration_frames": 85,
+      "triggers": "SKILL_START + i*SKILL_DUR + 115 (at text reveal of each skill)"
+    }
+  },
+
+  "asset_generation": {
+    "image_tool": "Higgsfield MCP — mcp__claude_ai_Higgsfield__generate_image",
+    "model": "gpt_image_2",
+    "model_params": { "quality": "high", "resolution": "2k" },
+    "aspect_ratio": "9:16",
+    "style_prompt_suffix": "placed on white textured paper with halftone dot grain, dramatic directional shadow, monochrome grayscale, editorial photography, ultra detailed, high contrast",
+    "object_ideas": {
+      "agents/multi-task": "octopus — 8 tentacles = multiple agents",
+      "intelligence/AI": "3D brain with circuit traces",
+      "writing/human": "human hand holding fountain pen",
+      "design/precision": "architect compass and ruler",
+      "video/creation": "vintage 35mm film reel",
+      "compression/context": "geometric origami brain",
+      "skills/mechanics": "interlocking gears and tools",
+      "vision/insight": "3D eyeball top-down",
+      "growth/speed": "stopwatch or gauge"
+    }
+  },
+
+  "timing_formula": {
+    "HOOK_DUR":   90,
+    "SKILL_DUR":  "Math.floor((audio_seconds * fps - HOOK_DUR - CTA_DUR) / num_skills)",
+    "CTA_DUR":    185,
+    "TOTAL":      "HOOK_DUR + num_skills * SKILL_DUR + CTA_DUR",
+    "note":       "Get audio duration with: ffprobe -v quiet -show_entries format=duration -of csv=p=0 voiceover.mp3"
+  }
+}

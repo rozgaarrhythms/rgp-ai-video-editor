@@ -1,0 +1,623 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Reveal</title>
+<style>
+  /* Poppins, SIL Open Font License, served from app/fonts so this works offline. */
+  @font-face { font-family:Poppins; font-weight:400; font-display:swap; src:url(/fonts/Poppins-Regular.ttf) format("truetype"); }
+  @font-face { font-family:Poppins; font-weight:500; font-display:swap; src:url(/fonts/Poppins-Medium.ttf) format("truetype"); }
+  @font-face { font-family:Poppins; font-weight:600; font-display:swap; src:url(/fonts/Poppins-SemiBold.ttf) format("truetype"); }
+  @font-face { font-family:Poppins; font-weight:700; font-display:swap; src:url(/fonts/Poppins-Bold.ttf) format("truetype"); }
+
+  :root {
+    /* Dark is the default. Light overrides only what changes, below.
+       --accent and --cream are shared: the accent is the brand, and the cream
+       only appears inside the preview board, which stays dark in both themes. */
+    --bg:#0A0A0B; --surface:#131318; --raised:#1A1A21; --line:#26262E; --line-hi:#34343E;
+    /* Three text greys, all of which clear WCAG AA on --bg and --surface.
+       A darker fourth step reads nicer but fails at 12px, so hierarchy below
+       --faint is carried by size and weight instead of by more grey. */
+    --text:#E8E8EE; --dim:#A8A8B2; --faint:#82828E;
+    --seg-on:#2E2E38; --veil:rgba(10,10,11,.86); --ring:rgba(240,49,61,.16);
+    --accent:#F0313D; --cream:#F5F0E8;
+    --ui:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:Menlo,"SF Mono",ui-monospace,monospace;
+    /* Shape system: surfaces 10, controls 7. Nothing else. */
+    --r-surface:10px; --r-control:7px;
+  }
+  :root[data-theme=light] {
+    --bg:#F4F4F6; --surface:#FFFFFF; --raised:#EDEDF0; --line:#E4E4E9; --line-hi:#D3D3DA;
+    --text:#17171C; --dim:#4E4E59; --faint:#6B6B76;
+    --seg-on:#FFFFFF; --veil:rgba(244,244,246,.88); --ring:rgba(240,49,61,.2);
+  }
+  * { box-sizing:border-box; }
+  html { color-scheme:dark; }
+  html[data-theme=light] { color-scheme:light; }
+  body {
+    margin:0; min-height:100dvh; background:var(--bg); color:var(--text);
+    font:400 13px/1.5 var(--ui); -webkit-font-smoothing:antialiased;
+  }
+  ::selection { background:var(--accent); color:#fff; }
+
+  /* ── header ─────────────────────────────────────────────────────────── */
+  header {
+    display:flex; align-items:center; gap:12px; padding:0 22px; height:52px;
+    background:var(--veil); border-bottom:1px solid var(--line);
+  }
+  header h1 { font:600 14px var(--ui); margin:0; }
+  header .mark { width:8px; height:22px; background:var(--accent); border-radius:2px; }
+  header .spacer { flex:1; }
+  #state { font:500 11.5px var(--ui); color:var(--dim); }
+  @media (max-width:960px) { #state { display:none; } }
+
+  /* Two states, both labelled. A single toggle showing one word is always
+     ambiguous about whether it names the current mode or the next one. */
+  #theme { display:flex; background:var(--raised); border:1px solid var(--line); border-radius:7px; padding:2px; }
+  #theme button {
+    font:500 10px var(--ui); letter-spacing:.05em; text-transform:uppercase;
+    background:none; color:var(--faint); border-radius:5px; padding:3px 8px; line-height:1.4;
+  }
+  #theme button[aria-pressed=true] { background:var(--seg-on); color:var(--text); }
+  #theme button:hover { color:var(--dim); }
+
+  /* ── shell: fills the viewport exactly, the prompt box absorbs the slack ── */
+  .wrap {
+    display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px;
+    height:calc(100dvh - 52px); min-height:660px; padding:14px 22px; max-width:1400px; margin:0 auto;
+  }
+  form { display:grid; grid-template-rows:auto auto minmax(110px,1fr) auto; gap:11px; min-height:0; }
+  .duo { display:grid; grid-template-columns:1.35fr 1fr; gap:11px; min-height:0; }
+
+  section {
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--r-surface); padding:13px 15px 15px; min-height:0;
+    display:flex; flex-direction:column;
+  }
+  .head { display:flex; align-items:center; gap:9px; }
+  .num {
+    width:19px; height:19px; flex:none; border-radius:50%; background:var(--raised);
+    border:1px solid var(--line-hi); color:var(--faint);
+    font:600 10px var(--ui); display:grid; place-items:center;
+  }
+  section.filled .num { background:var(--accent); border-color:var(--accent); color:#0A0A0B; }
+  h2 { font:600 13.5px var(--ui); margin:0; }
+  .note { color:var(--dim); font-size:11.5px; line-height:1.45; margin:5px 0 10px 28px; }
+  .body { margin-left:28px; display:flex; flex-direction:column; min-height:0; flex:1; }
+
+  label { display:block; font:500 9.5px var(--ui); letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 4px; }
+  input[type=text], textarea, select {
+    width:100%; background:var(--bg); color:var(--text); font:400 12.5px var(--ui);
+    border:1px solid var(--line-hi); border-radius:var(--r-control); padding:7px 10px;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--ring); }
+  input::placeholder, textarea::placeholder { color:var(--faint); }
+  textarea { font:400 11.5px/1.5 var(--mono); flex:1; min-height:0; resize:none; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:9px; }
+  #trigger { font:700 21px var(--ui); text-transform:uppercase; color:var(--text); padding:8px 12px; }
+
+  /* ── drop zones ─────────────────────────────────────────────────────── */
+  .drop {
+    position:relative; border:1.5px dashed var(--line-hi); border-radius:var(--r-control);
+    background:var(--bg); padding:12px; text-align:center; cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.over { border-color:var(--accent); background:rgba(240,49,61,.05); }
+  .drop.set { border-style:solid; padding:7px; text-align:left; }
+  .drop input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; z-index:1; }
+  /* Sits above the invisible file input, or clicking it reopens the picker. */
+  .drop .x {
+    position:absolute; top:4px; right:4px; z-index:2; width:19px; height:19px; padding:0;
+    display:grid; place-items:center; border-radius:50%; background:var(--raised);
+    border:1px solid var(--line-hi); color:var(--dim); font:400 14px/1 var(--ui); cursor:pointer;
+  }
+  .drop .x:hover { background:var(--accent); border-color:var(--accent); color:#0A0A0B; filter:none; }
+  .cue { color:var(--dim); font-size:12px; }
+  .cue b { color:var(--text); font-weight:500; }
+  .cue small { display:block; color:var(--faint); font-size:10.5px; margin-top:1px; }
+  .picked { display:flex; align-items:center; gap:9px; }
+  .picked img, .picked video { width:38px; height:38px; flex:none; border-radius:5px; object-fit:cover; background:#000; border:1px solid var(--line); }
+  .picked .meta { min-width:0; }
+  .picked .fname { font-size:11.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .picked .fsize { font:400 10px var(--mono); color:var(--faint); }
+
+  /* three asset cards across, each a thumbnail beside its two fields */
+  .assets { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+  .card { display:grid; grid-template-columns:74px minmax(0,1fr); gap:8px; align-items:start; }
+  .card .drop { padding:0; height:70px; display:grid; place-items:center; }
+  .card .drop.set { padding:0; }
+  .card .picked { flex-direction:column; gap:0; height:100%; width:100%; }
+  .card .picked img { width:100%; height:100%; border:0; border-radius:6px; }
+  .card .picked .meta { display:none; }
+  .card .cue { font-size:10.5px; line-height:1.3; }
+  .card .cue small { display:none; }
+  .mini { display:grid; gap:5px; }
+  .mini input, .mini select { padding:5px 8px; font-size:11.5px; }
+  .mini .pair { display:grid; grid-template-columns:1fr 84px; gap:5px; }
+  @media (max-width:980px) { .assets { grid-template-columns:1fr; } .duo { grid-template-columns:1fr; } }
+
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .chip { font:500 10.5px var(--mono); color:var(--accent); background:rgba(240,49,61,.1); border:1px solid rgba(240,49,61,.28); border-radius:5px; padding:2px 7px; }
+  .meter { display:flex; justify-content:space-between; margin-top:6px; font:400 10.5px var(--mono); color:var(--faint); }
+
+  /* ── action bar: the progress replaces the hint, so nothing is added ──── */
+  .bar { display:flex; align-items:center; gap:14px; min-height:40px; }
+  button {
+    font:600 13px var(--ui); border:0; border-radius:var(--r-control); padding:11px 24px;
+    cursor:pointer; background:var(--accent); color:#0A0A0B; transition:transform .1s, filter .15s;
+  }
+  button:hover:not(:disabled) { filter:brightness(1.08); }
+  button:active:not(:disabled) { transform:translateY(1px) scale(.995); }
+  button:disabled { background:var(--raised); color:var(--faint); cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line-hi); font-weight:500; font-size:11.5px; padding:7px 14px; }
+  button.ghost:hover { border-color:var(--dim); filter:none; }
+  .hint { color:var(--dim); font-size:11.5px; }
+  #prog { flex:1; display:none; }
+  #prog .track { height:4px; background:var(--raised); border-radius:2px; overflow:hidden; }
+  #prog .fill { height:100%; width:0; background:var(--accent); border-radius:2px; transition:width .3s ease; }
+  #prog .row { display:flex; justify-content:space-between; margin-top:5px; font:500 11px var(--ui); color:var(--dim); }
+  #prog .row span:last-child { font-family:var(--mono); color:var(--faint); }
+  #logbox { display:none; }
+  summary { cursor:pointer; color:var(--faint); font-size:11px; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary:before { content:"› "; } details[open] summary:before { content:"⌄ "; }
+  pre {
+    position:fixed; right:22px; bottom:14px; width:420px; max-height:44vh; z-index:20; margin:6px 0 0;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-surface);
+    padding:12px; overflow:auto; white-space:pre-wrap; word-break:break-word;
+    font:400 10.5px/1.45 var(--mono); color:var(--dim); box-shadow:0 12px 40px rgba(0,0,0,.4);
+  }
+  .fail { color:var(--accent); font-size:11.5px; font-weight:500; }
+
+  /* ── preview ────────────────────────────────────────────────────────── */
+  aside { display:flex; flex-direction:column; gap:9px; min-height:0; }
+  .pv-head { display:flex; align-items:baseline; justify-content:space-between; }
+  .pv-head h3 { font:600 12.5px var(--ui); margin:0; }
+  .pv-head .live { font:500 9.5px var(--mono); letter-spacing:.13em; color:var(--faint); }
+  .stage-wrap { flex:1; min-height:0; position:relative; overflow:hidden; border-radius:10px; border:1px solid var(--line); background:#0A0A0B; }
+  .board { position:absolute; top:0; left:0; width:1080px; height:1920px; transform-origin:top left; background:#0A0A0B; font-family:var(--mono); }
+  .board .dots { position:absolute; inset:0; opacity:.35; background-image:radial-gradient(#26262E 1px, transparent 1px); background-size:34px 34px; }
+  .board .vig { position:absolute; inset:0; background:radial-gradient(120% 55% at 50% 22%, rgba(255,255,255,.05) 0%, rgba(0,0,0,0) 60%); }
+  .b-lbl { position:absolute; font:500 22px var(--mono); letter-spacing:.22em; color:#6E6E76; text-transform:uppercase; white-space:nowrap; }
+  .b-meta { position:absolute; font:500 19px var(--mono); letter-spacing:.14em; color:#4A4A54; text-transform:uppercase; text-align:right; }
+  .b-video { position:absolute; left:70px; top:312px; width:955px; height:537px; border-radius:8px; overflow:hidden; border:1px solid #26262E; background:#000; display:grid; place-items:center; }
+  .b-video video { width:100%; height:100%; object-fit:cover; }
+  .b-slot { color:#3A3A44; font:400 30px var(--mono); letter-spacing:.1em; }
+  .b-bar { position:absolute; left:70px; top:876px; width:817px; height:124px; background:var(--accent); border-radius:6px; display:flex; align-items:center; gap:22px; padding-left:34px; overflow:hidden; }
+  .b-bar span { font:900 62px "Helvetica Neue",Helvetica,"Arial Black",Arial,sans-serif; letter-spacing:-.02em; line-height:1; }
+  .b-bar .c { color:#0A0A0B; }
+  .b-bar .t { color:var(--cream); background:#0A0A0B; border-radius:5px; padding:6px 20px 12px; }
+  .b-tile { position:absolute; left:70px; width:378px; background:#131318; border:1px solid #26262E; border-radius:6px; overflow:hidden; display:grid; place-items:center; }
+  .b-tile img { width:100%; height:100%; }
+  .b-tile.blank { border-style:dashed; color:#3A3A44; font-size:24px; }
+  .b-cap { position:absolute; left:70px; width:378px; font:500 17px var(--mono); color:#4A4A54; display:flex; gap:8px; }
+  .b-cap b { color:var(--cream); font-weight:500; }
+  .b-pview { position:absolute; left:472px; top:1070px; width:415px; height:412px; background:#131318; border:1px solid #26262E; border-radius:6px; overflow:hidden; }
+  .b-ptext { padding:14px; }
+  .b-ptext div { height:23px; font:400 15px var(--mono); white-space:pre; }
+  .b-fade { position:absolute; inset:0; background:linear-gradient(to bottom,#131318 0%,rgba(19,19,24,0) 9%,rgba(19,19,24,0) 91%,#131318 100%); }
+  .b-track { position:absolute; left:472px; top:1490px; width:415px; height:4px; background:#26262E; border-radius:2px; overflow:hidden; }
+  .b-track div { height:100%; width:0; background:var(--accent); }
+
+  .pv-ctl { display:flex; align-items:center; gap:8px; }
+  .pv-ctl .t { font:400 10.5px var(--mono); color:var(--faint); margin-left:auto; }
+  .pv-note { font-size:10.5px; color:var(--faint); line-height:1.45; margin:0; }
+  #done { display:none; flex-direction:column; gap:9px; min-height:0; flex:1; }
+  #done video { width:100%; min-height:0; flex:1; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#000; }
+
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+
+<header>
+  <div class="mark"></div>
+  <h1>Prompt Reveal</h1>
+  <div class="spacer"></div>
+  <div id="state">Layout locked. Fill the four inputs.</div>
+  <div id="theme" role="group" aria-label="Colour theme">
+    <button type="button" data-t="dark" aria-pressed="true">Dark</button>
+    <button type="button" data-t="light" aria-pressed="false">Light</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <form id="f" novalidate>
+    <div class="duo">
+      <section id="s1">
+        <div class="head"><div class="num">1</div><h2>Main video</h2></div>
+        <p class="note">Any 16:9 export. Its length sets the reel's length.</p>
+        <div class="body">
+          <div class="drop" id="dMain">
+            <input type="file" name="main" accept="video/*">
+            <div class="cue"><b>Drop the video</b><small>or click to choose</small></div>
+          </div>
+          <div class="grid2">
+            <div><label for="project">Project name</label><input type="text" id="project" name="project" placeholder="004-topic-name" autocomplete="off"></div>
+            <div><label for="model">Model on the board</label><input type="text" id="model" name="model" value="Seedance" autocomplete="off"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s2">
+        <div class="head"><div class="num">2</div><h2>Comment word</h2></div>
+        <p class="note">Goes in the red bar. Put the same word in your caption, it is the DM trigger.</p>
+        <div class="body"><input type="text" id="trigger" name="trigger" placeholder="PROMPT" autocomplete="off" spellcheck="false"></div>
+      </section>
+    </div>
+
+    <section id="s3">
+      <div class="head"><div class="num">3</div><h2>Reference assets</h2></div>
+      <p class="note">One fills the column, two or three split it. A blank handle is read from the prompt.</p>
+      <div class="body"><div class="assets" id="assets"></div><div class="chips" id="chips"></div></div>
+    </section>
+
+    <section id="s4">
+      <div class="head"><div class="num">4</div><h2>Prompt</h2></div>
+      <p class="note">Pasted verbatim. <code>[n]</code> lines render red as shots, <code>SECTION:</code> lines render bright.</p>
+      <div class="body">
+        <textarea id="prompt" name="prompt" placeholder="Paste the full prompt here." spellcheck="false"></textarea>
+        <div class="meter"><span id="pmeta">0 characters</span><span id="pscroll"></span></div>
+      </div>
+    </section>
+
+    <div class="bar">
+      <button id="go" type="submit" disabled>Build the reel</button>
+      <span class="hint" id="gohint">Four inputs needed</span>
+      <div id="prog">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="row"><span id="phase">Starting</span><span id="pct">0%</span></div>
+      </div>
+      <details id="logbox"><summary>Log</summary><pre id="log"></pre></details>
+    </div>
+  </form>
+
+  <aside>
+    <div class="pv-head"><h3>Live preview</h3><div class="live" id="pvstate">EMPTY</div></div>
+
+    <div class="stage-wrap" id="stage">
+      <div class="board" id="board">
+        <div class="dots"></div><div class="vig"></div>
+        <div class="b-lbl" style="left:70px;top:258px">Main Video</div>
+        <div class="b-meta" style="right:55px;top:261px" id="bMeta">MODEL &middot; 0S &middot; 16:9</div>
+        <div class="b-video"><video id="bVideo" muted playsinline></video><div class="b-slot" id="bSlot">MAIN VIDEO</div></div>
+        <div class="b-bar"><span class="c">COMMENT</span><span class="t" id="bTrigger">PROMPT</span></div>
+        <div class="b-lbl" style="left:70px;top:1028px">Reference Assets</div>
+        <div id="bTiles"></div>
+        <div class="b-lbl" style="left:472px;top:1028px;color:#F5F0E8">Prompt</div>
+        <div class="b-meta" style="left:472px;width:415px;top:1030px" id="bChars">0 CH</div>
+        <div class="b-pview"><div class="b-ptext" id="bText"></div><div class="b-fade"></div></div>
+        <div class="b-track"><div id="bFill"></div></div>
+      </div>
+    </div>
+
+    <div id="done"></div>
+
+    <div class="pv-ctl" id="pvctl">
+      <button type="button" class="ghost" id="play" disabled>Play</button>
+      <button type="button" class="ghost" id="rewind">Reset</button>
+      <span class="t" id="pvtime">0.0s</span>
+    </div>
+    <p class="pv-note">Live demo of how the reel will look, inside Instagram's safe zones.</p>
+  </aside>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+/* ── theme ────────────────────────────────────────────────────────────────
+   Chrome only. The preview board stays dark in both, because it is a picture
+   of a video, not a surface of this page.                                   */
+const setTheme = (t) => {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('#theme button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
+  try { localStorage.setItem('pr-theme', t); } catch {}
+};
+document.querySelectorAll('#theme button').forEach((b) => (b.onclick = () => setTheme(b.dataset.t)));
+setTheme((() => {
+  try { const v = localStorage.getItem('pr-theme'); if (v) return v; } catch {}
+  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+})());
+
+const files = { main: null, ref: [null, null, null] };
+
+/* ── the board, mirrored from template/src/PromptReveal/index.tsx ─────────
+   Every number below is the number the composition uses. If the layout ever
+   changes there, change it here too or the preview starts lying.            */
+const SPEC = {
+  prompt: { w: 415, pad: 14, size: 15, lineH: 23, charW: 0.6, viewH: 412, holdIn: 0.5, holdOut: 0.35 },
+  ref: { 1: { tops: [1070], h: 396 }, 2: { tops: [1070, 1290], h: 180 }, 3: { tops: [1070, 1214, 1358], h: 116 } },
+};
+const COLS = Math.floor((SPEC.prompt.w - SPEC.prompt.pad * 2) / (SPEC.prompt.size * SPEC.prompt.charW));
+const SECTION = /^(@[\w\s@_]+|[A-Z][A-Z \/]+:)/;
+const SHOT = /^\[\d+\]/;
+
+const wrapText = (text, cols) => {
+  const out = []; let line = '';
+  for (const word of text.split(' ')) {
+    if (!line) line = word;
+    else if (line.length + 1 + word.length <= cols) line += ' ' + word;
+    else { out.push(line); line = word; }
+    while (line.length > cols) { out.push(line.slice(0, cols)); line = line.slice(cols); }
+  }
+  if (line) out.push(line);
+  return out.length ? out : [''];
+};
+
+const buildLines = (src) => {
+  const out = [];
+  for (const raw of src.split('\n')) {
+    if (!raw.trim()) { out.push({ text: '', kind: 'blank' }); continue; }
+    const kind = SHOT.test(raw) ? 'shot' : SECTION.test(raw) ? 'head' : 'body';
+    wrapText(raw, COLS).forEach((text, i) => {
+      const m = i === 0 && kind === 'head' ? raw.match(SECTION) : null;
+      out.push({ text, kind: i === 0 ? kind : kind === 'head' ? 'head' : 'body', key: m ? m[0] : null });
+    });
+  }
+  return out;
+};
+
+let LINES = [], DISTANCE = 0;
+/* A finished build, held so late async events cannot wipe it. Video metadata
+   and image decodes both fire render() after a build lands, and form validity
+   would otherwise overwrite "Done" with "Ready to build." a beat later. */
+let outcome = null;
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+/* Fit by whichever axis runs out first, then centre. The preview column is a
+   flex child of a viewport-height grid, so its height changes as the log opens
+   or the window resizes; ResizeObserver is the only thing that catches both. */
+const fitBoard = () => {
+  const el = $('#stage'); if (!el.clientWidth) return;
+  const s = Math.min(el.clientWidth / 1080, el.clientHeight / 1920);
+  $('#board').style.transform = `translate(${(el.clientWidth - 1080 * s) / 2}px, ${(el.clientHeight - 1920 * s) / 2}px) scale(${s})`;
+};
+new ResizeObserver(fitBoard).observe(document.getElementById('stage'));
+
+/* ── asset cards ─────────────────────────────────────────────────────── */
+$('#assets').innerHTML = [1, 2, 3].map((i) => `
+  <div>
+    <label>Asset ${i}${i === 1 ? '' : ' (optional)'}</label>
+    <div class="card">
+      <div class="drop" id="dRef${i}"><input type="file" name="ref${i}" accept="image/*">
+        <div class="cue"><b>Drop</b></div></div>
+      <div class="mini">
+        <div><label for="el${i}">Handle</label><input type="text" name="el${i}" id="el${i}" placeholder="auto" autocomplete="off"></div>
+        <div class="pair">
+          <div><label for="kind${i}">Kind</label><input type="text" name="kind${i}" id="kind${i}" placeholder="${i === 1 ? 'character' : 'prop'}" autocomplete="off"></div>
+          <div><label for="fit${i}">Fit</label><select name="fit${i}" id="fit${i}"><option value="cover">cover</option><option value="contain">contain</option></select></div>
+        </div>
+      </div>
+    </div>
+  </div>`).join('');
+
+/* ── file pickers, click or drag ─────────────────────────────────────── */
+const bindDrop = (el, onPick) => {
+  const input = el.querySelector('input');
+  const empty = el.querySelector('.cue').outerHTML;   // kept, to restore on clear
+  let url = null;
+
+  const clear = () => {
+    if (url) { URL.revokeObjectURL(url); url = null; }
+    input.value = '';
+    el.classList.remove('set');
+    el.querySelector('.cue').outerHTML = empty;
+    const x = el.querySelector('.x'); if (x) x.remove();
+    onPick(null);
+  };
+
+  const show = (file) => {
+    if (!file) return;
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(file);
+    onPick(file, url);
+    const size = file.size > 1e6 ? (file.size / 1e6).toFixed(1) + ' MB' : Math.round(file.size / 1e3) + ' KB';
+    const thumb = file.type.startsWith('video') ? `<video src="${url}" muted></video>` : `<img src="${url}" alt="">`;
+    el.classList.add('set');
+    el.querySelector('.cue').outerHTML =
+      `<div class="picked cue">${thumb}<div class="meta"><div class="fname">${esc(file.name)}</div><div class="fsize">${size}</div></div></div>`;
+    if (!el.querySelector('.x')) {
+      el.insertAdjacentHTML('beforeend', '<button type="button" class="x" aria-label="Remove this file" title="Remove">&times;</button>');
+      el.querySelector('.x').onclick = (e) => { e.preventDefault(); e.stopPropagation(); clear(); };
+    }
+  };
+
+  input.onchange = () => show(input.files[0]);
+  el.ondragover = (e) => { e.preventDefault(); el.classList.add('over'); };
+  el.ondragleave = () => el.classList.remove('over');
+  el.ondrop = (e) => {
+    e.preventDefault(); el.classList.remove('over');
+    const f = e.dataTransfer.files[0]; if (!f) return;
+    const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; show(f);
+  };
+};
+
+bindDrop($('#dMain'), (f, url) => {
+  files.main = f;
+  const v = $('#bVideo');
+  if (!f) {
+    v.pause(); v.removeAttribute('src'); v.load();
+    $('#bSlot').style.display = ''; $('#play').disabled = true; $('#play').textContent = 'Play';
+    scrub(0); render();
+    return;
+  }
+  v.onloadedmetadata = () => { $('#play').disabled = false; render(); };
+  v.src = url;
+  $('#bSlot').style.display = 'none';
+  if (!$('#project').value) $('#project').value = suggestName(f.name);
+  render();
+});
+[1, 2, 3].forEach((i) => bindDrop($('#dRef' + i), (f, url) => {
+  files.ref[i - 1] = f && { file: f, url };
+  render();
+}));
+
+/* ── live render of the board ────────────────────────────────────────── */
+/* Downloads arrive named hf_20260717_015431_d282ffe2-e880-4e7c-... and that
+   becomes the folder name. Drop the hex and timestamp chunks; if nothing
+   readable survives, leave the field empty so a real name gets typed. */
+const suggestName = (filename) => {
+  const parts = filename.replace(/\.[^.]+$/, '').split(/[-_ ]+/)
+    .filter((w) => w && !/^\d{6,}$/.test(w) && !(/^[0-9a-f]{4,}$/i.test(w) && /\d/.test(w)));
+  const name = parts.join('-').slice(0, 40).replace(/-+$/, '');
+  return name.length >= 3 ? name : '';
+};
+
+const handles = (p) => [...new Set([...p.matchAll(/@([A-Za-z0-9_]+)/g)].map((m) => m[1]))];
+
+function render() {
+  const trigger = ($('#trigger').value || 'PROMPT').toUpperCase();
+  const prompt = $('#prompt').value;
+  const model = ($('#model').value || 'Seedance').toUpperCase();
+  const dur = $('#bVideo').duration || 0;
+  const hs = handles(prompt);
+
+  $('#bTrigger').textContent = trigger;
+  $('#bMeta').textContent = `${model} · ${Math.round(dur)}S · 16:9`;
+  $('#bChars').textContent = prompt.length.toLocaleString('en-US') + ' CH';
+  $('#pmeta').textContent = prompt.length.toLocaleString('en-US') + ' characters';
+
+  LINES = prompt.trim() ? buildLines(prompt.replace(/\n+$/, '')) : [];
+  DISTANCE = Math.max(0, LINES.length * SPEC.prompt.lineH - (SPEC.prompt.viewH - SPEC.prompt.pad * 2));
+  $('#pscroll').textContent = LINES.length ? `${LINES.length} lines, scrolls ${Math.round(DISTANCE)}px` : '';
+  $('#bText').innerHTML = LINES.length
+    ? LINES.map((l) => {
+        const col = l.kind === 'shot' ? '#F0313D' : l.kind === 'head' ? '#C6C6D0' : '#7E7E88';
+        const body = l.key
+          ? `<span style="color:#F0313D">${esc(l.key)}</span>${esc(l.text.slice(l.key.length))}`
+          : esc(l.text);
+        return `<div style="color:${col}">${body}</div>`;
+      }).join('')
+    : `<div style="color:#3A3A44">PROMPT GOES HERE</div>`;
+
+  const picked = files.ref.filter(Boolean);
+  const L = SPEC.ref[Math.min(Math.max(1, picked.length), 3)];
+  $('#bTiles').innerHTML = L.tops.map((top, i) => {
+    const f = picked[i];
+    const el = ($('#el' + (i + 1)).value || '').replace(/^@/, '') || hs[i] || 'handle';
+    const kind = ($('#kind' + (i + 1)).value || (i === 0 ? 'character' : 'prop')).toUpperCase();
+    const inner = f ? `<img src="${f.url}" style="object-fit:${$('#fit' + (i + 1)).value}" alt="">` : 'ASSET';
+    return `<div class="b-tile${f ? '' : ' blank'}" style="top:${top}px;height:${L.h}px">${inner}</div>
+            <div class="b-cap" style="top:${top + L.h + 6}px"><b>@${esc(el)}</b><span>${esc(kind)}</span></div>`;
+  }).join('');
+
+  const done = [!!files.main && !!$('#project').value.trim(), !!$('#trigger').value.trim(), picked.length > 0, prompt.trim().length > 0];
+  ['#s1', '#s2', '#s3', '#s4'].forEach((id, i) => $(id).classList.toggle('filled', done[i]));
+  $('#chips').innerHTML = hs.length ? hs.map((h) => `<span class="chip">@${esc(h)}</span>`).join('') : '';
+
+  const missing = [];
+  if (!files.main) missing.push('video');
+  if (!$('#project').value.trim()) missing.push('project name');
+  if (!$('#trigger').value.trim()) missing.push('comment word');
+  if (!picked.length) missing.push('an asset');
+  if (!prompt.trim()) missing.push('prompt');
+  $('#go').disabled = missing.length > 0 || building;
+  $('#gohint').className = 'hint';
+  $('#gohint').textContent = missing.length ? 'Needs: ' + missing.join(', ') : `${Math.round(dur)}s reel, ${LINES.length} prompt lines`;
+  $('#pvstate').textContent = missing.length ? 'INCOMPLETE' : 'READY';
+  if (!building) $('#state').textContent = missing.length ? 'Layout locked. Fill the four inputs.' : 'Ready to build.';
+  if (outcome && !building) {
+    $('#state').textContent = outcome.state;
+    $('#pvstate').textContent = outcome.badge;
+    if (outcome.hint) { $('#gohint').className = 'fail'; $('#gohint').textContent = outcome.hint; }
+  }
+  scrub(seek);
+}
+
+/* ── scroll simulation, same easing as the composition ───────────────── */
+let seek = 0;
+function scrub(t) {
+  seek = t;
+  const dur = $('#bVideo').duration || 0;
+  const from = SPEC.prompt.holdIn, to = Math.max(from + 0.01, dur - SPEC.prompt.holdOut);
+  const raw = dur ? Math.min(1, Math.max(0, (t - from) / (to - from))) : 0;
+  const e = raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
+  $('#bText').style.transform = `translateY(${-e * DISTANCE}px)`;
+  $('#bFill').style.width = e * 100 + '%';
+  $('#pvtime').textContent = t.toFixed(1) + 's';
+}
+
+const vid = $('#bVideo');
+$('#play').onclick = () => { if (vid.paused) { vid.play(); $('#play').textContent = 'Pause'; } else { vid.pause(); $('#play').textContent = 'Play'; } };
+$('#rewind').onclick = () => { vid.pause(); vid.currentTime = 0; $('#play').textContent = 'Play'; scrub(0); };
+vid.ontimeupdate = () => scrub(vid.currentTime);
+vid.onended = () => ($('#play').textContent = 'Play');
+(function tick() { if (!vid.paused) scrub(vid.currentTime); requestAnimationFrame(tick); })();
+
+$('#f').oninput = () => { outcome = null; render(); };
+
+/* ── build ───────────────────────────────────────────────────────────── */
+let building = false;
+$('#f').onsubmit = async (e) => {
+  e.preventDefault();
+  building = true;
+  outcome = null;
+  $('#go').disabled = true;
+  $('#gohint').style.display = 'none';
+  $('#prog').style.display = 'block';
+  $('#logbox').style.display = 'block';
+  $('#log').textContent = '';
+  $('#state').textContent = 'Building';
+
+  let all = '';
+  try {
+  const res = await fetch('/build', { method: 'POST', body: new FormData($('#f')) });
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    all += dec.decode(value, { stream: true });
+    $('#log').textContent = all;
+    $('#log').scrollTop = 1e6;
+    // Never let a display bug stop the read. The build is still running.
+    try { progress(all); } catch (err) { console.warn('progress parse', err); }
+  }
+
+  } catch (err) {
+    all += '\n@@FAIL ' + (err && err.message || err);
+  }
+
+  building = false;
+  $('#gohint').style.display = '';
+  $('#prog').style.display = 'none';
+
+  const ok = all.match(/@@DONE (.+)/), bad = all.match(/@@FAIL (.+)/);
+  if (ok) {
+    /* The result takes the preview's slot rather than appearing below it, so
+       the page never grows a scrollbar at the moment of success. */
+    const rel = ok[1].trim(), folder = decodeURIComponent(rel).split('/')[0];
+    $('#stage').style.display = 'none';
+    $('#pvctl').style.display = 'none';
+    $('#done').style.display = 'flex';
+    $('#done').innerHTML = `<video src="/video/${rel}" controls autoplay muted></video>
+      <div class="pv-ctl"><a href="/video/${rel}" download><button type="button" class="ghost">Download</button></a>
+      <button type="button" class="ghost" id="rev">Show in Finder</button>
+      <button type="button" class="ghost" id="again">Back to preview</button></div>`;
+    $('#rev').onclick = () => fetch('/reveal', { method: 'POST', body: folder });
+    $('#again').onclick = () => {
+      $('#done').style.display = 'none'; $('#stage').style.display = ''; $('#pvctl').style.display = '';
+      fitBoard();
+    };
+    outcome = { state: 'Done', badge: 'RENDERED' };
+  } else {
+    outcome = { state: 'Failed', badge: 'FAILED', hint: bad ? bad[1] : 'Build failed, open the log.' };
+    $('#logbox').setAttribute('open', '');
+  }
+  render();
+};
+
+/* Remotion talks in "Rendered 214/451". Turn that into one bar instead of
+   1,300 lines of scrollback. Bundling 0-10, rendering 10-75, encoding 75-100. */
+function progress(all) {
+  // The /g is load-bearing: matchAll throws TypeError on a non-global regex,
+  // and this runs inside the stream loop, so throwing here stops the whole read.
+  const last = (re) => { const m = [...all.matchAll(re)]; return m.length ? m[m.length - 1] : null; };
+  const enc = last(/Encoded (\d+)\/(\d+)/g), ren = last(/Rendered (\d+)\/(\d+)/g), bun = last(/Bundling (\d+)%/g);
+  if (enc) return setBar(75 + 25 * (+enc[1] / +enc[2]), `Encoding ${enc[1]} of ${enc[2]}`);
+  if (ren) return setBar(10 + 65 * (+ren[1] / +ren[2]), `Rendering frame ${ren[1]} of ${ren[2]}`);
+  if (bun) return setBar(+bun[1] / 10, 'Bundling');
+  if (/normalising/.test(all)) return setBar(3, 'Normalising to CFR 30');
+}
+const setBar = (p, label) => { $('#fill').style.width = p + '%'; $('#pct').textContent = Math.round(p) + '%'; $('#phase').textContent = label; };
+
+fitBoard();
+render();
+</script>

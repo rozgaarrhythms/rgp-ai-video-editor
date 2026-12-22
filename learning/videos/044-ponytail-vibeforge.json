@@ -1,0 +1,69 @@
+{
+ "id": "044-ponytail-vibeforge",
+ "type": "Type 6 (brand Option A: NY walk band in 9:16)",
+ "brand": "RR x VibeForge (BD-001, paid)",
+ "date": "2026-10-26",
+ "runtime_s": 76.4,
+ "source": {
+  "clips": 1,
+  "resolution": "1920x1080 24 fps (Flow FINAL_1080p)",
+  "orientation": "landscape",
+  "room": "NYC street walk, selfie",
+  "audio": "voice -18.6 LUFS"
+ },
+ "settings": {
+  "master": "1080x1920",
+  "style": "16:9 band at y 640 (1080x608), graphics above, headline below",
+  "silence_trim": "88.04 s to 72.79 s, 27 segments",
+  "captions": "Type 6, small 40 / hero 92, centred x 483 y 1150",
+  "brand_palette": "VibeForge navy #070B1A/#0B1530, cyan #5FD0F2, Ad tag every brand frame",
+  "music": "bg-music.mp3 pre-gain -7.1 dB; bed 10.0 LU under voice",
+  "mix_lufs": -19.3,
+  "graphic_font": "Plus Jakarta Sans"
+ },
+ "decisions": [
+  {
+   "question": "which look",
+   "measured": "brand picked Option A in the key visuals (23 Oct)",
+   "chose": "build 9:16 directly with the 16:9 band, not a 16:9 master letterboxed afterwards, so graphics and captions respect the IG safe zone"
+  },
+  {
+   "question": "clone said 350 lines",
+   "measured": "README before/after: 335 vs 10",
+   "chose": "graphic shows 335 (script receipts said so), caption keeps the spoken 350"
+  },
+  {
+   "question": "clone said 'registration closes soon'",
+   "measured": "vibe-forge.in 26 Oct: registration until 1 Nov 12:30 UTC",
+   "chose": "register beat and caption carry 1 Nov, 6 PM IST"
+  },
+  {
+   "question": "where to keep brand identification",
+   "measured": "brand frames 39.88 s to the end",
+   "chose": "Ad · VibeForge pill with their mark on every brand frame, brand colours only on the paid part"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "ladder rung 4 and the rubric footer touched the video band",
+   "fix": "tighter row padding, card tops moved up"
+  },
+  {
+   "problem": "335-line stack overlapped its number and source line",
+   "fix": "stack 130 wide, source moved into the card label"
+  },
+  {
+   "problem": "frame 0 had an empty top band (hook card faded in)",
+   "fix": "hook card static from frame 0"
+  }
+ ],
+ "verdict": "pending",
+ "revisions": [
+  {
+   "version": "V2",
+   "date": "2026-10-27",
+   "change": "Registration deadline moved to 1 Dec. Manvendra supplied a 10 s replacement clip; spliced into the raw in silence on the 24 fps grid, re-trimmed, beats after 60 s retimed to the new words, deadline text updated, unconfirmed time and submit date dropped.",
+   "lesson": "For a pickup line, splice the new clip into the RAW at silence points and rerun the whole trim; the trim before the splice comes out identical, so only beats after it move. Check loudness of the pickup against the line it replaces (here 0.1 LU apart, no gain)."
+  }
+ ]
+}

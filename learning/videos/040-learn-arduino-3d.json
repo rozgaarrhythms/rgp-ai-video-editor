@@ -1,0 +1,53 @@
+{
+  "id": "040-learn-arduino-3d",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-24",
+  "runtime_s": 25.1,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 24.04 s, 3 Flow parts",
+    "room": "NYC street, daytime",
+    "framing": "16 shots incl. punch-ins",
+    "audio": "voice -18.6 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 7 dark, street kept",
+    "silence_trim": "24.04 s to 21.50 s, 12 segments",
+    "speaker": "wide / square / off, no pip",
+    "music": "bg-music.mp3 pre-gain -6.0 dB; bed 10.0 LU under voice",
+    "mix_lufs": -19.5,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "the source reel never names the tool",
+      "measured": "web search 24 Oct: no exact match for 'Learn Arduino: Explore, Understand, Build'",
+      "chose": "no proof window, no imitation of its UI; board, lessons and sketch drawn in code; DM link flagged as a blocker in STATUS.md"
+    },
+    {
+      "question": "how to say '3D board you can spin around' in Type 7",
+      "measured": "an SVG Uno (686 x 534, the board's mm x 10) inside a CSS perspective div",
+      "chose": "rotateX 52 + rotateZ turntable, one full spin on 'spin around', flatten to camera before the pins light so the callouts read"
+    },
+    {
+      "question": "pip shape",
+      "measured": "pip spans x 696-1036, y 1056-1396: right of 887 below 860",
+      "chose": "not used; wide / square / off only"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "first layout put the 2x2 bench, the board and its counter past x 887 below y 860",
+      "fix": "right limit RL = 887 for anything below 860; bench cells 390 wide; board 740 wide at x 130"
+    },
+    {
+      "problem": "tilted, spinning board poked left of x 80",
+      "fix": "board shrinks to 0.8 while tilted (shrink * tilt), full size once flat"
+    }
+  ],
+  "verdict": "pending"
+}

@@ -1,0 +1,46 @@
+{
+ "type": "7 dark (reel.py)",
+ "date": "2026-11-13",
+ "id": "063-token-minimising",
+ "verdict": "pending",
+ "runtime_s": 51.6,
+ "source": {
+  "clips": 8,
+  "resolution": "1920x1080 23.98 fps VFR Flow AI clone, normalised to 24 CFR",
+  "orientation": "landscape",
+  "room": "seated side angle, dark studio, brown oversized hoodie",
+  "audio": "voice -20.2 LUFS"
+ },
+ "settings": {
+  "master": "1080x1920",
+  "silence_trim": "65.67 s to 47.96 s, 24 pieces",
+  "music": "bg-music.mp3 pre-gain -8.8 dB; bed 10.0 LU under voice",
+  "mix_lufs": -20.8,
+  "graphic_font": "Plus Jakarta Sans",
+  "captions": "Type 5 locked, 22 chars"
+ },
+ "decisions": [
+  {
+   "question": "Edit type when the heads-up said 'your pick' and the reference was cream motion graphics",
+   "measured": "raw is the clone seated in the dark studio, same plate as 050/051",
+   "chose": "Type 7 dark on reel.py, mechanisms for every beat, one proof"
+  },
+  {
+   "question": "Research stills",
+   "measured": "2 of 6 were dead captures (Access Denied, a bot check), 1 had a cookie banner",
+   "chose": "Gizmodo headline still plus the memo line re-checked on TNW, set as a pull quote"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Transcribe step failed: whisper not found",
+   "cause": "the shell PATH in this session lacked the Python 3.13 bin dir",
+   "fix": "export PATH with /Library/Frameworks/Python.framework/Versions/3.13/bin before reel.py transcribe"
+  },
+  {
+   "problem": "The key's shaft never drew",
+   "cause": "ramp() takes frames and seconds; it was fed a 0..1 progress",
+   "fix": "plain clamp on progress"
+  }
+ ]
+}

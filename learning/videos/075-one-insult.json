@@ -1,0 +1,64 @@
+{
+ "type": "reanimate test: cut-out collage copy of a reference reel (src/Collage kit, composition OneInsult)",
+ "date": "2026-11-22",
+ "id": "075-one-insult",
+ "runtime_s": 27.07,
+ "verdict": "sent to Manvendra's Telegram, awaiting",
+ "source": {
+  "clips": 1,
+  "resolution": "reference reel 720x1280 at 15 fps, 27.07 s, 11 scenes; rebuilt at 1080x1920 30 fps, poses held 2 frames",
+  "audio": "the reference's own VO + music, timing test only, not postable"
+ },
+ "settings": {
+  "pose_rate_fps": 15,
+  "grain_sigma": 6,
+  "vignette_corner_pct": 61,
+  "cut_lead_s": "0 to 0.25 before the word; text on the word",
+  "typewriter_cps": 16,
+  "rounds": 2
+ },
+ "decisions": [
+  {
+   "question": "How to prove the copy is not the reference",
+   "measured": "2 of the first 5 Commons photos WERE the reference's own",
+   "chose": "reference-reuse check against the ref contact sheets before any asset is used; now mandatory in the visual researcher"
+  },
+  {
+   "question": "How to verify a copy whose pixels all differ",
+   "measured": "compare.ts mean mismatch 52 % (meaningless with new assets); scdet cut times 0 ms on all 7 hard cuts",
+   "chose": "judge by cut times, activity curves and side-by-side sheets, not pixel mismatch"
+  },
+  {
+   "question": "Group photos for a single person cut-out",
+   "measured": "foreground lift fused 4 people into one subject",
+   "chose": "cutout --person (Vision person instance mask), keep the instance under the crop centre, then harden alpha to a scissor edge"
+  },
+  {
+   "question": "Type size from a 720 px reference",
+   "measured": "round 1 type ~33 % small",
+   "chose": "scale every reference pixel by 1080/720 = 1.5"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Commons 429 for the whole machine",
+   "cause": "two sessions fetching in bursts",
+   "fix": "one fetcher per machine, 15 s between files, backoff to minutes; check mime type, a 429 body saves as .jpg"
+  },
+  {
+   "problem": "No fist photo to pair with the open palm",
+   "cause": "Commons has no matching set",
+   "fix": "open-hand slap (squash + impact shake); replacement animation needs a two-pose set, generate or shoot it next time"
+  },
+  {
+   "problem": "Person masks have soft feathered edges",
+   "cause": "Vision person mask is a soft matte",
+   "fix": "blur 1.2, threshold 130-140, min-filter 3: crisp die-cut edge"
+  },
+  {
+   "problem": "8 parallel remotion stills hung",
+   "cause": "8 Chrome instances contending",
+   "fix": "render stills sequentially or at most 4 at once"
+  }
+ ]
+}

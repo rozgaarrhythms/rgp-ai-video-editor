@@ -1,0 +1,56 @@
+{
+ "type": "Spotlight, Manvendra's white-world house edit on a LANDSCAPE Flow take (band + motion zone, full-screen cards)",
+ "date": "2026-11-29",
+ "id": "079-opus-video-prompts",
+ "runtime_s": 50.1,
+ "verdict": "V1 QA: one fix (GitHub star count unreadable at phone size). V2 adds a '\u2605 16.7K STARS' callout chip popping off the highlighted line on 'starred'; V2 QA lead APPROVED 29 Nov, handed to posting with the 703 kit PDF",
+ "source": "Flow 7 parts 1920x1080 24fps (FINAL master 57.7 s), reel.py edl/media/transcribe -> 44.0 s; src/Opus079, composition Opus079",
+ "settings": {
+  "lead_s": 2.5,
+  "band": "x 36 y 829 1008x567 r 26",
+  "top_zone": "y 270-800",
+  "chest_caption": "y 1262, 50 px Jakarta 700, white + shadow",
+  "bed_gap_lu": 10.0,
+  "mix": "-22.1 LUFS, peak -1.0 dBFS (alimiter 0.89 after sfx)"
+ },
+ "decisions": [
+  {
+   "decision": "Cold open built for real from a repo prompt (techhalla-498547), adapted by Opus 5.5, recorded by Playwright seek(t) at 120 fps + tmix 4",
+   "why": "Part 5 says 'the intro you just saw came from one of those prompts'; only true if done this way. Prompt saved in Raw/opus-intro-prompt.md and printed in the kit"
+  },
+  {
+   "decision": "Landscape take as a band with motion above, cards full screen for explainer beats",
+   "why": "Hard rule: never crop Manvendra's landscape to a face-filling 9:16 (077 V1 rejection)"
+  },
+  {
+   "decision": "reel.py gained video.json lead_s (silent cold open before the first word): voice adelay, bed measured after the lead, mux frames + lead",
+   "why": "079's 2.5 s intro precedes part 1"
+  },
+  {
+   "decision": "COMMENT 703 card through all of part 7",
+   "why": "Flow refused the spoken keyword"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Big Say words and tiles crossed x 80 / 1000 once the Card camera drifted",
+   "cause": "Walk Card drift (+-18 px) and entry scale 1.05 around x 540",
+   "fix": "Card content starts at x 100-104 and big words stay <= 150 px for 9-10 letters; checked by counting dark pixels outside the zone per still"
+  },
+  {
+   "problem": "Peak hit 0.0 dBFS after the sfx were mixed over reel.py's mix",
+   "cause": "amix normalize=0 sums peaks",
+   "fix": "alimiter limit 0.89 after the amix"
+  },
+  {
+   "problem": "rm on a shell variable path was blocked by the safety check",
+   "cause": "rm -f $W/*.png",
+   "fix": "Use fresh dirs or \"${W:?}\" in scratch clean-ups"
+  },
+  {
+   "problem": "A real page's key number reads too small inside a 760 px window",
+   "cause": "GitHub's '16.7k stars' is ~19 px tall at that scale",
+   "fix": "Sweep the line AND pop a big callout chip (72 px number, the same scale as the stat chips) with a leader from the end of the highlight, never on top of the text"
+  }
+ ]
+}

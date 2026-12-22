@@ -1,0 +1,63 @@
+{
+  "id": "025-agentcraft",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-09",
+  "runtime_s": 38.667,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 40.0 s, 12 punch-in cuts, several mid-speech",
+    "room": "his pink room",
+    "framing": "Apple Vision 4 fps, 0 false detections",
+    "audio": "voice -16.4 LUFS, extracted by timestamp"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 11,
+    "beat_mean_s": 3.19,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall",
+      "hero"
+    ],
+    "style": "Type 7 dark stage",
+    "silence_trim": "40.0 -> 35.08 s, 14 segments",
+    "grade": "same as 024",
+    "music": "bg-music.mp3 pre-gain -5.4 dB + sidechain; bed 10.0 LU under voice",
+    "mix_lufs": -17.2,
+    "av_lag_ms": 0,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "no style given",
+      "measured": "024 brief was the latest (dark, trim, 10 LU)",
+      "chose": "carry it over; Type 7 dark, pink room kept"
+    },
+    {
+      "question": "proof",
+      "measured": "README ships 14 screenshots from a real run, matching the script beat for beat",
+      "chose": "README screenshots as proof per step; mechanisms for the team split and the merge/push safety"
+    },
+    {
+      "question": "'nothing reaches GitHub until you press push'",
+      "measured": "README: nothing is ever pushed, agents have no git network access",
+      "chose": "screen shows AGENTS CAN NEVER PUSH; flagged"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "punch-ins mid-speech make some face-track shots shorter than one 4 fps sample",
+      "fix": "face_track.py skips empty shots"
+    },
+    {
+      "problem": "same bed pre-gain landed 11.6 LU under a hotter voice",
+      "fix": "recalibrate pre-gain per video to hold 10 LU, measured on the bed alone"
+    }
+  ],
+  "verdict": "pending"
+}

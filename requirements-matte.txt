@@ -1,0 +1,2 @@
+# ./setup.sh --matte : background removal without Apple Vision (Linux, Windows, or lumos style 01)
+rembg[cpu]>=2.0.60

@@ -1,0 +1,46 @@
+{
+  "id": "001-design-skills",
+  "type": 1,
+  "brand": "RR",
+  "date": "2026-08-03",
+  "runtime_s": 96.9,
+  "source": {
+    "clips": 1, "resolution": "1920x1080", "orientation": "landscape",
+    "rotation_flag": 0, "camera": "tripod, locked off",
+    "room": "lit blue and pink, busy, plenty visible",
+    "framing": "medium shot, seated, head and torso"
+  },
+  "settings": {
+    "caption_y": 1058, "caption_size": 54,
+    "motion_zone": "372 to 1022", "chip_y": 258,
+    "speaker_strip_scale": 1.3, "speaker_strip_headY": 1156,
+    "speaker_hero_scale": 2.0, "speaker_hero_headY": 1004,
+    "room_card": "yes, top 1300, radius 28",
+    "beats": 22, "hero_windows": 5, "generated_assets": 6
+  },
+  "decisions": [
+    {"question": "cut him out, or use the room as a card",
+     "measured": "room lit blue and pink, high key",
+     "chose": "cut out with Apple Vision, then rebuild the room as a graded card",
+     "why": "a bright landscape card reads as a lit rectangle pasted on black"},
+    {"question": "how far above the card should he sit",
+     "measured": "card top 1300", "chose": "head at 1156, so 144px clear",
+     "why": "breaking out of the card is what makes it look designed not composited"},
+    {"question": "how many images to generate",
+     "measured": "22 beats, most are typography and diagrams",
+     "chose": "6 generated, everything else drawn in Remotion",
+     "why": "code can fake most of it; generate only what it cannot"}
+  ],
+  "problems": [
+    {"what": "V1 buried his mouth under the Instagram bottom chrome",
+     "cause": "head placed at y1518, chrome covers below y1500",
+     "fix": "raised every band, pulled scale back to 1.3, verified on a still with the chrome drawn on"},
+    {"what": "the third summary stamp was never seen",
+     "cause": "a hero window started on the exact frame the stamp fired",
+     "fix": "extended the beat 0.6s past the spoken line"},
+    {"what": "proper noun wrong on screen",
+     "cause": "speech to text writes pronunciation: Kielkowski for Kowalski",
+     "fix": "manual caption pass before render, now a checklist item"}
+  ],
+  "verdict": "absolutely mind-boggling, I did not expect this to be this good"
+}

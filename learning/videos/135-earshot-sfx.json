@@ -1,0 +1,21 @@
+{
+ "id": "135",
+ "slug": "135-earshot-sfx",
+ "date": "2026-12-09",
+ "format": "Faceless reel template (tools/faceless), dark, Kokoro af_heart 1.2",
+ "settings": {"bed_gap_lu": 21.3, "mix_lufs": -14.2, "true_peak_dbtp": -1.7, "duration_s": 47.57, "beats": 13, "limit_db": -3.3},
+ "decisions": [
+  {"what": "Every sfx made with earshot itself (pip from GitHub, CPU, no listen extra) into public/earshot135/; swap/CTA whooshes via new reel.json keys sfx_term / sfx_cta", "measure": "38 sfx, none from walk-sfx"},
+  {"what": "Featured sounds (3 real footsteps, click, campfire) written as float WAV boosted +12 to +17 dB so they survive the builder's flat -25 dB sfx gain", "measure": "footsteps peak at the -3.3 dBFS limiter, alone in the pause"},
+  {"what": "New per-beat gap_before (build.py): 1.9 s pause after 'gravel' so the three real footsteps play alone; terminal animation re-timed from data/timeline.json so output lines land on each step", "measure": "steps at +0.75/1.25/1.75 s after 'on gravel'"},
+  {"what": "Counter gained media (filmBlock) so the 922 counter sits over the site recording", "measure": "one-line cards.tsx change"},
+  {"what": "Site recorded with timed playwright screenshots -> ffmpeg concat (playwright's own video needs a separate ffmpeg download)", "measure": "44.8 s clip, used at from 29 s"}
+ ],
+ "problems": [
+  {"p": "a 16:9 film below y 860 is laid out at 803 px from x 84; its 4 px white ring lands at x 891 and crosses the rail (QA 196 px / 55 px)", "fix": "keep films above the rail: hook clip re-cut to 2.67:1; site clip letterboxed whole (fit contain) in a 2.1:1 frame and the Counter title dropped"},
+  {"p": "true peak -1.4 dBTP with boosted float sfx", "fix": "reel.json limit_db -3.3 -> TP -1.7"},
+  {"p": "Counter to 1.1 showed '1.0 GB': Counter rounds to `round` (default 1) before formatting decimals", "fix": "round: 0.1 (any decimal Counter needs round = 10^-decimals)"},
+  {"p": "re-runs auto-number V2/V3", "fix": "deleted superseded failing renders before the final run so the clean build is V1"}
+ ],
+ "verdict": "RGP self-check passed; pending QA lead"
+}

@@ -1,0 +1,696 @@
+{
+ "id": "080",
+ "comp": "MB080",
+ "slug": "080-19-animation-principles",
+ "layout": "splitFace",
+ "title": "19 animation rules your AI designs skip",
+ "subtitle": "(in under 30 seconds)",
+ "fps": 30,
+ "total_s": 30.06,
+ "frames": 1010,
+ "end_frames": 108,
+ "voice": "motion/080/voice.wav",
+ "mix": "motion/080/mix.wav",
+ "beats": [
+  {
+   "n": 1,
+   "term": "Exaggeration",
+   "demo": "keypadShake",
+   "line": "Push feedback past real life. A wrong passcode shakes the whole keypad.",
+   "before": "dots shake",
+   "after": "whole keypad shakes",
+   "s": 0.0,
+   "e": 1.75,
+   "matched": true,
+   "ws": 0.0,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 2,
+   "term": "Origin awareness",
+   "demo": "originMenu",
+   "line": "Things grow from where you tapped, not from the centre.",
+   "before": "pops from the centre",
+   "after": "grows from the tap",
+   "s": 1.75,
+   "e": 3.25,
+   "matched": true,
+   "ws": 1.8,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 3,
+   "term": "Staggering",
+   "demo": "staggerList",
+   "line": "Bring items in one after another, never all at once.",
+   "before": "all at once",
+   "after": "one after another",
+   "s": 3.25,
+   "e": 4.29,
+   "matched": true,
+   "ws": 3.3,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 4,
+   "term": "Squash and stretch",
+   "demo": "squashToggle",
+   "line": "Squish on impact, stretch in motion. Soft, not stiff.",
+   "before": "rigid slide",
+   "after": "stretches, then lands",
+   "s": 4.29,
+   "e": 5.83,
+   "matched": true,
+   "ws": 4.34,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 5,
+   "term": "Rubber banding",
+   "demo": "rubberBand",
+   "line": "Pull past the end and it stretches, then springs back.",
+   "before": "hard stop",
+   "after": "stretches back",
+   "s": 5.83,
+   "e": 7.01,
+   "matched": true,
+   "ws": 5.88,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 6,
+   "term": "Doherty threshold",
+   "demo": "dohertySearch",
+   "line": "Answer in under 400 ms or it feels like waiting.",
+   "before": "1.2 s to answer",
+   "after": "0.3 s to answer",
+   "s": 7.01,
+   "e": 8.27,
+   "matched": true,
+   "ws": 7.06,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 7,
+   "term": "Anticipation",
+   "demo": "anticipationLaunch",
+   "line": "A small wind up before the big move.",
+   "before": "flies off cold",
+   "after": "dips, then launches",
+   "s": 8.27,
+   "e": 9.61,
+   "matched": true,
+   "ws": 8.32,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 8,
+   "term": "Fitts's law",
+   "demo": "fittsTarget",
+   "line": "Bigger and closer targets are faster to hit.",
+   "before": "small and far",
+   "after": "big and near",
+   "s": 9.61,
+   "e": 10.71,
+   "matched": true,
+   "ws": 9.66,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 9,
+   "term": "Slow in, slow out",
+   "demo": "easeSlider",
+   "line": "Nothing real starts or stops instantly. Ease in, ease out.",
+   "before": "same speed",
+   "after": "eases both ends",
+   "s": 10.71,
+   "e": 12.35,
+   "matched": true,
+   "ws": 10.76,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 10,
+   "term": "Hick's law",
+   "demo": "hickChoices",
+   "line": "More choices, slower decisions.",
+   "before": "12 options",
+   "after": "3 options",
+   "s": 12.35,
+   "e": 13.45,
+   "matched": true,
+   "ws": 12.4,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 11,
+   "term": "Follow through",
+   "demo": "followThrough",
+   "line": "The details keep moving a beat after the main thing stops.",
+   "before": "stops dead",
+   "after": "badge settles after",
+   "s": 13.45,
+   "e": 14.67,
+   "matched": true,
+   "ws": 13.5,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 12,
+   "term": "Arcs",
+   "demo": "arcsFly",
+   "line": "Real things move in curves, not straight lines.",
+   "before": "straight lines",
+   "after": "curved paths",
+   "s": 14.67,
+   "e": 15.53,
+   "matched": true,
+   "ws": 14.72,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 13,
+   "term": "Von Restorff effect",
+   "demo": "restorffPlans",
+   "line": "The one that looks different gets noticed.",
+   "before": "all the same",
+   "after": "one stands out",
+   "s": 15.53,
+   "e": 17.07,
+   "matched": true,
+   "ws": 15.58,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 14,
+   "term": "Timing",
+   "demo": "timingCounter",
+   "line": "Too slow feels laggy, too fast feels jumpy. Keep it under 300 ms.",
+   "before": "900 ms",
+   "after": "250 ms",
+   "s": 17.07,
+   "e": 18.05,
+   "matched": true,
+   "ws": 17.12,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 15,
+   "term": "Interruptible motion",
+   "demo": "interruptSheet",
+   "line": "Let people change their mind mid animation.",
+   "before": "finishes first",
+   "after": "reverses mid-way",
+   "s": 18.05,
+   "e": 19.59,
+   "matched": true,
+   "ws": 18.1,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 16,
+   "term": "Secondary action",
+   "demo": "likeBurst",
+   "line": "A small flourish that backs up the main one.",
+   "before": "just turns red",
+   "after": "heart bursts",
+   "s": 19.59,
+   "e": 21.05,
+   "matched": true,
+   "ws": 19.64,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 17,
+   "term": "Solid drawing",
+   "demo": "tiltCard",
+   "line": "Give flat UI depth. The card tilts toward your cursor.",
+   "before": "flat",
+   "after": "tilts with depth",
+   "s": 21.05,
+   "e": 22.37,
+   "matched": true,
+   "ws": 21.1,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 18,
+   "term": "Frequency of use",
+   "demo": "frequencyButton",
+   "line": "The more often it is used, the less it should animate.",
+   "before": "bounces every tap",
+   "after": "just responds",
+   "s": 22.37,
+   "e": 23.77,
+   "matched": true,
+   "ws": 22.42,
+   "card": null,
+   "k": {}
+  },
+  {
+   "n": 19,
+   "term": "Peak end rule",
+   "demo": "peakEndUpload",
+   "line": "People remember the best part and the ending. End on a win.",
+   "before": "just ends",
+   "after": "ends on a peak",
+   "s": 23.77,
+   "e": 25.17,
+   "matched": true,
+   "ws": 23.82,
+   "card": null,
+   "k": {}
+  }
+ ],
+ "title_lines": [
+  "19 animation rules",
+  "your AI designs skip"
+ ],
+ "face": null,
+ "captions": [
+  {
+   "t": "Exaggeration,",
+   "s": 0.0,
+   "e": 1.8
+  },
+  {
+   "t": "Origin awareness,",
+   "s": 1.8,
+   "e": 3.3
+  },
+  {
+   "t": "Staggering,",
+   "s": 3.3,
+   "e": 4.34
+  },
+  {
+   "t": "Squash and stretch,",
+   "s": 4.34,
+   "e": 5.88
+  },
+  {
+   "t": "Rubber banding,",
+   "s": 5.88,
+   "e": 7.06
+  },
+  {
+   "t": "Doherty threshold,",
+   "s": 7.06,
+   "e": 8.32
+  },
+  {
+   "t": "Anticipation,",
+   "s": 8.32,
+   "e": 9.66
+  },
+  {
+   "t": "Fitts's law,",
+   "s": 9.66,
+   "e": 10.76
+  },
+  {
+   "t": "Slow in, slow out,",
+   "s": 10.76,
+   "e": 12.4
+  },
+  {
+   "t": "Hick's law,",
+   "s": 12.4,
+   "e": 13.5
+  },
+  {
+   "t": "Follow through,",
+   "s": 13.5,
+   "e": 14.72
+  },
+  {
+   "t": "Arcs,",
+   "s": 14.72,
+   "e": 15.58
+  },
+  {
+   "t": "Von Restorff effect,",
+   "s": 15.58,
+   "e": 17.12
+  },
+  {
+   "t": "Timing,",
+   "s": 17.12,
+   "e": 18.1
+  },
+  {
+   "t": "Interruptible motion,",
+   "s": 18.1,
+   "e": 19.64
+  },
+  {
+   "t": "Secondary action,",
+   "s": 19.64,
+   "e": 21.1
+  },
+  {
+   "t": "Solid drawing,",
+   "s": 21.1,
+   "e": 22.42
+  },
+  {
+   "t": "Frequency of use,",
+   "s": 22.42,
+   "e": 23.82
+  },
+  {
+   "t": "Peak end rule.",
+   "s": 23.82,
+   "e": 25.22
+  },
+  {
+   "t": "Comment CHECKLIST",
+   "s": 25.22,
+   "e": 26.02
+  },
+  {
+   "t": "and I will send",
+   "s": 26.02,
+   "e": 26.6
+  },
+  {
+   "t": "you the PDF that",
+   "s": 26.6,
+   "e": 27.4
+  },
+  {
+   "t": "trains your Claude on",
+   "s": 27.4,
+   "e": 28.36
+  },
+  {
+   "t": "all 19.",
+   "s": 28.36,
+   "e": 29.36
+  }
+ ],
+ "cta": {
+  "match": "comment checklist",
+  "word": "CHECKLIST",
+  "pdf_title": "19 Animation Principles",
+  "pdf_sub": "The checklist that trains your Claude",
+  "note": "I will DM you the PDF",
+  "s": 25.17,
+  "e": 30.06,
+  "k": {}
+ },
+ "words": [
+  {
+   "w": "Exaggeration,",
+   "s": 0.0,
+   "e": 1.1
+  },
+  {
+   "w": "Origin",
+   "s": 1.8,
+   "e": 2.02
+  },
+  {
+   "w": "Awareness,",
+   "s": 2.02,
+   "e": 2.48
+  },
+  {
+   "w": "Staggering,",
+   "s": 3.3,
+   "e": 3.88
+  },
+  {
+   "w": "Squash",
+   "s": 4.34,
+   "e": 4.64
+  },
+  {
+   "w": "and",
+   "s": 4.64,
+   "e": 4.88
+  },
+  {
+   "w": "Stretch,",
+   "s": 4.88,
+   "e": 5.22
+  },
+  {
+   "w": "Rubber",
+   "s": 5.88,
+   "e": 6.0
+  },
+  {
+   "w": "Banding,",
+   "s": 6.0,
+   "e": 6.52
+  },
+  {
+   "w": "Doherty",
+   "s": 7.06,
+   "e": 7.32
+  },
+  {
+   "w": "Threshold,",
+   "s": 7.32,
+   "e": 7.76
+  },
+  {
+   "w": "Anticipation,",
+   "s": 8.32,
+   "e": 9.02
+  },
+  {
+   "w": "Fitts'",
+   "s": 9.66,
+   "e": 9.84
+  },
+  {
+   "w": "Law,",
+   "s": 10.02,
+   "e": 10.16
+  },
+  {
+   "w": "Slow",
+   "s": 10.76,
+   "e": 10.94
+  },
+  {
+   "w": "In",
+   "s": 10.94,
+   "e": 11.22
+  },
+  {
+   "w": "Slow",
+   "s": 11.22,
+   "e": 11.52
+  },
+  {
+   "w": "Out,",
+   "s": 11.52,
+   "e": 11.84
+  },
+  {
+   "w": "Hicks",
+   "s": 12.4,
+   "e": 12.56
+  },
+  {
+   "w": "Law,",
+   "s": 12.56,
+   "e": 12.86
+  },
+  {
+   "w": "Follow",
+   "s": 13.5,
+   "e": 13.66
+  },
+  {
+   "w": "Through,",
+   "s": 13.66,
+   "e": 14.0
+  },
+  {
+   "w": "Arcs,",
+   "s": 14.72,
+   "e": 15.0
+  },
+  {
+   "w": "von",
+   "s": 15.58,
+   "e": 15.68
+  },
+  {
+   "w": "Restorff",
+   "s": 15.68,
+   "e": 16.18
+  },
+  {
+   "w": "Effect,",
+   "s": 16.18,
+   "e": 16.38
+  },
+  {
+   "w": "Timing,",
+   "s": 17.12,
+   "e": 17.44
+  },
+  {
+   "w": "Interruptible",
+   "s": 18.1,
+   "e": 18.52
+  },
+  {
+   "w": "Motion,",
+   "s": 18.52,
+   "e": 18.86
+  },
+  {
+   "w": "Secondary",
+   "s": 19.64,
+   "e": 19.92
+  },
+  {
+   "w": "Action,",
+   "s": 19.92,
+   "e": 20.38
+  },
+  {
+   "w": "Solid",
+   "s": 21.1,
+   "e": 21.32
+  },
+  {
+   "w": "Drawing,",
+   "s": 21.32,
+   "e": 21.74
+  },
+  {
+   "w": "Frequency",
+   "s": 22.42,
+   "e": 22.68
+  },
+  {
+   "w": "of",
+   "s": 22.68,
+   "e": 22.94
+  },
+  {
+   "w": "Use,",
+   "s": 22.94,
+   "e": 23.2
+  },
+  {
+   "w": "Peak",
+   "s": 23.82,
+   "e": 23.94
+  },
+  {
+   "w": "End",
+   "s": 23.94,
+   "e": 24.2
+  },
+  {
+   "w": "Rule.",
+   "s": 24.2,
+   "e": 24.38
+  },
+  {
+   "w": "Comment",
+   "s": 25.22,
+   "e": 25.62
+  },
+  {
+   "w": "CHECKLIST",
+   "s": 25.62,
+   "e": 26.02
+  },
+  {
+   "w": "and",
+   "s": 26.02,
+   "e": 26.2
+  },
+  {
+   "w": "I",
+   "s": 26.2,
+   "e": 26.3
+  },
+  {
+   "w": "will",
+   "s": 26.3,
+   "e": 26.42
+  },
+  {
+   "w": "send",
+   "s": 26.42,
+   "e": 26.6
+  },
+  {
+   "w": "you",
+   "s": 26.6,
+   "e": 26.7
+  },
+  {
+   "w": "the",
+   "s": 26.7,
+   "e": 26.82
+  },
+  {
+   "w": "PDF",
+   "s": 26.82,
+   "e": 27.16
+  },
+  {
+   "w": "that",
+   "s": 27.16,
+   "e": 27.4
+  },
+  {
+   "w": "trains",
+   "s": 27.4,
+   "e": 27.68
+  },
+  {
+   "w": "your",
+   "s": 27.68,
+   "e": 27.88
+  },
+  {
+   "w": "clot",
+   "s": 27.88,
+   "e": 28.16
+  },
+  {
+   "w": "on",
+   "s": 28.16,
+   "e": 28.36
+  },
+  {
+   "w": "all",
+   "s": 28.36,
+   "e": 28.52
+  },
+  {
+   "w": "19.",
+   "s": 28.52,
+   "e": 28.86
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "041-php2shell-hook-a",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-24",
+  "runtime_s": 44.4,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 48.04 s, 5 Flow clips (hook + 4 shared)",
+    "room": "pink home office",
+    "framing": "Flow punch-ins",
+    "audio": "voice -19.5 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 7 dark, patch notice, room kept",
+    "silence_trim": "48.04 s to 40.79 s",
+    "speaker": "wide / square / off, no pip",
+    "music": "bg-music.mp3 pre-gain -7.8 dB; bed 10.0 LU under voice",
+    "mix_lufs": -20.2,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "two hooks over one body",
+      "measured": "body word times shift ~1 s between A and B",
+      "chose": "one scene module (src/Php2Shell/scenes.tsx, makeScenes) bound to each film's own WORDS; only the hook beats differ"
+    },
+    {
+      "question": "how to show a live security vulnerability",
+      "measured": "a first build drawing the attack mechanics was stopped by a safety classifier",
+      "chose": "patch notice: reporting and php.net advisory as proof windows, motion only for facts and fix steps; the attack is never drawn"
+    },
+    {
+      "question": "claims stronger than the sources",
+      "measured": "Sansec: specific conditions needed, public exploits fail on default installs; finders Wiz, Calif, OpenAI Codex Security",
+      "chose": "WORST CASE beat carries Sansec's caveat on screen; Hook B credits the three finders by name"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "message bubble wrapped to two lines in the lower third",
+      "fix": "shorter message: 'Have you patched PHP2Shell yet?'"
+    },
+    {
+      "problem": "watchTowr ring showed for 0.4 s at the end of a 2.5 s beat",
+      "fix": "scroll 0.7 to 1.5 s, ring at 1.55 s; PageScroll push 0 so the ring stays registered"
+    }
+  ],
+  "verdict": "pending"
+}

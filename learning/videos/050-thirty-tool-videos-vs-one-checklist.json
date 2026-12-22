@@ -1,0 +1,40 @@
+{
+ "type": "7 dark (reel.py)",
+ "date": "2026-10-28",
+ "source": {
+  "clips": 8,
+  "resolution": "1920x1080 24 fps Flow AI clone",
+  "orientation": "landscape",
+  "room": "seated at a table, dark charcoal studio, white oversized tee, turned to an off-camera guest",
+  "audio": "voice -19.5 LUFS"
+ },
+ "verdict": "pending",
+ "id": "050-thirty-tool-videos-vs-one-checklist",
+ "runtime_s": 56.1,
+ "settings": {
+  "master": "1080x1920",
+  "silence_trim": "77.92 s to 52.50 s",
+  "music": "bg-music.mp3 pre-gain -8.4 dB; bed 10.0 LU under voice",
+  "mix_lufs": -20.2,
+  "graphic_font": "Plus Jakarta Sans",
+  "captions": "Type 5 locked, 22 chars"
+ },
+ "decisions": [
+  {
+   "question": "what proves '30 tool videos'",
+   "measured": "30 RR tool covers in Thumbnail Designer (R002-R025, N026-N028, N036, N039, N040)",
+   "chose": "real covers scroll and stop on N033"
+  },
+  {
+   "question": "voiced '19 security holes' vs done.json saying the 85K reel was the 16-item API key list",
+   "measured": "done.json entry 2 cover hook 'Leaking your API keys' = 033 (16 items); 032 = 19 items",
+   "chose": "no on-screen count; flagged for a re-voice"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "first render failed: mix.wav did not exist yet",
+   "fix": "run reel.py audio before rendering"
+  }
+ ]
+}

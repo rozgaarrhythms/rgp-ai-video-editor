@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolt Strike</title>
+<link rel="stylesheet" href="/app/tuner.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><span class="mark">⚡</span><span>Bolt Strike</span></div>
+
+  <div class="meta">
+    <label>W <input id="mW" type="number" step="2" min="16"></label>
+    <label>H <input id="mH" type="number" step="2" min="16"></label>
+    <label>FPS <input id="mFPS" type="number" step="1" min="1" max="120"></label>
+    <label>Frames <input id="mDUR" type="number" step="1" min="2"></label>
+    <label class="wide">Name <input id="mNAME" type="text"></label>
+    <label class="alphaTog" title="Render ProRes 4444 .mov with a real alpha channel, for layering in Premiere">
+      <input id="mALPHA" type="checkbox"> Transparent
+    </label>
+  </div>
+
+  <div class="acts">
+    <button id="bPreset" class="ghost" title="Reload the measured reference defaults">Reset to reference</button>
+    <button id="bSave" class="ghost">Save preset</button>
+    <button id="bLoad" class="ghost">Load preset</button>
+    <button id="bRender" class="go">Render</button>
+  </div>
+</header>
+
+<main>
+  <!-- LAYERS -->
+  <aside class="panel layers">
+    <h2>Layers</h2>
+    <ul id="layerList"></ul>
+    <div class="hint">Top of the list draws first. Click a layer to edit it.</div>
+  </aside>
+
+  <!-- STAGE -->
+  <section class="stage">
+    <div class="viewport" id="viewport">
+      <div class="canvasWrap" id="canvasWrap">
+        <canvas id="cv"></canvas>
+        <video id="ref" src="/assets/reference.mp4" muted playsinline preload="auto"></video>
+      </div>
+    </div>
+
+    <div class="transport">
+      <button id="bPlay" class="play" title="Space">▶</button>
+      <span class="tc" id="tc">00:00 · f0</span>
+      <input id="scrub" type="range" min="0" step="1" value="0">
+      <label class="onion" title="Blend the original reference over your build to match it">
+        Reference
+        <input id="refMix" type="range" min="0" max="100" value="0">
+        <span id="refMixV" class="num">0%</span>
+      </label>
+    </div>
+
+    <div class="timeline">
+      <div class="tlHead"><span id="tlLayerName">—</span><span class="tlHint">click a track to add a key · drag to move · double-click to delete</span></div>
+      <div id="tracks" class="tracks"></div>
+      <div class="playhead" id="playhead"></div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES -->
+  <aside class="panel props">
+    <h2>Properties <span id="propLayer" class="sub"></span></h2>
+
+    <div class="row2">
+      <label class="chk"><input type="checkbox" id="pVis"> Visible</label>
+      <label>Seed <input type="number" id="pSeed" class="mini"></label>
+    </div>
+    <div class="row2">
+      <label>Time offset <input type="number" id="pOff" class="mini" step="1"> f</label>
+      <label>Speed <input type="number" id="pSpd" class="mini" step="0.05"></label>
+    </div>
+
+    <div id="propList"></div>
+  </aside>
+</main>
+
+<!-- render progress -->
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="mdTitle">Rendering</h3>
+    <div class="prog"><div id="mdBar"></div></div>
+    <p id="mdMsg" class="mdMsg">Drawing frames…</p>
+    <button id="mdClose" class="ghost" hidden>Close</button>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept="application/json" hidden>
+
+<script src="/app/engine.js"></script>
+<script src="/app/ui.js"></script>
+</body>
+</html>

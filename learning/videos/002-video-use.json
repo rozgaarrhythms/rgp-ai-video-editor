@@ -1,0 +1,42 @@
+{
+  "id": "002-video-use",
+  "type": 1,
+  "brand": "RR",
+  "date": "2026-08-11",
+  "runtime_s": 50.6,
+  "source": {
+    "clips": 1, "resolution": "3840x2160", "orientation": "portrait",
+    "rotation_flag": 90, "camera": "handheld selfie",
+    "room": "bright cream wall, almost none visible",
+    "framing": "extreme close up, fills the frame"
+  },
+  "settings": {
+    "caption_y": 1058, "caption_size": 54,
+    "speaker_strip_scale": 0.375, "speaker_strip_headY": 1130,
+    "speaker_hero_scale": 0.66, "speaker_hero_headY": 500,
+    "speaker_bottom_fade_from": 0.74,
+    "room_card": "none",
+    "drift_correction": "yes, damped 0.85",
+    "beats": 15, "hero_windows": 2, "generated_assets": 1
+  },
+  "decisions": [
+    {"question": "room card or not",
+     "measured": "room_plate returned 48 percent holes, bottom two bands entirely empty",
+     "chose": "no card, cutout on the void with warm glow",
+     "why": "he covers the frame the whole take, there is no room to recover. Above roughly 25 percent holes, skip it"},
+    {"question": "drift correction",
+     "measured": "head wandered 272px horizontally, 137px vertically",
+     "chose": "per frame track, smoothed 1.6s, damped to 0.85",
+     "why": "removes the slow wander but keeps natural movement, full correction looks dead"},
+    {"question": "speaker scale",
+     "measured": "test render put his mouth at y1676, chrome starts at 1500",
+     "chose": "0.375, which puts the mouth at 1434",
+     "why": "measured off a render, never from arithmetic. A close up cannot both clear the caption and reach the frame bottom, so he ends as a bust with a faded edge"}
+  ],
+  "problems": [
+    {"what": "would have produced a landscape matte for a portrait pipeline",
+     "cause": "file was 3840x2160 with rotation flag 90, so actually portrait. ffmpeg honours the flag, AVFoundation does not",
+     "fix": "normalise the source to display orientation before anything else"}
+  ],
+  "verdict": "approved, shipped as V1"
+}

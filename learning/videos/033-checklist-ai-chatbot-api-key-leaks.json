@@ -1,0 +1,45 @@
+{
+  "id": "033-checklist-ai-chatbot-api-key-leaks",
+  "type": 8,
+  "brand": "RR",
+  "date": "2026-10-14",
+  "runtime_s": 29.13,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 28.04 s",
+    "room": "green screen",
+    "framing": "three Flow shots, head top 126 / 117 / 154 px, shifted 0 / +11 / -26",
+    "audio": "voice -20.2 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 8 dark",
+    "silence_trim": "28.04 s to 25.54 s, 2.50 s removed, 11 segments",
+    "speaker": "scale 0.75, head top 1070, fade 260 px into black",
+    "list": "16 items, 9 left, 7 right at 50 px chips",
+    "music": "bg-music.mp3 pre-gain -8.7 dB; bed 10.0 LU under voice",
+    "mix_lufs": -21.0,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "Manvendra asked for dark mode",
+      "measured": "#F0313D passes on near-black; #CF2029 is the light-ground red",
+      "chose": "DARK theme in src/Type8/film.tsx, one prop"
+    },
+    {
+      "question": "blend his crop from the bottom",
+      "measured": "a mask alone leaves the frame edge visible on dark",
+      "chose": "260 px mask + ground gradient below y 1560"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "speech-to-text and render",
+      "fix": "whisper: 'n variables' for env variables, 'don't lock secrets' for log, 'proxy APIs through server'; labels are written, so none show"
+    }
+  ],
+  "verdict": "pending"
+}

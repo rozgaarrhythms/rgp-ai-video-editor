@@ -1,0 +1,20 @@
+{
+  "name": "rgp-lumos-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render:launch": "remotion render LaunchFilm out/launch-16x9.mp4",
+    "render:tidbit": "remotion render OrderDiaries002 out/daily-tidbit.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.469",
+    "remotion": "4.0.469",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.3.0"
+  }
+}

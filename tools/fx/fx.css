@@ -1,0 +1,892 @@
+/* ══════════════════════════════════════════════════════════════════
+   RGP · Transition & Effect demo engines
+   Every demo is one <div class="stg" data-e="engine"> with layer
+   children. Animations run only when .run is present, which the
+   IntersectionObserver adds, so 300 tiles cost nothing off-screen.
+
+   Timing contract, obeyed by every engine:
+     0-18%    hold the BEFORE state
+     18-82%   the move
+     82-100%  hold the AFTER state
+   played `infinite alternate`, so each tile shows the change, holds,
+   and shows it in reverse. One loop = 2 x --dur.
+   ══════════════════════════════════════════════════════════════════ */
+
+@property --p  { syntax:"<percentage>"; inherits:false; initial-value:0% }
+@property --n  { syntax:"<number>";     inherits:false; initial-value:0 }
+@property --k  { syntax:"<number>";     inherits:false; initial-value:1 }
+@property --deg{ syntax:"<angle>";      inherits:false; initial-value:0deg }
+
+.stg{
+  position:relative; overflow:hidden; border-radius:3px;
+  background:#000; isolation:isolate; aspect-ratio:9/16;
+  transform:translateZ(0);
+  --dur:var(--gdur,1.5s); --ease:cubic-bezier(.65,.05,.36,1);
+}
+.stg *{ animation-play-state:inherit }
+.stg .l{
+  position:absolute; inset:0; background-size:cover; background-position:center;
+  background-image:var(--imgA); backface-visibility:hidden;
+}
+.stg .b{ background-image:var(--imgB); opacity:0 }
+.stg .ov{ position:absolute; inset:0; opacity:0; pointer-events:none }
+.stg video.l{ object-fit:cover; width:100%; height:100% }
+
+/* the whole page can be frozen */
+body.paused .stg *{ animation-play-state:paused !important }
+
+/* ── generic keyframes reused by many engines ───────────────────── */
+@keyframes kFade  {0%,18%{opacity:0} 82%,100%{opacity:1}}
+@keyframes kFadeO {0%,18%{opacity:1} 82%,100%{opacity:0}}
+@keyframes kStep  {0%,49.9%{opacity:0} 50%,100%{opacity:1}}
+@keyframes kSpike {0%,20%{opacity:0} 50%{opacity:1} 80%,100%{opacity:0}}
+
+.run .b{ animation:kFade var(--dur) var(--ease) infinite alternate }
+
+/* ══ DISSOLVE ═══════════════════════════════════════════════════ */
+.run[data-e="dip"] .b { animation:kStep var(--dur) steps(1,end) infinite alternate }
+.stg[data-e="dip"] .ov{ background:var(--dipc,#000) }
+.run[data-e="dip"] .ov{ animation:kSpike var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="additive"] .b{ mix-blend-mode:screen }
+@keyframes kAddA{0%,50%{opacity:1} 82%,100%{opacity:0}}
+.run[data-e="additive"] .a{ animation:kAddA var(--dur) ease-in-out infinite alternate }
+@keyframes kAddB{0%,18%{opacity:0} 50%{opacity:.92} 82%,100%{opacity:1}}
+.run[data-e="additive"] .b{ animation:kAddB var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="nonadd"] .b{ mix-blend-mode:lighten }
+.run[data-e="nonadd"] .a{ animation:kAddA var(--dur) linear infinite alternate }
+.run[data-e="nonadd"] .b{ animation:kAddB var(--dur) linear infinite alternate }
+
+.run[data-e="dither"] .b { animation:kFade var(--dur) steps(7,end) infinite alternate }
+.stg[data-e="dither"] .ov{ background-image:var(--noise); background-size:120px; mix-blend-mode:overlay }
+.run[data-e="dither"] .ov{ animation:kSpike var(--dur) linear infinite alternate }
+
+@keyframes kBdA{0%,18%{filter:blur(0px);opacity:1} 50%{filter:blur(var(--bmax,14px));opacity:1} 82%,100%{filter:blur(var(--bmax,14px));opacity:0}}
+@keyframes kBdB{0%,18%{filter:blur(var(--bmax,14px));opacity:0} 50%{filter:blur(var(--bmax,14px));opacity:1} 82%,100%{filter:blur(0px);opacity:1}}
+.run[data-e="blurdiss"] .a,.run[data-e="warpdiss"] .a{ animation:kBdA var(--dur) var(--ease) infinite alternate }
+.run[data-e="blurdiss"] .b,.run[data-e="warpdiss"] .b{ animation:kBdB var(--dur) var(--ease) infinite alternate }
+@keyframes kWarpOn{0%,24%{filter:none} 25%,74%{filter:url(#fxwarp)} 75%,100%{filter:none}}
+.run[data-e="warpdiss"] .l{ animation-name:kBdA,kWarpOn; animation-duration:var(--dur); animation-iteration-count:infinite; animation-direction:alternate }
+.run[data-e="warpdiss"] .b{ animation-name:kBdB,kWarpOn }
+
+.stg[data-e="lumadiss"] .b{ mix-blend-mode:lighten }
+@keyframes kLumB{0%,18%{opacity:0;filter:brightness(1.6) contrast(1.4)} 82%,100%{opacity:1;filter:none}}
+.run[data-e="lumadiss"] .b{ animation:kLumB var(--dur) var(--ease) infinite alternate }
+.run[data-e="lumadiss"] .a{ animation:kAddA var(--dur) var(--ease) infinite alternate }
+
+@keyframes kMorphA{0%,18%{opacity:1;transform:scale(1) skewX(0)} 82%,100%{opacity:0;transform:scale(1.04) skewX(1.2deg);filter:blur(1.5px)}}
+@keyframes kMorphB{0%,18%{opacity:0;transform:scale(.97) skewX(-1.2deg);filter:blur(1.5px)} 82%,100%{opacity:1;transform:scale(1) skewX(0);filter:none}}
+.run[data-e="morph"] .a{ animation:kMorphA var(--dur) ease-in-out infinite alternate }
+.run[data-e="morph"] .b{ animation:kMorphB var(--dur) ease-in-out infinite alternate }
+
+@keyframes kZdA{0%,18%{opacity:1;transform:scale(1)} 82%,100%{opacity:0;transform:scale(1.28)}}
+@keyframes kZdB{0%,18%{opacity:0;transform:scale(.82)} 82%,100%{opacity:1;transform:scale(1)}}
+.run[data-e="zoomdiss"] .a{ animation:kZdA var(--dur) var(--ease) infinite alternate }
+.run[data-e="zoomdiss"] .b{ animation:kZdB var(--dur) var(--ease) infinite alternate }
+
+/* ══ WIPE ═══════════════════════════════════════════════════════ */
+.stg[data-e="wipe"] .b,.stg[data-e="gradwipe"] .b{
+  opacity:1;
+  --mk:linear-gradient(var(--ang,90deg), #000 0 calc(50% - var(--soft,0%)/2), transparent calc(50% + var(--soft,0%)/2) 100%);
+  -webkit-mask-image:var(--mk); mask-image:var(--mk);
+  -webkit-mask-size:260% 260%; mask-size:260% 260%;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+}
+@keyframes kWipe{0%,18%{-webkit-mask-position:100% 100%;mask-position:100% 100%} 82%,100%{-webkit-mask-position:0% 0%;mask-position:0% 0%}}
+.run[data-e="wipe"] .b,.run[data-e="gradwipe"] .b{ animation:kWipe var(--dur) var(--ease) infinite alternate }
+.stg[data-e="gradwipe"] .b{ --soft:64% }
+
+.stg[data-e="barn"] .b{ opacity:1; clip-path:inset(var(--ci,0 50% 0 50%)) }
+@keyframes kBarnX{0%,18%{clip-path:inset(0 50% 0 50%)} 82%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes kBarnY{0%,18%{clip-path:inset(50% 0 50% 0)} 82%,100%{clip-path:inset(0 0 0 0)}}
+.run[data-e="barn"] .b{ animation:kBarnX var(--dur) var(--ease) infinite alternate }
+.run[data-e="barn"][data-axis="y"] .b{ animation-name:kBarnY }
+
+.stg[data-e="clock"] .b{
+  opacity:1;
+  --mk:conic-gradient(from -90deg, #000 var(--deg), transparent 0);
+  -webkit-mask-image:var(--mk); mask-image:var(--mk);
+}
+@keyframes kClock{0%,18%{--deg:0deg} 82%,100%{--deg:360deg}}
+.run[data-e="clock"] .b{ animation:kClock var(--dur) var(--ease) infinite alternate }
+
+/* shape irises: clip-path built from --n so it scales without touching the image */
+.stg[data-e="iris"] .b{ opacity:1 }
+.stg[data-e="iris"][data-shape="circle"]  .b{ clip-path:circle(calc(var(--n)*78%) at var(--ox,50%) var(--oy,50%)) }
+.stg[data-e="iris"][data-shape="rect"]    .b{ clip-path:inset(calc(50% - var(--n)*50%) calc(50% - var(--n)*50%)) }
+.stg[data-e="iris"][data-shape="diamond"] .b{ clip-path:polygon(50% calc(50% - var(--n)*72%), calc(50% + var(--n)*72%) 50%, 50% calc(50% + var(--n)*72%), calc(50% - var(--n)*72%) 50%) }
+.stg[data-e="iris"][data-shape="tri"]     .b{ clip-path:polygon(50% calc(50% - var(--n)*78%), calc(50% + var(--n)*70%) calc(50% + var(--n)*45%), calc(50% - var(--n)*70%) calc(50% + var(--n)*45%)) }
+.stg[data-e="iris"][data-shape="star"]    .b{ clip-path:polygon(
+  50% calc(50% - var(--n)*80%), calc(50% + var(--n)*18%) calc(50% - var(--n)*25%),
+  calc(50% + var(--n)*76%) calc(50% - var(--n)*25%), calc(50% + var(--n)*29%) calc(50% + var(--n)*10%),
+  calc(50% + var(--n)*47%) calc(50% + var(--n)*65%), 50% calc(50% + var(--n)*30%),
+  calc(50% - var(--n)*47%) calc(50% + var(--n)*65%), calc(50% - var(--n)*29%) calc(50% + var(--n)*10%),
+  calc(50% - var(--n)*76%) calc(50% - var(--n)*25%), calc(50% - var(--n)*18%) calc(50% - var(--n)*25%)) }
+.stg[data-e="iris"][data-shape="heart"]   .b{ clip-path:polygon(
+  50% calc(50% + var(--n)*70%), calc(50% - var(--n)*62%) calc(50% + var(--n)*4%),
+  calc(50% - var(--n)*62%) calc(50% - var(--n)*36%), calc(50% - var(--n)*30%) calc(50% - var(--n)*58%),
+  50% calc(50% - var(--n)*34%), calc(50% + var(--n)*30%) calc(50% - var(--n)*58%),
+  calc(50% + var(--n)*62%) calc(50% - var(--n)*36%), calc(50% + var(--n)*62%) calc(50% + var(--n)*4%)) }
+@keyframes kIris{0%,18%{--n:0} 82%,100%{--n:1}}
+.run[data-e="iris"] .b{ animation:kIris var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="circlecrop"] .b{ opacity:1; clip-path:circle(calc(var(--n)*78%) at 50% 50%) }
+.stg[data-e="circlecrop"] .ov{ background:var(--dipc,#0D0D0D); opacity:1 }
+.stg[data-e="circlecrop"] .a{ clip-path:circle(calc((1 - var(--n))*78%) at 50% 50%) }
+@keyframes kCC{0%,18%{--n:0} 82%,100%{--n:1}}
+.run[data-e="circlecrop"] .b,.run[data-e="circlecrop"] .a{ animation:kCC var(--dur) var(--ease) infinite alternate }
+.stg[data-e="circlecrop"] .a{ z-index:3 } .stg[data-e="circlecrop"] .b{ z-index:2 } .stg[data-e="circlecrop"] .ov{ z-index:1 }
+
+.stg[data-e="blinds"] .b{
+  opacity:1;
+  --mk:repeating-linear-gradient(var(--bang,180deg), #000 0 var(--p), transparent var(--p) calc(100%/var(--bands,8)));
+  -webkit-mask-image:var(--mk); mask-image:var(--mk);
+}
+@keyframes kBlinds{0%,18%{--p:0%} 82%,100%{--p:12.5%}}
+.run[data-e="blinds"] .b{ animation:kBlinds var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="squeeze"] .b{ opacity:1; z-index:1 }
+@keyframes kSqA{0%,18%{transform:scaleY(1)} 82%,100%{transform:scaleY(0)}}
+@keyframes kSqAx{0%,18%{transform:scaleX(1)} 82%,100%{transform:scaleX(0)}}
+.stg[data-e="squeeze"] .a{ z-index:2 }
+.run[data-e="squeeze"] .a{ animation:kSqA var(--dur) var(--ease) infinite alternate }
+.run[data-e="squeeze"][data-axis="x"] .a{ animation-name:kSqAx }
+
+@keyframes kWindA{0%,18%{opacity:1;transform:translateX(0);filter:blur(0)} 82%,100%{opacity:0;transform:translateX(60%);filter:blur(18px)}}
+.run[data-e="wind"] .a{ animation:kWindA var(--dur) var(--ease) infinite alternate }
+
+@keyframes kDist{0%,18%{opacity:0;filter:contrast(2.4) saturate(0)} 50%{opacity:.6;filter:contrast(2.4) saturate(0)} 82%,100%{opacity:1;filter:none}}
+.run[data-e="distance"] .b{ animation:kDist var(--dur) linear infinite alternate }
+
+/* ══ SLIDE / PUSH ═══════════════════════════════════════════════ */
+@keyframes kSlideB{0%,18%{transform:translate(var(--dx,-100%),var(--dy,0))} 82%,100%{transform:translate(0,0)}}
+@keyframes kPushA {0%,18%{transform:translate(0,0)} 82%,100%{transform:translate(calc(var(--dx,-100%)*-1),calc(var(--dy,0)*-1))}}
+@keyframes kRevA  {0%,18%{transform:translate(0,0)} 82%,100%{transform:translate(var(--dx,100%),var(--dy,0))}}
+.stg[data-e="slide"] .b,.stg[data-e="push"] .b,.stg[data-e="stackslide"] .b{ opacity:1 }
+.run[data-e="slide"] .b,.run[data-e="push"] .b{ animation:kSlideB var(--dur) var(--ease) infinite alternate }
+.run[data-e="push"] .a{ animation:kPushA var(--dur) var(--ease) infinite alternate }
+.stg[data-e="reveal"] .b{ opacity:1; z-index:1 } .stg[data-e="reveal"] .a{ z-index:2 }
+.run[data-e="reveal"] .a{ animation:kRevA var(--dur) var(--ease) infinite alternate }
+
+@keyframes kStackB{0%,18%{transform:translate(var(--dx,-100%),0) scale(.9)} 82%,100%{transform:translate(0,0) scale(1)}}
+@keyframes kStackA{0%,18%{transform:scale(1);filter:brightness(1)} 82%,100%{transform:scale(1.12) translateY(-6%);filter:brightness(.4)}}
+.run[data-e="stackslide"] .b{ animation:kStackB var(--dur) var(--ease) infinite alternate }
+.run[data-e="stackslide"] .a{ animation:kStackA var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="splitpush"] .b,.stg[data-e="centresplit"] .b{ opacity:1; z-index:1 }
+.stg[data-e="splitpush"] .a,.stg[data-e="centresplit"] .a{ z-index:2; clip-path:inset(0 0 50% 0) }
+.stg[data-e="splitpush"] .a2,.stg[data-e="centresplit"] .a2{ z-index:2; clip-path:inset(50% 0 0 0) }
+@keyframes kSpU{0%,18%{transform:translateY(0)} 82%,100%{transform:translateY(-100%)}}
+@keyframes kSpD{0%,18%{transform:translateY(0)} 82%,100%{transform:translateY(100%)}}
+.run[data-e="splitpush"] .a,.run[data-e="centresplit"] .a { animation:kSpU var(--dur) var(--ease) infinite alternate }
+.run[data-e="splitpush"] .a2,.run[data-e="centresplit"] .a2{ animation:kSpD var(--dur) var(--ease) infinite alternate }
+
+/* ══ ZOOM ═══════════════════════════════════════════════════════ */
+@keyframes kZpA{0%,18%{transform:scale(1);opacity:1} 82%,100%{transform:scale(var(--s,2.4));opacity:0}}
+.stg[data-e="zoompunch"] .b{ opacity:1; z-index:1 } .stg[data-e="zoompunch"] .a{ z-index:2 }
+.run[data-e="zoompunch"] .a{ animation:kZpA var(--dur) cubic-bezier(.7,0,.9,.3) infinite alternate }
+
+@keyframes kZoA{0%,18%{transform:scale(1);opacity:1} 82%,100%{transform:scale(.4);opacity:0}}
+.stg[data-e="zoomout"] .b{ opacity:1; z-index:1 } .stg[data-e="zoomout"] .a{ z-index:2 }
+.run[data-e="zoomout"] .a{ animation:kZoA var(--dur) cubic-bezier(.7,0,.9,.3) infinite alternate }
+
+@keyframes kCzA{0%,18%{transform:scale(1);opacity:1;filter:blur(0)} 60%{filter:blur(16px)} 82%,100%{transform:scale(2.2);opacity:0;filter:blur(22px)}}
+@keyframes kCzB{0%,18%{transform:scale(.5);opacity:0;filter:blur(22px)} 82%,100%{transform:scale(1);opacity:1;filter:blur(0)}}
+.run[data-e="crosszoom"] .a,.run[data-e="zoomblur"] .a,.run[data-e="prismzoom"] .a{ animation:kCzA var(--dur) var(--ease) infinite alternate }
+.run[data-e="crosszoom"] .b,.run[data-e="zoomblur"] .b,.run[data-e="prismzoom"] .b{ animation:kCzB var(--dur) var(--ease) infinite alternate }
+@keyframes kPrism{0%,30%{filter:none} 31%,69%{filter:url(#fxrgb)} 70%,100%{filter:none}}
+.run[data-e="prismzoom"] .l{ animation-name:kCzA,kPrism }
+.run[data-e="prismzoom"] .b{ animation-name:kCzB,kPrism }
+
+@keyframes kDzA{0%,18%{transform:scale(1) perspective(400px) translateZ(0);opacity:1} 82%,100%{transform:scale(1.9) perspective(400px) translateZ(90px);opacity:0}}
+.stg[data-e="dollyzoom"] .b{ opacity:1;z-index:1 } .stg[data-e="dollyzoom"] .a{ z-index:2 }
+.run[data-e="dollyzoom"] .a{ animation:kDzA var(--dur) ease-in-out infinite alternate }
+
+@keyframes kRec{0%,18%{transform:scale(1);opacity:1} 82%,100%{transform:scale(4.5);opacity:0}}
+.stg[data-e="recursive"] .b{ opacity:1;z-index:1 } .stg[data-e="recursive"] .a{ z-index:2 }
+.run[data-e="recursive"] .a{ animation:kRec var(--dur) cubic-bezier(.5,0,.8,.2) infinite alternate }
+
+@keyframes kSnap{0%,18%{transform:scale(1)} 40%{transform:scale(1.35)} 60%{transform:scale(1.35)} 82%,100%{transform:scale(2.6);opacity:0}}
+.stg[data-e="scalesnap"] .b{ opacity:1;z-index:1 } .stg[data-e="scalesnap"] .a{ z-index:2 }
+.run[data-e="scalesnap"] .a{ animation:kSnap var(--dur) steps(1,end) infinite alternate }
+
+/* ══ WHIP / CAMERA ══════════════════════════════════════════════ */
+@keyframes kWhipA{0%,18%{transform:translate(0,0);filter:blur(0);opacity:1} 50%{transform:translate(calc(var(--dx,-130%)/2),calc(var(--dy,0)/2));filter:blur(20px);opacity:1} 82%,100%{transform:translate(var(--dx,-130%),var(--dy,0));filter:blur(26px);opacity:0}}
+@keyframes kWhipB{0%,18%{transform:translate(calc(var(--dx,-130%)*-1),calc(var(--dy,0)*-1));filter:blur(26px);opacity:0} 50%{filter:blur(20px);opacity:1} 82%,100%{transform:translate(0,0);filter:blur(0);opacity:1}}
+.run[data-e="whip"] .a,.run[data-e="whipcam"] .a{ animation:kWhipA var(--dur) cubic-bezier(.6,0,.4,1) infinite alternate }
+.run[data-e="whip"] .b,.run[data-e="whipcam"] .b{ animation:kWhipB var(--dur) cubic-bezier(.6,0,.4,1) infinite alternate }
+
+@keyframes kShakeL{0%,20%{transform:translate(0,0)} 46%{transform:translate(-5%,3%) rotate(-1.4deg)} 52%{transform:translate(5%,-3%) rotate(1.4deg)} 58%{transform:translate(-3%,-2%) rotate(.8deg)} 64%{transform:translate(2%,2%) rotate(-.5deg)} 80%,100%{transform:translate(0,0)}}
+.run[data-e="shakecut"] .l,.run[data-e="handheld"] .l{ animation:kShakeL var(--dur) linear infinite alternate }
+.run[data-e="shakecut"] .b,.run[data-e="handheld"] .b{ animation:kShakeL var(--dur) linear infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+@keyframes kShakeS{0%,20%{transform:translate(0,0)} 44%{transform:translate(-1.5%,1%)} 52%{transform:translate(1.5%,-1%)} 62%{transform:translate(-.8%,-.6%)} 80%,100%{transform:translate(0,0)}}
+.run[data-e="handheld"] .l{ animation-name:kShakeS }
+.run[data-e="handheld"] .b{ animation-name:kShakeS,kStep }
+.stg[data-e="shakecut"] .l,.stg[data-e="handheld"] .l{ scale:1.12 }
+
+@keyframes kRollA{0%,18%{transform:rotate(0) scale(1);opacity:1} 82%,100%{transform:rotate(-24deg) scale(1.5);opacity:0}}
+@keyframes kRollB{0%,18%{transform:rotate(24deg) scale(1.5);opacity:0} 82%,100%{transform:rotate(0) scale(1);opacity:1}}
+.run[data-e="roll"] .a,.run[data-e="spinblur"] .a{ animation:kRollA var(--dur) var(--ease) infinite alternate }
+.run[data-e="roll"] .b,.run[data-e="spinblur"] .b{ animation:kRollB var(--dur) var(--ease) infinite alternate }
+@keyframes kSpinBl{0%,18%{filter:blur(0)} 50%{filter:blur(14px)} 82%,100%{filter:blur(0)}}
+.run[data-e="spinblur"] .l{ animation-name:kRollA,kSpinBl }
+.run[data-e="spinblur"] .b{ animation-name:kRollB,kSpinBl }
+
+@keyframes kMbA{0%,18%{filter:blur(0);opacity:1} 50%{filter:blur(10px)} 82%,100%{filter:blur(0);opacity:0}}
+.run[data-e="mblurcut"] .a{ animation:kMbA var(--dur) ease-in-out infinite alternate }
+
+/* ══ GLITCH ═════════════════════════════════════════════════════ */
+@keyframes kGl{0%,30%{filter:none;transform:translateX(0)}
+  34%{filter:url(#fxrgb);transform:translateX(-2.5%)}
+  42%{filter:url(#fxrgb2);transform:translateX(2%)}
+  50%{filter:url(#fxrgb);transform:translateX(-1.5%)}
+  58%{filter:url(#fxrgb2);transform:translateX(2.5%)}
+  66%{filter:url(#fxrgb);transform:translateX(-1%)}
+  70%,100%{filter:none;transform:translateX(0)}}
+.run[data-e="rgbglitch"] .l{ animation:kGl var(--dur) steps(1,end) infinite alternate }
+.run[data-e="rgbglitch"] .b{ animation:kGl var(--dur) steps(1,end) infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kTearA{0%,25%{clip-path:inset(0 0 0 0);transform:translateX(0)}
+  35%{clip-path:inset(0 0 62% 0);transform:translateX(-7%)}
+  45%{clip-path:inset(38% 0 30% 0);transform:translateX(6%)}
+  55%{clip-path:inset(64% 0 0 0);transform:translateX(-4%)}
+  65%{clip-path:inset(12% 0 70% 0);transform:translateX(8%)}
+  75%,100%{clip-path:inset(0 0 100% 0);transform:translateX(0)}}
+.stg[data-e="tear"] .b{ opacity:1;z-index:1 } .stg[data-e="tear"] .a{ z-index:2 }
+.run[data-e="tear"] .a{ animation:kTearA var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kMosh{0%,18%{filter:none;opacity:1} 40%{filter:url(#fxwarp) saturate(1.6)} 60%{filter:url(#fxwarp) saturate(1.6);opacity:1} 82%,100%{filter:none;opacity:0}}
+.run[data-e="datamosh"] .a{ animation:kMosh var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="signalloss"] .ov,.stg[data-e="static"] .ov{ background-image:var(--noise); background-size:90px; mix-blend-mode:screen }
+.run[data-e="signalloss"] .ov{ animation:kSpike var(--dur) steps(2,end) infinite alternate }
+.run[data-e="signalloss"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="scanroll"] .ov{ background:linear-gradient(180deg,transparent 0 42%,rgba(255,255,255,.5) 47% 53%,transparent 58% 100%); opacity:1 }
+@keyframes kScanRoll{0%,18%{transform:translateY(-110%)} 82%,100%{transform:translateY(110%)}}
+.run[data-e="scanroll"] .ov{ animation:kScanRoll var(--dur) linear infinite alternate }
+.run[data-e="scanroll"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kSort{0%,25%{filter:none} 30%,70%{filter:url(#fxsort)} 75%,100%{filter:none}}
+.run[data-e="pixelsort"] .l{ animation:kSort var(--dur) steps(1,end) infinite alternate }
+.run[data-e="pixelsort"] .b{ animation:kSort var(--dur) steps(1,end) infinite alternate, kFade var(--dur) steps(4,end) infinite alternate }
+
+@keyframes kStut{0%,20%{opacity:0} 30%{opacity:1} 40%{opacity:0} 50%{opacity:1} 60%{opacity:0} 70%,100%{opacity:1}}
+.run[data-e="stutter"] .b,.run[data-e="framerep"] .b{ animation:kStut var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kComp{0%,18%{--k:1} 50%{--k:16} 82%,100%{--k:1}}
+.stg[data-e="compress"] .l{ image-rendering:pixelated; width:calc(100%/var(--k)); height:calc(100%/var(--k)); inset:auto; left:0; top:0; transform:scale(var(--k)); transform-origin:0 0 }
+.run[data-e="compress"] .l{ animation:kComp var(--dur) steps(6,end) infinite alternate }
+.run[data-e="compress"] .b{ animation:kComp var(--dur) steps(6,end) infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="vhsroll"] .ov{ background:linear-gradient(180deg,transparent 0 40%,rgba(255,255,255,.32) 44% 50%,rgba(0,0,0,.5) 50% 56%,transparent 60%); opacity:1 }
+@keyframes kVhs{0%,18%{transform:translateY(-120%)} 82%,100%{transform:translateY(120%)}}
+.run[data-e="vhsroll"] .ov{ animation:kVhs var(--dur) linear infinite alternate }
+@keyframes kVhsL{0%,18%{transform:translateY(0);filter:saturate(1.3)} 50%{transform:translateY(-8%)} 82%,100%{transform:translateY(0)}}
+.run[data-e="vhsroll"] .l{ animation:kVhsL var(--dur) linear infinite alternate }
+.run[data-e="vhsroll"] .b{ animation:kVhsL var(--dur) linear infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+
+/* ══ LIGHT ══════════════════════════════════════════════════════ */
+.stg[data-e="flash"] .ov{ background:var(--fc,#fff) }
+@keyframes kFlashOv{0%,38%{opacity:0} 50%{opacity:1} 62%,100%{opacity:0}}
+.run[data-e="flash"] .ov{ animation:kFlashOv var(--dur) linear infinite alternate }
+.run[data-e="flash"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="leak"] .ov,.stg[data-e="filmburn"] .ov{
+  background:radial-gradient(120% 70% at 108% 12%, rgba(255,214,142,.98) 0%, rgba(255,132,58,.85) 26%, rgba(214,44,32,.5) 48%, transparent 74%);
+  mix-blend-mode:screen;
+}
+.stg[data-e="filmburn"] .ov{ background:radial-gradient(90% 90% at 50% 118%, rgba(255,255,240,1) 0%, rgba(255,168,54,.95) 24%, rgba(196,38,20,.7) 44%, transparent 70%) }
+.run[data-e="leak"] .ov,.run[data-e="filmburn"] .ov{ animation:kSpike var(--dur) ease-in-out infinite alternate }
+.run[data-e="leak"] .b,.run[data-e="filmburn"] .b{ animation:kFade var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="flare"] .ov{ background:radial-gradient(closest-side, rgba(255,255,255,1), rgba(160,200,255,.7) 30%, transparent 72%); width:64%; aspect-ratio:1; inset:auto; top:18%; left:-40%; mix-blend-mode:screen; opacity:1; border-radius:50% }
+@keyframes kFlare{0%,18%{transform:translateX(0)} 82%,100%{transform:translateX(230%)}}
+.run[data-e="flare"] .ov{ animation:kFlare var(--dur) ease-in-out infinite alternate }
+.run[data-e="flare"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kBloomL{0%,18%{filter:none} 50%{filter:brightness(2.6) contrast(1.3) blur(3px)} 82%,100%{filter:none}}
+.run[data-e="bloom"] .l,.run[data-e="glowdiss"] .l{ animation:kBloomL var(--dur) ease-in-out infinite alternate }
+.run[data-e="bloom"] .b,.run[data-e="glowdiss"] .b{ animation:kBloomL var(--dur) ease-in-out infinite alternate, kFade var(--dur) ease-in-out infinite alternate }
+
+@keyframes kHalo{0%,18%{filter:none} 50%{filter:url(#fxhalation) brightness(1.16)} 82%,100%{filter:none}}
+.run[data-e="halation"] .l{ animation:kHalo var(--dur) ease-in-out infinite alternate }
+.run[data-e="halation"] .b{ animation:kHalo var(--dur) ease-in-out infinite alternate, kFade var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="prism"] .ov{ background:linear-gradient(105deg,transparent 0 34%,rgba(255,0,90,.55) 40%,rgba(255,230,0,.5) 46%,rgba(0,220,180,.5) 52%,rgba(60,90,255,.55) 58%,transparent 66% 100%); background-size:280% 100%; mix-blend-mode:screen; opacity:1 }
+@keyframes kPrismSweep{0%,18%{background-position:130% 0} 82%,100%{background-position:-130% 0}}
+.run[data-e="prism"] .ov{ animation:kPrismSweep var(--dur) ease-in-out infinite alternate }
+.run[data-e="prism"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="streak"] .ov{ background:linear-gradient(90deg,transparent,rgba(120,190,255,.9) 45%,rgba(190,225,255,1) 50%,rgba(120,190,255,.9) 55%,transparent); height:16%; inset:auto; top:34%; left:0; right:0; filter:blur(5px); mix-blend-mode:screen }
+.run[data-e="streak"] .ov{ animation:kSpike var(--dur) ease-in-out infinite alternate }
+.run[data-e="streak"] .b{ animation:kFade var(--dur) ease-in-out infinite alternate }
+
+/* ══ DISTORT ════════════════════════════════════════════════════ */
+@keyframes kFxOn{0%,26%{filter:none} 30%,70%{filter:var(--fxf)} 74%,100%{filter:none}}
+.stg[data-e="warp"],.stg[data-e="ripple"],.stg[data-e="wave"],.stg[data-e="twirl"],
+.stg[data-e="bulge"],.stg[data-e="pinch"],.stg[data-e="melt"],.stg[data-e="fisheye"]{ --fxf:url(#fxwarp) }
+.stg[data-e="ripple"]{ --fxf:url(#fxripple) } .stg[data-e="wave"]{ --fxf:url(#fxwave) }
+.stg[data-e="bulge"],.stg[data-e="fisheye"]{ --fxf:url(#fxbulge) } .stg[data-e="melt"]{ --fxf:url(#fxmelt) }
+.run[data-e="warp"] .l,.run[data-e="ripple"] .l,.run[data-e="wave"] .l,.run[data-e="twirl"] .l,
+.run[data-e="bulge"] .l,.run[data-e="pinch"] .l,.run[data-e="melt"] .l,.run[data-e="fisheye"] .l{
+  animation:kFxOn var(--dur) steps(1,end) infinite alternate }
+.run[data-e="warp"] .b,.run[data-e="ripple"] .b,.run[data-e="wave"] .b,.run[data-e="twirl"] .b,
+.run[data-e="bulge"] .b,.run[data-e="pinch"] .b,.run[data-e="melt"] .b,.run[data-e="fisheye"] .b{
+  animation:kFxOn var(--dur) steps(1,end) infinite alternate, kFade var(--dur) var(--ease) infinite alternate }
+@keyframes kTwirl{0%,18%{transform:rotate(0) scale(1)} 50%{transform:rotate(140deg) scale(1.7)} 82%,100%{transform:rotate(0) scale(1)}}
+.run[data-e="twirl"] .l{ animation-name:kFxOn,kTwirl } .run[data-e="twirl"] .b{ animation-name:kFxOn,kTwirl,kFade }
+
+@keyframes kStretchA{0%,18%{transform:scale(1,1);opacity:1} 82%,100%{transform:scale(.06,2.4);opacity:0}}
+.stg[data-e="stretch"] .b{ opacity:1;z-index:1 } .stg[data-e="stretch"] .a{ z-index:2 }
+.run[data-e="stretch"] .a{ animation:kStretchA var(--dur) cubic-bezier(.7,0,.9,.2) infinite alternate }
+
+@keyframes kKal{0%,18%{transform:scale(1) rotate(0);filter:none} 50%{transform:scale(2.1) rotate(35deg);filter:url(#fxkal)} 82%,100%{transform:scale(1) rotate(0);filter:none}}
+.run[data-e="kaleido"] .l{ animation:kKal var(--dur) steps(1,end) infinite alternate }
+.run[data-e="kaleido"] .b{ animation:kKal var(--dur) steps(1,end) infinite alternate, kFade var(--dur) linear infinite alternate }
+
+/* ══ 3D ═════════════════════════════════════════════════════════ */
+.stg[data-e="flip"],.stg[data-e="cube"],.stg[data-e="fold"],.stg[data-e="door"],
+.stg[data-e="perspush"],.stg[data-e="depth"],.stg[data-e="peel"]{ perspective:520px; transform-style:preserve-3d }
+.stg[data-e="flip"] .l,.stg[data-e="cube"] .l{ backface-visibility:hidden }
+@keyframes kFlipA{0%,18%{transform:rotateY(0)} 82%,100%{transform:rotateY(180deg)}}
+@keyframes kFlipB{0%,18%{transform:rotateY(-180deg);opacity:1} 82%,100%{transform:rotateY(0);opacity:1}}
+.stg[data-e="flip"] .b{ opacity:1 }
+.run[data-e="flip"] .a{ animation:kFlipA var(--dur) var(--ease) infinite alternate }
+.run[data-e="flip"] .b{ animation:kFlipB var(--dur) var(--ease) infinite alternate }
+
+@keyframes kCubeA{0%,18%{transform:translateZ(72px) rotateY(0)} 82%,100%{transform:rotateY(-90deg) translateZ(72px)}}
+@keyframes kCubeB{0%,18%{transform:rotateY(90deg) translateZ(72px);opacity:1} 82%,100%{transform:translateZ(72px) rotateY(0);opacity:1}}
+.stg[data-e="cube"] .b{ opacity:1 }
+.run[data-e="cube"] .a{ animation:kCubeA var(--dur) var(--ease) infinite alternate }
+.run[data-e="cube"] .b{ animation:kCubeB var(--dur) var(--ease) infinite alternate }
+
+@keyframes kPeel{0%,18%{transform:rotateY(0) rotateX(0);clip-path:inset(0)} 82%,100%{transform:rotateY(-72deg) rotateX(12deg);opacity:0}}
+.stg[data-e="peel"] .a,.stg[data-e="door"] .a{ transform-origin:left center }
+.stg[data-e="peel"] .b,.stg[data-e="door"] .b,.stg[data-e="fold"] .b,.stg[data-e="perspush"] .b,.stg[data-e="depth"] .b{ opacity:1;z-index:1 }
+.stg[data-e="peel"] .a,.stg[data-e="door"] .a,.stg[data-e="fold"] .a,.stg[data-e="perspush"] .a,.stg[data-e="depth"] .a{ z-index:2 }
+.run[data-e="peel"] .a{ animation:kPeel var(--dur) var(--ease) infinite alternate }
+@keyframes kDoor{0%,18%{transform:rotateY(0)} 82%,100%{transform:rotateY(-88deg)}}
+.run[data-e="door"] .a{ animation:kDoor var(--dur) var(--ease) infinite alternate }
+@keyframes kFold{0%,18%{transform:rotateX(0) scaleY(1)} 82%,100%{transform:rotateX(84deg) scaleY(.6);opacity:0}}
+.stg[data-e="fold"] .a{ transform-origin:center top }
+.run[data-e="fold"] .a{ animation:kFold var(--dur) var(--ease) infinite alternate }
+@keyframes kPerspA{0%,18%{transform:rotateY(0) translateZ(0);opacity:1} 82%,100%{transform:rotateY(46deg) translateZ(-180px) translateX(-30%);opacity:0}}
+.run[data-e="perspush"] .a{ animation:kPerspA var(--dur) var(--ease) infinite alternate }
+@keyframes kDepthA{0%,18%{transform:translateZ(0) scale(1);opacity:1} 82%,100%{transform:translateZ(260px) scale(1.1);opacity:0}}
+.run[data-e="depth"] .a{ animation:kDepthA var(--dur) cubic-bezier(.6,0,.8,.3) infinite alternate }
+
+/* ══ MASK / OBJECT REVEAL ═══════════════════════════════════════ */
+.stg[data-e="objwipe"] .ov{ background:linear-gradient(90deg,transparent 0 8%,#0b0b0c 22% 78%,transparent 92% 100%); background-size:220% 100%; opacity:1 }
+@keyframes kObj{0%,14%{background-position:150% 0} 86%,100%{background-position:-150% 0}}
+.run[data-e="objwipe"] .ov{ animation:kObj var(--dur) cubic-bezier(.5,0,.5,1) infinite alternate }
+.run[data-e="objwipe"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="roto"] .b{ opacity:1; z-index:1 }
+.stg[data-e="roto"] .a{ z-index:2; clip-path:ellipse(calc(30% + var(--n)*0%) 42% at 50% 74%) }
+@keyframes kRoto{0%,18%{clip-path:inset(0)} 30%{clip-path:ellipse(34% 44% at 50% 72%)} 82%,100%{clip-path:ellipse(34% 44% at 50% 72%)}}
+.run[data-e="roto"] .a{ animation:kRoto var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="textmask"] .b,.stg[data-e="logomask"] .b,.stg[data-e="shapemask"] .b{ opacity:1 }
+.stg[data-e="textmask"] .ov{ background:var(--ground,#0b0b0c); opacity:1; z-index:3;
+  -webkit-mask-image:linear-gradient(#000,#000), var(--txtmask);
+  mask-image:linear-gradient(#000,#000), var(--txtmask);
+  -webkit-mask-size:100% 100%, var(--ms,100%) auto; mask-size:100% 100%, var(--ms,100%) auto;
+  -webkit-mask-position:center, center; mask-position:center, center;
+  -webkit-mask-repeat:no-repeat, no-repeat; mask-repeat:no-repeat, no-repeat;
+  -webkit-mask-composite:xor; mask-composite:exclude }
+@keyframes kTxtMask{0%,18%{--ms:6%} 82%,100%{--ms:520%}}
+@property --ms{ syntax:"<percentage>"; inherits:false; initial-value:100% }
+.run[data-e="textmask"] .ov,.run[data-e="logomask"] .ov{ animation:kTxtMask var(--dur) cubic-bezier(.6,0,.4,1) infinite alternate }
+.stg[data-e="logomask"] .ov{ background:var(--ground,#0b0b0c); opacity:1; z-index:3;
+  -webkit-mask-image:linear-gradient(#000,#000), var(--logomask);
+  mask-image:linear-gradient(#000,#000), var(--logomask);
+  -webkit-mask-size:100% 100%, var(--ms,100%) auto; mask-size:100% 100%, var(--ms,100%) auto;
+  -webkit-mask-position:center, center; mask-position:center, center;
+  -webkit-mask-repeat:no-repeat, no-repeat; mask-repeat:no-repeat, no-repeat;
+  -webkit-mask-composite:xor; mask-composite:exclude }
+
+.stg[data-e="lumamatte"] .b{ opacity:1;
+  --mk:radial-gradient(120% 90% at 50% 100%, #000 0 var(--p), transparent calc(var(--p) + 26%));
+  -webkit-mask-image:var(--mk); mask-image:var(--mk) }
+@keyframes kLumaM{0%,18%{--p:0%} 82%,100%{--p:100%}}
+.run[data-e="lumamatte"] .b{ animation:kLumaM var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="splitreveal"] .b{ opacity:1; clip-path:inset(0 0 0 var(--p,100%)) }
+@keyframes kSplitR{0%,18%{--p:100%} 82%,100%{--p:0%}}
+.run[data-e="splitreveal"] .b{ animation:kSplitR var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="shapemask"] .b{ clip-path:polygon(calc(var(--n)*-40%) 0, calc(var(--n)*120%) 0, calc(var(--n)*80%) 100%, calc(var(--n)*-80%) 100%) }
+.run[data-e="shapemask"] .b{ animation:kIris var(--dur) var(--ease) infinite alternate }
+
+.stg[data-e="matchframe"] .b{ opacity:1; clip-path:inset(calc(28% - var(--n)*28%) calc(30% - var(--n)*30%) calc(34% - var(--n)*34%) calc(30% - var(--n)*30%)) }
+.run[data-e="matchframe"] .b{ animation:kIris var(--dur) var(--ease) infinite alternate }
+
+/* ══ FILM / ANALOG TRANSITIONS ══════════════════════════════════ */
+.stg[data-e="splice"] .ov{ background:linear-gradient(90deg,transparent 46%,rgba(255,250,235,.92) 48% 52%,transparent 54%); opacity:1 }
+@keyframes kSplice{0%,40%{transform:translateX(-120%)} 60%,100%{transform:translateX(120%)}}
+.run[data-e="splice"] .ov{ animation:kSplice var(--dur) steps(3,end) infinite alternate }
+.run[data-e="splice"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="reelcue"] .ov{ background:radial-gradient(circle at 84% 14%, rgba(255,246,214,.95) 0 4%, transparent 5%); opacity:1 }
+.run[data-e="reelcue"] .ov{ animation:kSpike var(--dur) steps(2,end) infinite alternate }
+.run[data-e="reelcue"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="leader"] .ov{ background:
+  radial-gradient(circle at 50% 50%, transparent 0 22%, rgba(245,240,232,.5) 22.4% 23.4%, transparent 24%),
+  linear-gradient(0deg,transparent 49.4%,rgba(245,240,232,.5) 49.4% 50.6%,transparent 50.6%),
+  linear-gradient(90deg,transparent 49.4%,rgba(245,240,232,.5) 49.4% 50.6%,transparent 50.6%),
+  conic-gradient(from -90deg, rgba(0,0,0,.75) var(--deg), transparent 0); opacity:1 }
+.run[data-e="leader"] .ov{ animation:kClock var(--dur) linear infinite alternate }
+.run[data-e="leader"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kProjF{0%,20%{filter:brightness(1)} 34%{filter:brightness(1.9)} 42%{filter:brightness(.5)} 52%{filter:brightness(1.7)} 60%{filter:brightness(.7)} 80%,100%{filter:brightness(1)}}
+.run[data-e="projflick"] .l{ animation:kProjF var(--dur) steps(1,end) infinite alternate }
+.run[data-e="projflick"] .b{ animation:kProjF var(--dur) steps(1,end) infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+
+@keyframes kWeave{0%{transform:translate(0,0)} 25%{transform:translate(.5%,-.7%)} 50%{transform:translate(-.6%,.4%)} 75%{transform:translate(.3%,.6%)} 100%{transform:translate(-.3%,-.4%)}}
+.stg[data-e="gateweave"] .l{ scale:1.04 }
+.run[data-e="gateweave"] .l{ animation:kWeave calc(var(--dur)*.7) linear infinite alternate }
+.run[data-e="gateweave"] .b{ animation:kWeave calc(var(--dur)*.7) linear infinite alternate, kStep var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="scratchwipe"] .ov{ background:repeating-linear-gradient(92deg, transparent 0 7px, rgba(255,252,244,.7) 7px 8px, transparent 8px 19px); opacity:1 }
+@keyframes kScW{0%,18%{transform:translateX(-115%)} 82%,100%{transform:translateX(115%)}}
+.run[data-e="scratchwipe"] .ov{ animation:kScW var(--dur) linear infinite alternate }
+.run[data-e="scratchwipe"] .b{ animation:kStep var(--dur) steps(1,end) infinite alternate }
+
+/* ══ EFFECT ENGINES (single layer, before → after) ══════════════ */
+@keyframes kFilt{0%,18%{filter:var(--f0,none)} 82%,100%{filter:var(--f1,none)}}
+.run[data-e="filt"] .a{ animation:kFilt var(--dur) ease-in-out infinite alternate }
+.stg[data-e="filt"] .ov{ mix-blend-mode:soft-light }
+.stg[data-e="filt"][data-tint="teal"]  .ov{ background:linear-gradient(180deg,#0d5f6b,#0b2b33); mix-blend-mode:color-burn }
+.stg[data-e="filt"][data-tint="warm"]  .ov{ background:linear-gradient(180deg,#ffb168,#ff7a3d) }
+.stg[data-e="filt"][data-tint="cool"]  .ov{ background:linear-gradient(180deg,#7fb3ff,#2b4d8f) }
+.stg[data-e="filt"][data-tint="split"] .ov{ background:linear-gradient(180deg,#ffcf8a 0 42%,#2f6f8f 58% 100%) }
+.stg[data-e="filt"][data-tint="tech"]  .ov{ background:linear-gradient(180deg,#ff2e3a,#0a49c9); mix-blend-mode:overlay }
+.stg[data-e="filt"][data-tint="faded"] .ov{ background:#8f8578; mix-blend-mode:screen }
+.stg[data-e="filt"][data-tint="hdr"]   .ov{ background:radial-gradient(120% 90% at 50% 40%, rgba(255,255,255,.25), transparent 70%) }
+@keyframes kTint{0%,18%{opacity:0} 82%,100%{opacity:var(--tint-a,.4)}}
+.run[data-e="filt"] .ov{ animation:kTint var(--dur) ease-in-out infinite alternate }
+
+/* texture overlays */
+.stg[data-e="tex"] .ov{ opacity:0 }
+@keyframes kTex{0%,18%{opacity:0} 82%,100%{opacity:var(--ta,.6)}}
+.run[data-e="tex"] .ov,.run[data-e="grain"] .ov,.run[data-e="dust"] .ov,.run[data-e="scratch"] .ov,
+.run[data-e="scanlines"] .ov,.run[data-e="paper"] .ov,.run[data-e="bokeh"] .ov,.run[data-e="motes"] .ov,
+.run[data-e="rain"] .ov,.run[data-e="snow"] .ov,.run[data-e="smoke"] .ov,.run[data-e="embers"] .ov,
+.run[data-e="confetti"] .ov,.run[data-e="lensdirt"] .ov,.run[data-e="prismfx"] .ov,.run[data-e="sunsetimp"] .ov,
+.run[data-e="vignette"] .ov,.run[data-e="leakfx"] .ov,.run[data-e="flarefx"] .ov,.run[data-e="anaflare"] .ov,
+.run[data-e="godrays"] .ov,.run[data-e="sparkle"] .ov,.run[data-e="starfilt"] .ov,.run[data-e="filmborder"] .ov,
+.run[data-e="crt"] .ov,.run[data-e="hologram"] .ov,.run[data-e="interlace"] .ov{
+  animation:kTex var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="grain"] .ov{ background-image:var(--noise); background-size:calc(var(--gsize,1)*90px); mix-blend-mode:overlay; --ta:.85 }
+.stg[data-e="dust"] .ov{ background-image:var(--dustmask); background-size:180px; mix-blend-mode:screen; --ta:.9 }
+@keyframes kDustJit{0%{background-position:0 0} 100%{background-position:57px 91px}}
+.run[data-e="dust"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kDustJit .28s steps(4,end) infinite }
+.stg[data-e="scratch"] .ov{ background:repeating-linear-gradient(91deg,transparent 0 23px,rgba(255,252,244,.55) 23px 24px,transparent 24px 61px); --ta:.9 }
+.run[data-e="scratch"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kDustJit .22s steps(3,end) infinite }
+.stg[data-e="vignette"] .ov{ background:radial-gradient(115% 78% at 50% 50%, transparent 34%, rgba(0,0,0,var(--vamt,.72)) 100%); --ta:1 }
+.stg[data-e="scanlines"] .ov{ background:repeating-linear-gradient(180deg,rgba(0,0,0,.55) 0 1.5px,transparent 1.5px 4px); --ta:.9 }
+.stg[data-e="paper"] .ov{ background-image:var(--noise); background-size:220px; mix-blend-mode:multiply; --ta:.55 }
+.stg[data-e="bokeh"] .ov{ background:
+  radial-gradient(circle at 22% 28%, rgba(255,226,170,.85) 0 4.5%, transparent 5%),
+  radial-gradient(circle at 68% 16%, rgba(255,206,150,.7) 0 6.5%, transparent 7%),
+  radial-gradient(circle at 82% 52%, rgba(255,236,200,.6) 0 3.5%, transparent 4%),
+  radial-gradient(circle at 38% 66%, rgba(255,216,164,.75) 0 5.5%, transparent 6%),
+  radial-gradient(circle at 12% 78%, rgba(255,226,180,.5) 0 3%, transparent 3.5%);
+  filter:blur(2px); mix-blend-mode:screen; --ta:1 }
+@keyframes kDrift{0%{transform:translate(0,0)} 100%{transform:translate(4%,-6%)}}
+.run[data-e="bokeh"] .ov,.run[data-e="motes"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kDrift 7s ease-in-out infinite alternate }
+.stg[data-e="motes"] .ov{ background:
+  radial-gradient(circle at 18% 22%, rgba(255,255,240,.9) 0 .7%, transparent .9%),
+  radial-gradient(circle at 62% 38%, rgba(255,255,240,.8) 0 .6%, transparent .8%),
+  radial-gradient(circle at 44% 72%, rgba(255,255,240,.85) 0 .5%, transparent .7%),
+  radial-gradient(circle at 78% 64%, rgba(255,255,240,.7) 0 .6%, transparent .8%),
+  radial-gradient(circle at 30% 52%, rgba(255,255,240,.75) 0 .45%, transparent .65%);
+  mix-blend-mode:screen; --ta:1 }
+.stg[data-e="rain"] .ov{ background:repeating-linear-gradient(76deg, transparent 0 9px, rgba(210,230,255,.5) 9px 10px, transparent 10px 23px); mix-blend-mode:screen; --ta:.85 }
+@keyframes kFall{0%{background-position:0 0} 100%{background-position:60px 300px}}
+.run[data-e="rain"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kFall .5s linear infinite }
+.stg[data-e="snow"] .ov{ background:
+  radial-gradient(circle at 20% 20%, #fff 0 .8%, transparent 1%),
+  radial-gradient(circle at 70% 40%, #fff 0 .6%, transparent .8%),
+  radial-gradient(circle at 45% 70%, #fff 0 .7%, transparent .9%),
+  radial-gradient(circle at 85% 80%, #fff 0 .5%, transparent .7%);
+  background-size:52% 52%; mix-blend-mode:screen; --ta:.9 }
+.run[data-e="snow"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kFall 3.4s linear infinite }
+.stg[data-e="smoke"] .ov{ background-image:var(--noise); background-size:340px; filter:blur(9px) contrast(2.2); mix-blend-mode:screen; --ta:.5 }
+.run[data-e="smoke"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kDrift 9s ease-in-out infinite alternate }
+.stg[data-e="embers"] .ov{ background:
+  radial-gradient(circle at 24% 82%, rgba(255,150,40,.95) 0 .8%, transparent 1.1%),
+  radial-gradient(circle at 58% 66%, rgba(255,190,80,.9) 0 .6%, transparent .9%),
+  radial-gradient(circle at 76% 88%, rgba(255,120,30,.9) 0 .7%, transparent 1%),
+  radial-gradient(circle at 40% 54%, rgba(255,210,120,.8) 0 .5%, transparent .8%);
+  mix-blend-mode:screen; --ta:1 }
+@keyframes kRise{0%{transform:translateY(6%)} 100%{transform:translateY(-14%)}}
+.run[data-e="embers"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kRise 3.2s linear infinite }
+.stg[data-e="confetti"] .ov{ background:
+  linear-gradient(42deg, #F0313D 0 50%, transparent 0) 10% 20%/7px 11px no-repeat,
+  linear-gradient(-30deg,#F5F0E8 0 50%, transparent 0) 62% 34%/8px 10px no-repeat,
+  linear-gradient(70deg, #4ec3d9 0 50%, transparent 0) 34% 62%/7px 12px no-repeat,
+  linear-gradient(12deg, #ffcf5c 0 50%, transparent 0) 80% 74%/9px 9px no-repeat,
+  linear-gradient(-58deg,#F0313D 0 50%, transparent 0) 22% 84%/7px 11px no-repeat; --ta:1 }
+.run[data-e="confetti"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kRise 2.6s linear infinite reverse }
+.stg[data-e="lensdirt"] .ov{ background:
+  radial-gradient(ellipse 22% 6% at 30% 24%, rgba(255,255,255,.5), transparent 70%),
+  radial-gradient(ellipse 14% 9% at 72% 58%, rgba(255,255,255,.4), transparent 70%),
+  radial-gradient(ellipse 30% 4% at 54% 80%, rgba(255,255,255,.3), transparent 70%);
+  mix-blend-mode:screen; --ta:.9 }
+.stg[data-e="prismfx"] .ov{ background:linear-gradient(102deg,transparent 0 58%,rgba(255,0,90,.5) 64%,rgba(255,225,0,.45) 70%,rgba(0,225,180,.45) 76%,rgba(70,90,255,.5) 82%,transparent 90%); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="sunsetimp"] .ov{ background:linear-gradient(196deg, rgba(255,168,86,.85) 0%, rgba(255,96,72,.45) 34%, transparent 66%); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="leakfx"] .ov{ background:radial-gradient(120% 62% at 104% 8%, rgba(255,214,142,.95) 0%, rgba(255,120,60,.7) 28%, transparent 66%); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="flarefx"] .ov{ background:
+  radial-gradient(circle at 72% 26%, rgba(255,255,255,.95) 0 2.5%, transparent 3.5%),
+  radial-gradient(ellipse 46% 3% at 72% 26%, rgba(190,220,255,.75), transparent 70%),
+  radial-gradient(circle at 52% 44%, rgba(120,255,190,.3) 0 4%, transparent 5%),
+  radial-gradient(circle at 34% 60%, rgba(255,140,180,.28) 0 5.5%, transparent 6.5%);
+  mix-blend-mode:screen; --ta:1 }
+.stg[data-e="anaflare"] .ov{ background:linear-gradient(90deg,transparent,rgba(90,170,255,.85) 42%,rgba(200,230,255,1) 50%,rgba(90,170,255,.85) 58%,transparent); height:7%; inset:auto; top:24%; left:0; right:0; filter:blur(4px); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="godrays"] .ov{ background:repeating-conic-gradient(from 200deg at 78% -8%, rgba(255,240,200,.34) 0 2.2deg, transparent 2.2deg 6deg); filter:blur(3px); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="sparkle"] .ov{ background:
+  radial-gradient(circle at 28% 34%, #fff 0 .6%, transparent .9%),
+  radial-gradient(circle at 66% 22%, #fff 0 .5%, transparent .8%),
+  radial-gradient(circle at 48% 58%, #fff 0 .7%, transparent 1%),
+  radial-gradient(circle at 78% 70%, #fff 0 .5%, transparent .8%);
+  mix-blend-mode:screen; --ta:1 }
+@keyframes kTwinkle{0%,100%{opacity:.25} 50%{opacity:1}}
+.run[data-e="sparkle"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate, kTwinkle .6s ease-in-out infinite }
+.stg[data-e="starfilt"] .ov{ background:
+  linear-gradient(90deg,transparent 44%,rgba(255,255,255,.8) 50%,transparent 56%) 50% 30%/40% 2px no-repeat,
+  linear-gradient(0deg,transparent 44%,rgba(255,255,255,.8) 50%,transparent 56%) 50% 30%/2px 26% no-repeat;
+  filter:blur(1px); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="filmborder"] .ov{ background:
+  repeating-linear-gradient(180deg, #0b0b0c 0 10px, transparent 10px 22px) 0 0/7% 100% no-repeat,
+  repeating-linear-gradient(180deg, #0b0b0c 0 10px, transparent 10px 22px) 100% 0/7% 100% no-repeat,
+  linear-gradient(90deg,#0b0b0c 0 9%, transparent 9% 91%, #0b0b0c 91% 100%); --ta:1 }
+.stg[data-e="crt"] .ov{ background:
+  repeating-linear-gradient(180deg,rgba(0,0,0,.42) 0 1.5px,transparent 1.5px 4px),
+  radial-gradient(110% 84% at 50% 50%, transparent 46%, rgba(0,0,0,.75) 100%); --ta:1 }
+.stg[data-e="hologram"] .ov{ background:
+  repeating-linear-gradient(180deg,rgba(90,240,255,.28) 0 2px,transparent 2px 5px),
+  linear-gradient(180deg, rgba(20,160,190,.32), rgba(10,60,110,.32)); mix-blend-mode:screen; --ta:1 }
+.stg[data-e="interlace"] .ov{ background:repeating-linear-gradient(180deg,rgba(255,255,255,.16) 0 1px,transparent 1px 2px); --ta:1 }
+
+/* glow family */
+@keyframes kGlow{0%,18%{filter:none} 82%,100%{filter:var(--gf)}}
+.stg[data-e="glow"]      { --gf:brightness(1.16) contrast(1.06) saturate(1.05) drop-shadow(0 0 14px rgba(255,240,210,.55)) }
+.stg[data-e="softglow"]  { --gf:brightness(1.1) saturate(1.12) blur(.4px) drop-shadow(0 0 22px rgba(255,225,235,.6)) }
+.stg[data-e="halationfx"]{ --gf:url(#fxhalation) brightness(1.06) }
+.stg[data-e="diffuse"]   { --gf:contrast(.9) brightness(1.08) blur(.6px) drop-shadow(0 0 18px rgba(255,250,245,.5)) }
+.stg[data-e="haloblur"]  { --gf:brightness(1.12) drop-shadow(0 0 20px rgba(255,255,255,.7)) blur(.8px) }
+.stg[data-e="neon"]      { --gf:url(#fxedge) saturate(2.4) brightness(1.5) drop-shadow(0 0 10px #24e8ff) }
+.stg[data-e="rimlight"]  { --gf:drop-shadow(0 0 3px rgba(120,200,255,.95)) brightness(1.04) }
+.stg[data-e="edges"]     { --gf:url(#fxedge) invert(var(--inv,0)) }
+.stg[data-e="posterize"] { --gf:url(#fxposter) }
+.stg[data-e="duotone"]   { --gf:url(#fxduo) }
+.stg[data-e="cartoon"]   { --gf:url(#fxposter) saturate(1.5) contrast(1.2) }
+.stg[data-e="sketch"]    { --gf:url(#fxedge) invert(1) grayscale(1) contrast(2.2) brightness(1.3) }
+.stg[data-e="emboss"]    { --gf:url(#fxemboss) }
+.stg[data-e="oilpaint"]  { --gf:url(#fxposter) blur(.8px) saturate(1.35) }
+.stg[data-e="riso"]      { --gf:url(#fxduo) contrast(1.15) }
+.stg[data-e="dirblur"]   { --gf:url(#fxdirblur) }
+.stg[data-e="mblur"]     { --gf:url(#fxdirblur) }
+.stg[data-e="heathaze"]  { --gf:url(#fxheat) }
+.stg[data-e="liquify"],.stg[data-e="dispmap"]{ --gf:url(#fxwarp) }
+.stg[data-e="wavefx"]    { --gf:url(#fxwave) }
+.stg[data-e="ripplefx"]  { --gf:url(#fxripple) }
+.stg[data-e="bulgefx"],.stg[data-e="fisheyefx"]{ --gf:url(#fxbulge) }
+.stg[data-e="polar"]     { --gf:url(#fxkal) }
+.stg[data-e="pixelsortfx"]{ --gf:url(#fxsort) }
+.stg[data-e="datamoshfx"]{ --gf:url(#fxwarp) saturate(1.7) }
+.stg[data-e="blocky"]    { --gf:url(#fxposter) contrast(1.1) }
+.stg[data-e="cornerpin"] { --gf:none }
+.run[data-e="glow"] .a,.run[data-e="softglow"] .a,.run[data-e="halationfx"] .a,.run[data-e="diffuse"] .a,
+.run[data-e="haloblur"] .a,.run[data-e="neon"] .a,.run[data-e="rimlight"] .a,.run[data-e="edges"] .a,
+.run[data-e="posterize"] .a,.run[data-e="duotone"] .a,.run[data-e="cartoon"] .a,.run[data-e="sketch"] .a,
+.run[data-e="emboss"] .a,.run[data-e="oilpaint"] .a,.run[data-e="riso"] .a,.run[data-e="dirblur"] .a,
+.run[data-e="mblur"] .a,.run[data-e="heathaze"] .a,.run[data-e="liquify"] .a,.run[data-e="dispmap"] .a,
+.run[data-e="wavefx"] .a,.run[data-e="ripplefx"] .a,.run[data-e="bulgefx"] .a,.run[data-e="fisheyefx"] .a,
+.run[data-e="polar"] .a,.run[data-e="pixelsortfx"] .a,.run[data-e="datamoshfx"] .a,.run[data-e="blocky"] .a{
+  animation:kGlow var(--dur) ease-in-out infinite alternate }
+
+/* blur family with an origin */
+@keyframes kZb{0%,18%{filter:none;transform:scale(1)} 82%,100%{filter:blur(var(--zb,9px));transform:scale(1.14)}}
+.run[data-e="zoomblurfx"] .a,.run[data-e="spinblurfx"] .a{ animation:kZb var(--dur) ease-in-out infinite alternate }
+@keyframes kSpB{0%,18%{filter:none;transform:rotate(0)} 82%,100%{filter:blur(7px);transform:rotate(9deg) scale(1.16)}}
+.run[data-e="spinblurfx"] .a{ animation:kSpB var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="tiltshift"] .a,.stg[data-e="vigblur"] .a,.stg[data-e="subjhigh"] .a{ z-index:1 }
+.stg[data-e="tiltshift"] .ov,.stg[data-e="vigblur"] .ov,.stg[data-e="subjhigh"] .ov{
+  z-index:2; opacity:1; background-image:var(--imgA); background-size:cover; background-position:center }
+.stg[data-e="tiltshift"] .ov{ -webkit-mask-image:linear-gradient(180deg,#000 0 34%,transparent 44% 60%,#000 70% 100%); mask-image:linear-gradient(180deg,#000 0 34%,transparent 44% 60%,#000 70% 100%) }
+.stg[data-e="vigblur"] .ov{ -webkit-mask-image:radial-gradient(70% 48% at 50% 50%, transparent 40%, #000 100%); mask-image:radial-gradient(70% 48% at 50% 50%, transparent 40%, #000 100%) }
+.stg[data-e="subjhigh"] .ov{ -webkit-mask-image:radial-gradient(38% 30% at 50% 72%, transparent 60%, #000 100%); mask-image:radial-gradient(38% 30% at 50% 72%, transparent 60%, #000 100%) }
+@keyframes kMaskBlur{0%,18%{filter:blur(0) brightness(1)} 82%,100%{filter:blur(var(--mb,9px)) brightness(var(--mbr,1))}}
+.run[data-e="tiltshift"] .ov,.run[data-e="vigblur"] .ov{ animation:kMaskBlur var(--dur) ease-in-out infinite alternate }
+.stg[data-e="subjhigh"]{ --mb:11px; --mbr:.45 }
+.run[data-e="subjhigh"] .ov{ animation:kMaskBlur var(--dur) ease-in-out infinite alternate }
+
+@keyframes kRack{0%,18%{filter:blur(10px)} 82%,100%{filter:blur(0)}}
+.run[data-e="rackfocus"] .a{ animation:kRack var(--dur) ease-in-out infinite alternate }
+
+@keyframes kPix{0%,18%{--k:1} 82%,100%{--k:var(--kmax,16)}}
+.stg[data-e="pixelate"] .a,.stg[data-e="mosaic"] .a,.stg[data-e="dither"] .a,.stg[data-e="ascii"] .a{
+  image-rendering:pixelated; inset:auto; left:0; top:0;
+  width:calc(100%/var(--k)); height:calc(100%/var(--k));
+  transform:scale(var(--k)); transform-origin:0 0 }
+.run[data-e="pixelate"] .a,.run[data-e="mosaic"] .a,.run[data-e="ascii"] .a{ animation:kPix var(--dur) steps(10,end) infinite alternate }
+.stg[data-e="mosaic"] .ov{ background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 1px,transparent 1px 14px),repeating-linear-gradient(180deg,rgba(0,0,0,.4) 0 1px,transparent 1px 14px); --ta:1 }
+.run[data-e="mosaic"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate }
+.stg[data-e="ascii"]{ --kmax:26 }
+.stg[data-e="ascii"] .ov{ background:repeating-linear-gradient(90deg,rgba(0,0,0,.75) 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,rgba(0,0,0,.75) 0 3px,transparent 3px 11px); --ta:1 }
+.run[data-e="ascii"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate }
+
+.stg[data-e="halftone"] .ov{ background-image:radial-gradient(circle, #000 0 42%, transparent 46%); background-size:6px 6px; mix-blend-mode:screen; --ta:1 }
+@keyframes kHT{0%,18%{filter:none} 82%,100%{filter:grayscale(1) contrast(2.1) brightness(1.1)}}
+.run[data-e="halftone"] .a{ animation:kHT var(--dur) ease-in-out infinite alternate }
+.run[data-e="halftone"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate }
+.stg[data-e="manga"] .ov{ background-image:radial-gradient(circle,#000 0 40%,transparent 44%),repeating-conic-gradient(from 0deg at 50% 40%, rgba(0,0,0,.5) 0 1.4deg, transparent 1.4deg 5deg); background-size:5px 5px,100% 100%; --ta:1 }
+.run[data-e="manga"] .a{ animation:kHT var(--dur) ease-in-out infinite alternate }
+.run[data-e="manga"] .ov{ animation:kTex var(--dur) ease-in-out infinite alternate }
+.stg[data-e="dither"] .ov{ --ta:.8 }
+
+/* transforms */
+@keyframes kShakeC{0%,18%{transform:translate(0,0) rotate(0)} 30%{transform:translate(-1.6%,1.1%) rotate(-.5deg)} 44%{transform:translate(1.5%,-1.3%) rotate(.5deg)} 58%{transform:translate(-1.1%,-.9%) rotate(-.3deg)} 72%{transform:translate(1.2%,1%) rotate(.35deg)} 86%,100%{transform:translate(-.6%,.5%) rotate(-.2deg)}}
+.stg[data-e="shake"] .a,.stg[data-e="impact"] .a,.stg[data-e="wiggleflick"] .a,.stg[data-e="gimbal"] .a,.stg[data-e="audioshake"] .a{ scale:1.1 }
+.run[data-e="shake"] .a,.run[data-e="audioshake"] .a{ animation:kShakeC calc(var(--dur)*.5) linear infinite }
+@keyframes kImpact{0%,20%{transform:translate(0,0) scale(1)} 24%{transform:translate(-6%,4%) scale(1.1)} 32%{transform:translate(5%,-4%) scale(1.07)} 42%{transform:translate(-3%,-2%) scale(1.04)} 54%{transform:translate(2%,1.5%) scale(1.02)} 70%,100%{transform:translate(0,0) scale(1)}}
+.run[data-e="impact"] .a{ animation:kImpact var(--dur) linear infinite }
+@keyframes kWig{0%,100%{transform:translate(0,0);filter:brightness(1)} 20%{transform:translate(-1.4%,.8%);filter:brightness(1.22)} 40%{transform:translate(1.2%,-1%);filter:brightness(.86)} 60%{transform:translate(-.8%,-1.2%);filter:brightness(1.14)} 80%{transform:translate(1%,1.1%);filter:brightness(.92)}}
+.run[data-e="wiggleflick"] .a{ animation:kWig calc(var(--dur)*.3) steps(1,end) infinite }
+@keyframes kGimbal{0%{transform:translate(-1%,.6%) scale(1.04)} 100%{transform:translate(1%,-.6%) scale(1.04)}}
+.run[data-e="gimbal"] .a{ animation:kGimbal calc(var(--dur)*3) ease-in-out infinite alternate }
+
+@keyframes kPunch{0%,18%{transform:scale(1)} 30%{transform:scale(var(--ps,1.28))} 62%{transform:scale(var(--ps,1.28))} 82%,100%{transform:scale(1)}}
+.run[data-e="punch"] .a,.run[data-e="beatzoom"] .a{ animation:kPunch var(--dur) steps(1,end) infinite }
+@keyframes kPushIn{0%,4%{transform:scale(1)} 96%,100%{transform:scale(1.22)}}
+.run[data-e="pushin"] .a{ animation:kPushIn calc(var(--dur)*2.6) ease-in-out infinite alternate }
+@keyframes kPullOut{0%,4%{transform:scale(1.22)} 96%,100%{transform:scale(1)}}
+.run[data-e="pullout"] .a{ animation:kPullOut calc(var(--dur)*2.6) ease-in-out infinite alternate }
+@keyframes kKen{0%{transform:scale(1.22) translate(3%,2%)} 100%{transform:scale(1.05) translate(-3%,-2%)}}
+.run[data-e="kenburns"] .a{ animation:kKen calc(var(--dur)*3) ease-in-out infinite alternate }
+@keyframes kRollFx{0%,18%{transform:rotate(0) scale(1.14)} 82%,100%{transform:rotate(var(--ra,7deg)) scale(1.14)}}
+.run[data-e="rollfx"] .a{ animation:kRollFx var(--dur) ease-in-out infinite alternate }
+@keyframes kWhipFx{0%,18%{transform:translateX(0);filter:blur(0)} 50%{transform:translateX(-26%);filter:blur(16px)} 82%,100%{transform:translateX(0);filter:blur(0)}}
+.stg[data-e="whipfx"] .a{ scale:1.24 }
+.run[data-e="whipfx"] .a{ animation:kWhipFx var(--dur) ease-in-out infinite }
+@keyframes kDollyA{0%,18%{transform:scale(1);filter:none} 82%,100%{transform:scale(1.5);filter:url(#fxbulge)}}
+.run[data-e="dollyzoomfx"] .a{ animation:kDollyA var(--dur) ease-in-out infinite alternate }
+.stg[data-e="parallax"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; background-position:center;
+  -webkit-mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%); mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%) }
+@keyframes kPlxBg{0%{transform:scale(1.12) translateX(-3%)} 100%{transform:scale(1.12) translateX(3%)}}
+@keyframes kPlxFg{0%{transform:scale(1.02) translateX(2%)} 100%{transform:scale(1.02) translateX(-2%)}}
+.run[data-e="parallax"] .a{ animation:kPlxBg calc(var(--dur)*2) ease-in-out infinite alternate }
+.run[data-e="parallax"] .ov{ animation:kPlxFg calc(var(--dur)*2) ease-in-out infinite alternate }
+
+/* rgb split / glitch effects */
+@keyframes kRgbOn{0%,18%{filter:none} 82%,100%{filter:url(#fxrgb)}}
+.run[data-e="rgbsplit"] .a{ animation:kRgbOn var(--dur) ease-in-out infinite alternate }
+@keyframes kBad{0%,20%{filter:none;transform:translateX(0)} 30%{filter:url(#fxrgb);transform:translateX(-3%)} 45%{filter:url(#fxrgb2);transform:translateX(3%)} 60%{filter:url(#fxrgb);transform:translateX(-2%)} 75%,100%{filter:none;transform:translateX(0)}}
+.run[data-e="badsignal"] .a,.run[data-e="shadeglitch"] .a,.run[data-e="screentear"] .a,.run[data-e="tearfx"] .a{ animation:kBad var(--dur) steps(1,end) infinite }
+.stg[data-e="badsignal"] .ov,.stg[data-e="static"] .ov{ background-image:var(--noise); background-size:80px; mix-blend-mode:screen; --ta:.8 }
+.run[data-e="badsignal"] .ov,.run[data-e="static"] .ov{ animation:kTex var(--dur) steps(3,end) infinite alternate, kDustJit .12s steps(3,end) infinite }
+@keyframes kTearFx{0%,20%{clip-path:inset(0)} 40%{clip-path:inset(0 0 58% 0)} 60%{clip-path:inset(42% 0 0 0)} 80%,100%{clip-path:inset(0)}}
+.run[data-e="tearfx"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; animation:kTearFx var(--dur) steps(1,end) infinite }
+@keyframes kScreenTear{0%,30%{transform:translateX(0)} 50%{transform:translateX(7%)} 70%,100%{transform:translateX(0)}}
+.stg[data-e="screentear"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; clip-path:inset(38% 0 0 0) }
+.run[data-e="screentear"] .ov{ animation:kScreenTear var(--dur) steps(1,end) infinite }
+
+/* time-family visible on a still */
+.stg[data-e="echo"] .ov,.stg[data-e="ghost"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; background-position:center; mix-blend-mode:screen }
+@keyframes kEcho{0%,18%{transform:translateX(0);opacity:0} 82%,100%{transform:translateX(-9%);opacity:.55}}
+.run[data-e="echo"] .ov,.run[data-e="ghost"] .ov{ animation:kEcho var(--dur) ease-in-out infinite alternate }
+@keyframes kStrobe{0%,49%{opacity:1} 50%,100%{opacity:.06}}
+.run[data-e="strobe"] .a{ animation:kStrobe calc(var(--dur)*.22) steps(1,end) infinite }
+@keyframes kStutFx{0%,24%{transform:translateX(0)} 25%,49%{transform:translateX(-4%)} 50%,74%{transform:translateX(0)} 75%,100%{transform:translateX(-4%)}}
+.stg[data-e="stutterfx"] .a{ scale:1.08 }
+.run[data-e="stutterfx"] .a{ animation:kStutFx calc(var(--dur)*.55) steps(1,end) infinite }
+@keyframes kBeatF{0%,70%{filter:brightness(1)} 78%{filter:brightness(1.75)} 88%,100%{filter:brightness(1)}}
+.run[data-e="beatflash"] .a{ animation:kBeatF calc(var(--dur)*.55) steps(1,end) infinite }
+@keyframes kBass{0%,100%{transform:scale(1)} 12%{transform:scale(1.045)} 40%{transform:scale(1.005)}}
+.run[data-e="basspulse"] .a{ animation:kBass calc(var(--dur)*.5) ease-out infinite }
+.stg[data-e="waveform"] .ov{ opacity:1; background:linear-gradient(0deg,var(--sig,#F0313D) 0 100%);
+  -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 8px); mask-image:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 8px);
+  height:22%; inset:auto; left:6%; right:6%; bottom:8% }
+@keyframes kWave2{0%,100%{clip-path:polygon(0 62%,8% 30%,16% 74%,24% 18%,32% 66%,40% 40%,48% 80%,56% 26%,64% 70%,72% 44%,80% 60%,88% 24%,96% 68%,100% 46%,100% 100%,0 100%)}
+ 50%{clip-path:polygon(0 28%,8% 66%,16% 22%,24% 70%,32% 34%,40% 76%,48% 30%,56% 64%,64% 20%,72% 72%,80% 36%,88% 62%,96% 26%,100% 70%,100% 100%,0 100%)}}
+.run[data-e="waveform"] .ov{ animation:kWave2 .55s steps(2,end) infinite }
+
+/* layout engines */
+.stg[data-e="splitscreen"] .a{ clip-path:inset(0 0 var(--p,0%) 0) }
+.stg[data-e="splitscreen"] .ov{ opacity:1; background-image:var(--imgB); background-size:cover; background-position:center; clip-path:inset(calc(100% - var(--p,0%)) 0 0 0) }
+@keyframes kSplitS{0%,18%{--p:0%} 82%,100%{--p:50%}}
+.run[data-e="splitscreen"] .a,.run[data-e="splitscreen"] .ov{ animation:kSplitS var(--dur) var(--ease) infinite alternate }
+.stg[data-e="pip"] .ov,.stg[data-e="frameinframe"] .ov{ opacity:1; background-image:var(--imgB); background-size:cover; background-position:center;
+  inset:auto; right:6%; bottom:6%; width:var(--pw,0%); aspect-ratio:9/16; border:1px solid rgba(245,240,232,.85); border-radius:2px }
+@keyframes kPip{0%,18%{--pw:0%} 82%,100%{--pw:38%}}
+@property --pw{ syntax:"<percentage>"; inherits:false; initial-value:0% }
+.run[data-e="pip"] .ov,.run[data-e="frameinframe"] .ov{ animation:kPip var(--dur) var(--ease) infinite alternate }
+.stg[data-e="frameinframe"] .ov{ right:auto; left:50%; translate:-50% 0; bottom:auto; top:50%; width:var(--pw,0%) }
+.stg[data-e="bgfill"] .a{ filter:blur(14px); transform:scale(1.4) }
+.stg[data-e="bgfill"] .ov{ opacity:1; background-image:var(--imgA); background-size:contain; background-repeat:no-repeat; background-position:center;
+  width:var(--pw,100%); left:50%; translate:-50% 0; inset-inline:auto }
+@keyframes kBgFill{0%,18%{--pw:100%} 82%,100%{--pw:56%}}
+.run[data-e="bgfill"] .ov{ animation:kBgFill var(--dur) var(--ease) infinite alternate }
+.stg[data-e="mirror"] .ov,.stg[data-e="mirrorsplit"] .ov,.stg[data-e="kaleidofx"] .ov{
+  opacity:1; background-image:var(--imgA); background-size:cover; background-position:center;
+  transform:scaleX(-1); clip-path:inset(0 0 0 var(--p,100%)) }
+@keyframes kMir{0%,18%{--p:100%} 82%,100%{--p:50%}}
+.run[data-e="mirror"] .ov,.run[data-e="mirrorsplit"] .ov{ animation:kMir var(--dur) var(--ease) infinite alternate }
+.run[data-e="kaleidofx"] .a{ animation:kGlow var(--dur) ease-in-out infinite alternate }
+.stg[data-e="kaleidofx"]{ --gf:url(#fxkal) saturate(1.3) }
+.run[data-e="kaleidofx"] .ov{ animation:kMir var(--dur) var(--ease) infinite alternate }
+.stg[data-e="spotlight"] .ov{ opacity:1; background:rgba(0,0,0,var(--sp,0));
+  -webkit-mask-image:radial-gradient(30% 22% at 50% 70%, transparent 40%, #000 100%); mask-image:radial-gradient(30% 22% at 50% 70%, transparent 40%, #000 100%) }
+@property --sp{ syntax:"<number>"; inherits:false; initial-value:0 }
+@keyframes kSpot{0%,18%{--sp:0} 82%,100%{--sp:.82}}
+.run[data-e="spotlight"] .ov{ animation:kSpot var(--dur) ease-in-out infinite alternate }
+.stg[data-e="clone"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; background-position:center;
+  clip-path:inset(0 0 0 58%); transform:translateX(var(--cx,0)) scaleX(-1) }
+@property --cx{ syntax:"<percentage>"; inherits:false; initial-value:0% }
+@keyframes kClone{0%,18%{--cx:0%;opacity:0} 82%,100%{--cx:-28%;opacity:1}}
+.run[data-e="clone"] .ov{ animation:kClone var(--dur) var(--ease) infinite alternate }
+.stg[data-e="chroma"] .a{ -webkit-mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%); mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%) }
+.stg[data-e="chroma"] .ov{ opacity:1; background:repeating-linear-gradient(45deg,#1f8a3a 0 12px,#166b2c 12px 24px); z-index:-1 }
+.stg[data-e="chroma"]{ background:repeating-linear-gradient(45deg,#1f8a3a 0 12px,#166b2c 12px 24px) }
+@keyframes kKey{0%,18%{-webkit-mask-image:none;mask-image:none} 82%,100%{-webkit-mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%);mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%)}}
+.run[data-e="chroma"] .a,.run[data-e="aimatte"] .a,.run[data-e="lumakey"] .a{ animation:kKey var(--dur) steps(1,end) infinite alternate }
+.stg[data-e="aimatte"],.stg[data-e="lumakey"]{ background:repeating-conic-gradient(#2a2a2e 0 25%, #1a1a1d 0 50%) 0 0/18px 18px }
+.stg[data-e="textbehind"] .ov{ opacity:1; z-index:1; display:grid; place-items:center;
+  font:900 clamp(15px,4.2vw,26px)/1 var(--sans,sans-serif); color:var(--sig,#F0313D); letter-spacing:-.03em }
+.stg[data-e="textbehind"] .a{ z-index:2 }
+@keyframes kTB{0%,18%{-webkit-mask-image:none;mask-image:none} 82%,100%{-webkit-mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%);mask-image:radial-gradient(34% 30% at 50% 72%, #000 62%, transparent 100%)}}
+.run[data-e="textbehind"] .a{ animation:kTB var(--dur) steps(1,end) infinite alternate }
+
+/* type engines */
+.stg[data-e="kinetic"] .ov,.stg[data-e="typewriter"] .ov,.stg[data-e="karaoke"] .ov,
+.stg[data-e="textpop"] .ov,.stg[data-e="textshake"] .ov,.stg[data-e="textglitch"] .ov,
+.stg[data-e="lowerthird"] .ov,.stg[data-e="textfill"] .ov{
+  opacity:1; display:grid; place-items:center; padding:0 8%;
+  font:900 clamp(13px,3.6vw,22px)/1.05 var(--sans,sans-serif); color:#F5F0E8;
+  text-align:center; letter-spacing:-.03em; text-shadow:0 2px 12px rgba(0,0,0,.7) }
+@keyframes kKin{0%,24%{opacity:0;transform:scale(.9)} 30%,70%{opacity:1;transform:scale(1)} 76%,100%{opacity:0;transform:scale(1.06)}}
+.run[data-e="kinetic"] .ov{ animation:kKin calc(var(--dur)*.8) ease-out infinite }
+@keyframes kType{0%,10%{clip-path:inset(0 100% 0 0)} 70%,100%{clip-path:inset(0 0 0 0)}}
+.run[data-e="typewriter"] .ov{ animation:kType var(--dur) steps(14,end) infinite alternate }
+@keyframes kKar{0%,18%{background-size:0% 100%} 82%,100%{background-size:100% 100%}}
+.stg[data-e="karaoke"] .ov{ background:linear-gradient(0deg,var(--sig,#F0313D),var(--sig,#F0313D)) no-repeat 0 100%/0% 26%; }
+.run[data-e="karaoke"] .ov{ animation:kKar var(--dur) linear infinite alternate }
+@keyframes kPop{0%,20%{opacity:0;transform:scale(.5)} 46%{opacity:1;transform:scale(1.18)} 60%,100%{opacity:1;transform:scale(1)}}
+.run[data-e="textpop"] .ov{ animation:kPop var(--dur) cubic-bezier(.34,1.56,.64,1) infinite }
+.run[data-e="textshake"] .ov{ animation:kShakeC calc(var(--dur)*.3) steps(1,end) infinite }
+@keyframes kTG{0%,40%{filter:none;transform:translateX(0)} 48%{filter:url(#fxrgb);transform:translateX(-3%)} 56%{filter:url(#fxrgb2);transform:translateX(3%)} 64%,100%{filter:none;transform:translateX(0)}}
+.run[data-e="textglitch"] .ov{ animation:kTG var(--dur) steps(1,end) infinite }
+.stg[data-e="lowerthird"] .ov{ place-items:end start; padding:0 0 22% 8%; text-align:left; font-size:clamp(11px,3vw,17px) }
+@keyframes kLT{0%,18%{opacity:0;transform:translateX(-14%)} 82%,100%{opacity:1;transform:translateX(0)}}
+.run[data-e="lowerthird"] .ov{ animation:kLT var(--dur) var(--ease) infinite alternate }
+.stg[data-e="textfill"] .ov{ color:transparent; background-image:var(--imgB); background-size:cover; background-position:center;
+  -webkit-background-clip:text; background-clip:text; font-size:clamp(20px,7vw,44px) }
+.run[data-e="textfill"] .ov{ animation:kPop var(--dur) cubic-bezier(.34,1.56,.64,1) infinite }
+
+/* selective colour */
+.stg[data-e="selcolour"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover; background-position:center }
+@keyframes kSelA{0%,18%{filter:none} 82%,100%{filter:grayscale(1)}}
+@keyframes kSelO{0%,18%{opacity:0} 82%,100%{opacity:1}}
+.stg[data-e="selcolour"] .ov{ -webkit-mask-image:linear-gradient(180deg,#000 0 46%,transparent 52%); mask-image:linear-gradient(180deg,#000 0 46%,transparent 52%) }
+.run[data-e="selcolour"] .a{ animation:kSelA var(--dur) ease-in-out infinite alternate }
+.run[data-e="selcolour"] .ov{ animation:kSelO var(--dur) ease-in-out infinite alternate }
+
+/* film stacks */
+.stg[data-e="eightmm"],.stg[data-e="supereight"],.stg[data-e="sixteenmm"],.stg[data-e="vhs"],
+.stg[data-e="camcorder"],.stg[data-e="foundfootage"],.stg[data-e="printem"],.stg[data-e="crt"]{ --stack:1 }
+.stg[data-e="eightmm"]     { --gf:sepia(.4) contrast(1.16) saturate(.82) brightness(1.05) }
+.stg[data-e="supereight"]  { --gf:sepia(.55) contrast(1.1) saturate(.9) brightness(1.1) blur(.4px) }
+.stg[data-e="sixteenmm"]   { --gf:contrast(1.12) saturate(.95) }
+.stg[data-e="vhs"]         { --gf:url(#fxrgb) saturate(1.3) contrast(.94) brightness(1.06) blur(.4px) }
+.stg[data-e="camcorder"]   { --gf:saturate(1.15) contrast(1.05) }
+.stg[data-e="foundfootage"]{ --gf:saturate(.8) contrast(1.2) brightness(.94) }
+.stg[data-e="printem"]     { --gf:contrast(1.1) saturate(1.06) }
+.run[data-e="eightmm"] .a,.run[data-e="supereight"] .a,.run[data-e="sixteenmm"] .a,.run[data-e="vhs"] .a,
+.run[data-e="camcorder"] .a,.run[data-e="foundfootage"] .a,.run[data-e="printem"] .a,.run[data-e="crt"] .a{
+  animation:kGlow var(--dur) ease-in-out infinite alternate, kWeave calc(var(--dur)*.6) linear infinite alternate }
+.stg[data-e="eightmm"] .a,.stg[data-e="supereight"] .a,.stg[data-e="sixteenmm"] .a,.stg[data-e="vhs"] .a{ scale:1.05 }
+.stg[data-e="eightmm"] .ov,.stg[data-e="supereight"] .ov,.stg[data-e="sixteenmm"] .ov,
+.stg[data-e="foundfootage"] .ov,.stg[data-e="printem"] .ov{
+  background-image:var(--noise), radial-gradient(112% 76% at 50% 50%, transparent 38%, rgba(0,0,0,.7) 100%);
+  background-size:110px, cover; mix-blend-mode:normal; --ta:.75 }
+.stg[data-e="vhs"] .ov{ background:repeating-linear-gradient(180deg,rgba(0,0,0,.3) 0 2px,transparent 2px 5px), radial-gradient(110% 78% at 50% 50%, transparent 42%, rgba(0,0,0,.6) 100%); --ta:1 }
+.stg[data-e="camcorder"] .ov{ background:
+  linear-gradient(90deg,#e33 0 0) 8% 8%/9px 9px no-repeat,
+  radial-gradient(110% 80% at 50% 50%, transparent 46%, rgba(0,0,0,.5) 100%); --ta:1 }
+.run[data-e="eightmm"] .ov,.run[data-e="supereight"] .ov,.run[data-e="sixteenmm"] .ov,.run[data-e="vhs"] .ov,
+.run[data-e="camcorder"] .ov,.run[data-e="foundfootage"] .ov,.run[data-e="printem"] .ov{
+  animation:kTex var(--dur) ease-in-out infinite alternate }
+.run[data-e="flicker"] .a,.run[data-e="torchflick"] .a{ animation:kProjF calc(var(--dur)*.7) steps(1,end) infinite }
+.run[data-e="gateweave"] .a{ animation:kWeave calc(var(--dur)*.8) linear infinite alternate }
+.stg[data-e="gateweave"] .a{ scale:1.05 }
+@keyframes kShutter{0%,60%{opacity:0} 64%{opacity:1} 68%{opacity:0} 72%{opacity:1} 76%,100%{opacity:0}}
+.stg[data-e="shutterflash"] .ov{ background:#fff; opacity:0 }
+.run[data-e="shutterflash"] .ov{ animation:kShutter calc(var(--dur)*.9) steps(1,end) infinite }
+
+/* pixel/compression fallbacks that need the wrapper sizing reset */
+.stg[data-e="compress"] .l,.stg[data-e="pixelate"] .a,.stg[data-e="mosaic"] .a,.stg[data-e="ascii"] .a{ border-radius:0 }
+
+/* ══ TIMELINE DIAGRAMS (editorial + pure-time) ══════════════════ */
+.stg[data-e^="tl_"]{ background:var(--surface-2,#191A1C); aspect-ratio:9/16; padding:9% 7%; display:flex; flex-direction:column; justify-content:center; gap:7px }
+.tlrow{ position:relative; height:15%; display:flex; gap:2px; min-height:16px }
+.tllab{ position:absolute; left:0; top:-11px; font:700 7.5px/1 var(--sans,sans-serif); letter-spacing:.14em; color:var(--faint,#57524C) }
+.tlblk{ flex:1; border-radius:2px; position:relative; overflow:hidden;
+  font:700 8px/1 var(--sans,sans-serif); color:#0D0D0D; display:grid; place-items:center; letter-spacing:.06em }
+.tlA{ background:#C9C2B6 } .tlB{ background:var(--sig,#F0313D); color:#F5F0E8 }
+.tlC{ background:#6E6A64; color:#F5F0E8 }
+.tlau{ opacity:.55 }
+.tlhead{ position:absolute; top:-6px; bottom:-6px; width:1.5px; background:#F5F0E8; left:0; box-shadow:0 0 6px rgba(245,240,232,.8) }
+@keyframes kHead{0%{left:0%} 100%{left:100%}}
+.run .tlhead{ animation:kHead calc(var(--dur)*2.4) linear infinite }
+.tlmark{ position:absolute; inset:0; display:grid; place-items:center; font:700 8px/1 var(--sans,sans-serif); color:#F5F0E8; letter-spacing:.1em }
+.tlnote{ font:700 8px/1.35 var(--sans,sans-serif); letter-spacing:.1em; text-transform:uppercase; color:var(--muted,#8B847C); text-align:center; margin-top:4px }
+.tlgap{ flex:0 0 3px; background:repeating-linear-gradient(180deg,var(--sig,#F0313D) 0 3px,transparent 3px 6px) }
+@keyframes kBlink{0%,49%{opacity:1} 50%,100%{opacity:.25}}
+.run .tlgap{ animation:kBlink .7s steps(1,end) infinite }
+.tlbeat{ position:absolute; inset:auto 0 -9px 0; height:5px; background:repeating-linear-gradient(90deg,var(--muted,#8B847C) 0 1px,transparent 1px 25%) }
+
+/* fallback: anything without an engine still cross-fades so no tile is dead */
+.run[data-e="fallback"] .b{ animation:kFade var(--dur) var(--ease) infinite alternate }
+
+/* ══ late additions: grid-fill wipes, pixel wipe, single-layer twirl ══ */
+.stg[data-e="checker"] .b,.stg[data-e="blocks"] .b,.stg[data-e="shatter"] .b{
+  opacity:1;
+  --mk1:repeating-linear-gradient(90deg,#000 0 var(--p),transparent var(--p) 12.5%);
+  --mk2:repeating-linear-gradient(0deg,#000 0 var(--p),transparent var(--p) 12.5%);
+  -webkit-mask-image:var(--mk1),var(--mk2); mask-image:var(--mk1),var(--mk2);
+  -webkit-mask-composite:source-over; mask-composite:add;
+}
+@keyframes kGridFill{0%,18%{--p:0%} 82%,100%{--p:12.5%}}
+.run[data-e="checker"] .b{ animation:kGridFill var(--dur) steps(5,end) infinite alternate }
+.run[data-e="blocks"] .b { animation:kGridFill var(--dur) steps(9,end) infinite alternate }
+@keyframes kShatterA{0%,18%{transform:scale(1) rotate(0);opacity:1} 82%,100%{transform:scale(1.14) rotate(2deg);opacity:0}}
+.run[data-e="shatter"] .b{ animation:kGridFill var(--dur) steps(7,end) infinite alternate }
+.run[data-e="shatter"] .a{ animation:kShatterA var(--dur) steps(7,end) infinite alternate }
+
+.stg[data-e="pixwipe"] .l{ image-rendering:pixelated; inset:auto; left:0; top:0;
+  width:calc(100%/var(--k)); height:calc(100%/var(--k)); transform:scale(var(--k)); transform-origin:0 0 }
+@keyframes kPixW{0%,18%{--k:1} 50%{--k:20} 82%,100%{--k:1}}
+.run[data-e="pixwipe"] .l{ animation:kPixW var(--dur) steps(7,end) infinite alternate }
+.run[data-e="pixwipe"] .b{ animation:kPixW var(--dur) steps(7,end) infinite alternate,
+                            kFade var(--dur) steps(7,end) infinite alternate }
+
+.stg[data-e="twirlfx"]{ --gf:url(#fxwarp) saturate(1.1) }
+@keyframes kTwirlFx{0%,18%{transform:rotate(0) scale(1.06);filter:none} 82%,100%{transform:rotate(26deg) scale(1.5);filter:var(--gf)}}
+.run[data-e="twirlfx"] .a{ animation:kTwirlFx var(--dur) ease-in-out infinite alternate }
+
+@keyframes kStrobeCut{0%,20%{opacity:1} 32%{opacity:.05} 40%{opacity:1} 52%{opacity:.05} 60%{opacity:1} 72%{opacity:.05} 80%,100%{opacity:0}}
+.stg[data-e="strobecut"] .b{ opacity:1; z-index:1 } .stg[data-e="strobecut"] .a{ z-index:2 }
+.run[data-e="strobecut"] .a{ animation:kStrobeCut var(--dur) steps(1,end) infinite alternate }
+
+.stg[data-e="timeecho"] .ov{ opacity:1; background-image:var(--imgA); background-size:cover;
+  background-position:center; mix-blend-mode:screen }
+@keyframes kTEcho{0%,18%{transform:translateX(0) scale(1);opacity:0} 82%,100%{transform:translateX(-11%) scale(1.05);opacity:.6}}
+.run[data-e="timeecho"] .ov{ animation:kTEcho var(--dur) ease-in-out infinite alternate }
+.run[data-e="timeecho"] .b{ animation:kFade var(--dur) ease-in-out infinite alternate }

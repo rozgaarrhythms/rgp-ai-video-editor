@@ -1,0 +1,40 @@
+{
+  "id": "030-checklist-before-you-vibe-code",
+  "type": 8,
+  "brand": "RR",
+  "date": "2026-10-12",
+  "runtime_s": 26.9,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 26.01 s",
+    "room": "green screen",
+    "framing": "four Flow shots, head top 139 / 155 / 137 / 127 px, shifted -11 / -27 / -9 / 0",
+    "audio": "voice -20.2 LUFS, extracted by timestamp"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 8 kit, print beige",
+    "silence_trim": "26.00 s to 23.29 s, 2.71 s removed, 9 segments",
+    "speaker": "scale 0.75, head top 1070, levelled per shot",
+    "list": "15 items, 8 left, 7 right",
+    "music": "bg-music.mp3 pre-gain -9.0 dB; bed 10.0 LU under voice",
+    "mix_lufs": -21.0,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "Flow parts framed at different heights",
+      "measured": "four Flow shots, head top 139 / 155 / 137 / 127 px, shifted -11 / -27 / -9 / 0",
+      "chose": "key.py levels each shot to head top 128 px in the crop"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "speech-to-text mishearings",
+      "fix": "whisper heard env as 'N' and CLAUDE.md as 'clod .md'; `says` anchors avoid both"
+    }
+  ],
+  "verdict": "pending"
+}

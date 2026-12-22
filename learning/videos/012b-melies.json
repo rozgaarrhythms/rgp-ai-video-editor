@@ -1,0 +1,76 @@
+{
+  "id": "012b-melies",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-03",
+  "runtime_s": 33.633,
+  "source": {
+    "clips": 2,
+    "resolution": "1920x1080 talking head + 3024x1700 screen recording",
+    "orientation": "landscape",
+    "camera": "three Google Flow parts at 24 fps, cuts at 10.04 and 20.04",
+    "room": "Manvendra's pink set, sticky notes, desk, lamp",
+    "framing": "Apple Vision 2 fps over 10.5-30 s: cx median 891 (796-1011), eye 350",
+    "audio": "untouched, -16.8 LUFS, no music in source",
+    "note": "part 1 (0-10.04) unusable on camera: Google Flow replaced his hair"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 12,
+    "beat_mean_s": 2.5,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "speaker_first_visible_s": 10.08,
+    "reframe": "Type 7 Speaker (one proxy, moving rect) on Type 5's edge",
+    "caption_px": 54,
+    "caption_max_chars": 26,
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical 108 frames",
+    "sfx_cues": 0,
+    "mix_lufs": -17.3,
+    "graphic_font": "Plus Jakarta Sans (house font from V2)"
+  },
+  "decisions": [
+    {
+      "question": "how to open when the first 10 s cannot show him",
+      "measured": "part 1 ends 10.04; his voice carries the hook",
+      "chose": "five motion beats from Manvendra's own melies.co recording, him from 10.08",
+      "why": "Manvendra's instruction; the site is the subject of the hook anyway"
+    },
+    {
+      "question": "the lost Composition line",
+      "measured": "transcript jumps from 'volumetric light' to 'thirds to leading lines'",
+      "chose": "restore it visually: No. 03 COMPOSITION 32 with the site's chip, thirds and leading lines drawn",
+      "why": "otherwise 'thirds to leading lines' arrives with no subject"
+    },
+    {
+      "question": "how to show camera moves",
+      "measured": "the site's tiles are stills of each move",
+      "chose": "the tile performs the move it names: slow zoom, crash zoom with a flash, dolly push",
+      "why": "a mechanism, not a label"
+    },
+    {
+      "question": "reframe engine",
+      "measured": "Type 5's first build cross-dissolved three crop proxies",
+      "chose": "Type 7's single-proxy Speaker on the same edge geometry",
+      "why": "shape changes morph like a camera move and lip sync is exact by construction"
+    }
+  ],
+  "problems": [
+    {
+      "what": "hero crop cut the Composition and Viral Looks chips",
+      "cause": "cropped to the title width",
+      "fix": "crop to the full chip rows (2620 px wide)"
+    },
+    {
+      "what": "grid clip ran 0.18 s short in beat 4",
+      "cause": "continuous srcIn across beats outran a 7 s clip",
+      "fix": "clip lengths checked against the last beat that reads them"
+    }
+  ],
+  "verdict": "Manvendra: \"edit is good\" on V1. V2 moves all graphic type and numbers to Plus Jakarta Sans (new house font rule)"
+}

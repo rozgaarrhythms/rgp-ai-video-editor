@@ -1,0 +1,37 @@
+{
+ "id": "049-ponytail-vibeforge-hook-4",
+ "type": "6 (044 Option A brand build)",
+ "brand": "RR x VibeForge (BD-001)",
+ "date": "2026-10-27",
+ "runtime_s": 75.47,
+ "source": {
+  "clips": 2,
+  "resolution": "1920x1080 24 fps (Flow clone hook + 044 V2 raw)",
+  "orientation": "landscape",
+  "room": "NYC street walk, selfie",
+  "audio": "voice -18.8 LUFS"
+ },
+ "settings": {
+  "master": "1080x1920",
+  "style": "044 Option A: walk band y 640, Type 6 captions, beat graphic above, headline below",
+  "silence_trim": "88.79 s to 71.87 s",
+  "music": "bg-music.mp3 pre-gain -7.4 dB; bed 10.0 LU under voice",
+  "mix_lufs": -19.5,
+  "graphic_font": "Plus Jakarta Sans",
+  "captions": "Type 6 cards, body = 044's"
+ },
+ "decisions": [
+  {
+   "question": "how to swap a hook without re-timing 60 s of hand-placed beats",
+   "measured": "24 EDL segments after the splice identical to 044",
+   "chose": "one composition, ANCHORS map variant time onto 044's; exact EDL offset after the splice"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "re-whisper of the identical body wrote %, 'ChatGPT +', 'Lazy' (trigger caption lost) and jittered word starts by up to 0.4 s",
+   "fix": "body words taken from 044's corrected transcript, shifted by the EDL offset"
+  }
+ ],
+ "verdict": "pending"
+}

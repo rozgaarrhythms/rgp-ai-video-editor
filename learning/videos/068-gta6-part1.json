@@ -1,0 +1,37 @@
+{
+ "type": "UGC Sticker (Type 9 base, tools/ugc/plan.py + src/Ugc/kit.tsx)",
+ "date": "2026-11-19",
+ "id": "068-gta6-part1",
+ "runtime_s": 25.1,
+ "verdict": "awaiting QA",
+ "source": {
+  "clips": 1,
+  "resolution": "1440x2560 HEVC phone selfie, walking on the street, bright sky",
+  "audio": "gain +1.4 dB to -17 LUFS"
+ },
+ "settings": {
+  "stickers": 5,
+  "headline_s": 3.9,
+  "bed_under_lu": 12.0,
+  "mix_lufs": -19.7
+ },
+ "decisions": [
+  {
+   "question": "Where stickers can go when his face fills the frame and moves",
+   "measured": "eyes and mouth sweep most of the width over a few seconds",
+   "chose": "per-sticker placement from the tracked face during its own window (40 px margin); lands on his chest band, y ~1130 to 1500"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "ffmpeg 9 rejects -filter_complex_script",
+   "cause": "option removed",
+   "fix": "tools/walk/build.py uses -/filter_complex <file>"
+  },
+  {
+   "problem": "Remotion export 55 to 61 MB, over the Telegram bot limit",
+   "cause": "render CRF",
+   "fix": "re-encode video CRF 20 maxrate 9M, audio copied (25 to 29 MB)"
+  }
+ ]
+}

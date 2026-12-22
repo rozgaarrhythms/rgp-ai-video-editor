@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGP Blender 3D Preset Gallery</title>
+<style>
+  :root {
+    --bg: #0B0B0D;
+    --card: #131317;
+    --line: #25252D;
+    --ink: #F5F0E8;
+    --muted: #8E8A82;
+    --red: #E5303B;
+    --ok: #22C55E;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 40px 24px 80px; }
+  .top { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+  h1 { margin: 6px 0 8px; font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .sub { margin: 0; color: var(--muted); max-width: 68ch; font-size: 15px; }
+  .bar { display: flex; gap: 10px; align-items: center; }
+  button {
+    height: 34px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font: 600 12px var(--mono);
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  }
+  button.on { background: var(--red); border-color: var(--red); color: #FFF; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px; margin-top: 32px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .stage { position: relative; background: #050507; aspect-ratio: 9 / 16; max-height: 540px; margin: 16px auto 0; border-radius: 10px; overflow: hidden; border: 1px solid #1E1E26; }
+  .stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .guides { position: absolute; inset: 0; pointer-events: none; display: none; }
+  body.show-guides .guides { display: block; }
+  .g-safe {
+    position: absolute;
+    left: calc(80 / 1080 * 100%);
+    right: calc(80 / 1080 * 100%);
+    top: calc(250 / 1920 * 100%);
+    bottom: calc(420 / 1920 * 100%);
+    border: 2px solid rgba(34, 197, 94, 0.85);
+  }
+  .g-rail {
+    position: absolute;
+    left: calc(887 / 1080 * 100%);
+    right: calc(80 / 1080 * 100%);
+    top: calc(860 / 1920 * 100%);
+    bottom: calc(420 / 1920 * 100%);
+    border: 2px dashed rgba(229, 48, 59, 0.85);
+    background: rgba(229, 48, 59, 0.12);
+  }
+  .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .name { font-family: var(--mono); font-size: 16px; font-weight: 700; color: #FFF; }
+  .tag { font-family: var(--mono); font-size: 11px; color: var(--ok); border: 1px solid rgba(34,197,94,0.35); padding: 2px 8px; border-radius: 999px; }
+  .desc { margin: 0; font-size: 14px; color: var(--muted); }
+  pre {
+    margin: 4px 0 0; padding: 10px 12px; border-radius: 8px; background: #09090C;
+    border: 1px solid #1E1E26; color: #D8D4CC; font: 12px/1.45 var(--mono);
+    overflow-x: auto; white-space: pre;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow">RR | Video work · tools/blender</div>
+      <h1>Blender 3D Preset Gallery</h1>
+      <p class="sub">Six headless Blender 5.3 EEVEE presets. Dark house look (<code>#0D0D0D</code>) by default; pass <code>--set look='"light"'</code> for cream (<code>#F5F0E8</code>). Zero AI in the render loop.</p>
+    </div>
+    <div class="bar">
+      <button id="guideBtn" type="button">IG Safe Zone Guides</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const PRESETS = [
+  {
+    id: "title_reveal",
+    tag: "~30s / 4s",
+    desc: "Per-glyph extruded 3D Plus Jakarta Sans ExtraBold flip/rise/drop reveal with accent underline + subtitle.",
+    cmd: "python3 tools/blender/render.py title_reveal --set text='\"ZERO\\nCREDITS\"' --out shot.mp4",
+  },
+  {
+    id: "logo_spin",
+    tag: "~25s / 4s",
+    desc: "Imports any SVG into extruded 3D curves on a dark squircle app tile, spins in on outCubic and settles with 3D wordmark.",
+    cmd: "python3 tools/blender/render.py logo_spin --set svg='\"assets/rr-mark.svg\"' --set title='\"FAST ANYTHING\"' --out shot.mp4",
+  },
+  {
+    id: "phone_mock",
+    tag: "~25s / 4s",
+    desc: "3D rounded phone or open laptop playing a real MP4/PNG proof screen recording with cover-cropped UVs.",
+    cmd: "python3 tools/blender/render.py phone_mock --set device='\"phone\"' --set screen='\"tests/iso_diagram-test.mp4\"' --out shot.mp4",
+  },
+  {
+    id: "stat_counter",
+    tag: "~25s / 4s",
+    desc: "Giant 3D number counting from start_val to end_val (commas, prefix/suffix) + optional rising 3D bar chart.",
+    cmd: "python3 tools/blender/render.py stat_counter --set end_val=3320 --set label='\"OPEN SOURCE STARS\"' --out shot.mp4",
+  },
+  {
+    id: "iso_diagram",
+    tag: "~28s / 5s",
+    desc: "True isometric orthographic architecture flow: staggered 3D blocks, animated Manhattan wires, and looping packets.",
+    cmd: "python3 tools/blender/render.py iso_diagram --set title='\"PROMPT TO PIXELS\"' --out shot.mp4",
+  },
+  {
+    id: "turntable",
+    tag: "<60s / 4s (fast)",
+    desc: "Dark seamless studio cove with dual rim lights, spinning glossy/metal hero object or imported .glb/.obj + wall title.",
+    cmd: "python3 tools/blender/render.py turntable --set object='\"bottle\"' --set text='\"AGENT KIT\"' --out shot.mp4",
+  },
+];
+
+const grid = document.getElementById("grid");
+grid.innerHTML = PRESETS.map(p => `
+  <article class="card">
+    <div class="stage">
+      <video src="tests/${p.id}-test.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="guides"><div class="g-safe"></div><div class="g-rail"></div></div>
+    </div>
+    <div class="body">
+      <div class="row"><span class="name">${p.id}</span><span class="tag">${p.tag}</span></div>
+      <p class="desc">${p.desc}</p>
+      <pre>${p.cmd}</pre>
+    </div>
+  </article>
+`).join("");
+
+const btn = document.getElementById("guideBtn");
+btn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("show-guides");
+  btn.classList.toggle("on", on);
+});
+</script>
+</body>
+</html>

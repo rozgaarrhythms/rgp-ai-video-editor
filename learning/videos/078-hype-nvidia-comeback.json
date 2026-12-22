@@ -1,0 +1,44 @@
+{
+ "type": "F4 Hype Up (Reels #1): Person 1 hook, hard cut on 'happened', Manvendra pays off",
+ "date": "2026-11-29",
+ "id": "078-hype-nvidia-comeback",
+ "runtime_s": 26.0,
+ "verdict": "V1 QA'd by QA lead (illegible proof strips, Apple logo). V2 QA lead APPROVED 29 Nov, handed to posting for Manvendra's Telegram review",
+ "source": "Flow clone takes, true portrait (no crop). src/Hype078, composition Hype078, reel.py mux",
+ "settings": {
+  "pills": "1-3 words, 76 px Jakarta 800 on rgba(0,0,0,0.78), top 1110",
+  "card": "CW 768 + push 1.00->1.05 from left origin = right edge 886",
+  "logo_patch": "200x150 feathered clone (mask 62%->84%), source dx -205, per-part centre y 1710/1906/1777"
+ },
+ "decisions": [
+  {
+   "decision": "Proof = frame-filling card (masthead, headline, date, key words swept blue), not a strip",
+   "why": "QA: V1 flashes were illegible strips"
+  },
+  {
+   "decision": "Excerpt with a '\u00b7\u00b7\u00b7' break to show the CNBC 'closed up 31%' line while leaving the Key Points (scandal) out",
+   "why": "QA lead: keep the resignation reasons out of frame"
+  },
+  {
+   "decision": "Name via lower third, clone says 'Their QA lead'",
+   "why": "Flow refuses real names in spoken news claims"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Cookie banner over the Nvidia page",
+   "cause": "Consent SDK overlay",
+   "fix": "Hide fixed/sticky + consent containers via CSS in OUR screenshot (tools/walk/proof_scan.py). Never click consent buttons: the classifier denies it"
+  },
+  {
+   "problem": "Blur over the laptop logo left a dark smudge",
+   "cause": "Blur averages the logo into the lid",
+   "fix": "Clone stamp from the same video, offset sideways; measure the logo per part and make the patch's SOLID core cover its full extent, source from the side where the lid brightness matches"
+  },
+  {
+   "problem": "Card push-in crossed the x 887 rail",
+   "cause": "Centre-origin scale on an 807 px card",
+   "fix": "Width 807/1.05 with a left transform origin"
+  }
+ ]
+}

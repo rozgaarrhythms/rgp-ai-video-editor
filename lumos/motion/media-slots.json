@@ -1,0 +1,376 @@
+{
+"clips/launch-bed.mp3": {
+"s": 144.85,
+"audio": true
+},
+"clips/magi2_payoff.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.2,
+"audio": true
+},
+"clips/music.mp3": {
+"s": 26.04,
+"audio": true
+},
+"v2/magi2_wall.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.2,
+"audio": true
+},
+"v2/png/P1_hero.png": {
+"w": 1744,
+"h": 2336
+},
+"v2/png/P2_rim_side.png": {
+"w": 2688,
+"h": 1520
+},
+"v2/png/P3_switch.png": {
+"w": 1744,
+"h": 2336
+},
+"v2/png/P4_led.png": {
+"w": 1744,
+"h": 2336
+},
+"v2/png/P5_emblem_top.png": {
+"w": 2048,
+"h": 2048
+},
+"v2/png/W1_off.png": {
+"w": 1520,
+"h": 2688
+},
+"v2/png/W2_on.png": {
+"w": 1520,
+"h": 2688
+},
+"v2/png/X_base.png": {
+"w": 1520,
+"h": 484
+},
+"v2/png/X_cells.png": {
+"w": 1520,
+"h": 202
+},
+"v2/png/X_emblem.png": {
+"w": 1520,
+"h": 296
+},
+"v2/png/X_rod.png": {
+"w": 1520,
+"h": 623
+},
+"v2/png/X_shell.png": {
+"w": 1520,
+"h": 670
+},
+"v2/png/X_tray.png": {
+"w": 1520,
+"h": 413
+},
+"od002/IMG_0482.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.47,
+"audio": false
+},
+"od002/IMG_0483.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.77,
+"audio": false
+},
+"od002/IMG_0484.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.73,
+"audio": false
+},
+"od002/IMG_0485.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 7.53,
+"audio": false
+},
+"od002/IMG_0486.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.4,
+"audio": false
+},
+"od002/IMG_0487.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 11.03,
+"audio": false
+},
+"od002/IMG_0488.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 4.03,
+"audio": false
+},
+"od002/IMG_0489.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.03,
+"audio": false
+},
+"od002/IMG_0490.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 4.27,
+"audio": false
+},
+"od002/IMG_0491.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 6.07,
+"audio": false
+},
+"od002/IMG_0492.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 11.47,
+"audio": false
+},
+"od002/IMG_0493.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 9.57,
+"audio": false
+},
+"od002/IMG_0494.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 6.17,
+"audio": false
+},
+"od002/IMG_0495.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 6.93,
+"audio": false
+},
+"od002/IMG_0496.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.73,
+"audio": false
+},
+"od002/IMG_0497.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 2.2,
+"audio": false
+},
+"od002/IMG_0498.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 62.53,
+"audio": false
+},
+"od002/IMG_0499.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 4.23,
+"audio": false
+},
+"od002/IMG_0501.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.0,
+"audio": false
+},
+"od002/IMG_0503.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 10.53,
+"audio": false
+},
+"od002/IMG_0504.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 16.43,
+"audio": false
+},
+"od002/IMG_0505.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.37,
+"audio": false
+},
+"od002/IMG_0506.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 4.27,
+"audio": false
+},
+"od002/IMG_0507.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 10.1,
+"audio": false
+},
+"od002/IMG_0509.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.27,
+"audio": false
+},
+"od002/IMG_0510.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 3.77,
+"audio": false
+},
+"od002/IMG_0511.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 5.1,
+"audio": false
+},
+"od002/IMG_0512.png": {
+"w": 1179,
+"h": 2556
+},
+"od002/IMG_0513.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 9.87,
+"audio": false
+},
+"od002/IMG_0514.mp4": {
+"w": 1080,
+"h": 1920,
+"s": 10.33,
+"audio": false
+},
+"od002/music/gal-mitthi-mitthi.mp3": {
+"s": 254.93,
+"audio": true
+},
+"od002/sfx/bed.mp3": {
+"s": 100.0,
+"audio": true
+},
+"od002/sfx/bruh.mp3": {
+"s": 0.82,
+"audio": true
+},
+"od002/sfx/bubble.mp3": {
+"s": 0.26,
+"audio": true
+},
+"od002/sfx/camera_click.mp3": {
+"s": 0.6,
+"audio": true
+},
+"od002/sfx/click.mp3": {
+"s": 0.75,
+"audio": true
+},
+"od002/sfx/dexter-meme.mp3": {
+"s": 10.71,
+"audio": true
+},
+"od002/sfx/dun-dun.mp3": {
+"s": 5.12,
+"audio": true
+},
+"od002/sfx/harry-potter.mp3": {
+"s": 30.32,
+"audio": true
+},
+"od002/sfx/impact.mp3": {
+"s": 0.4,
+"audio": true
+},
+"od002/sfx/oh-no.mp3": {
+"s": 2.5,
+"audio": true
+},
+"od002/sfx/paytm.mp3": {
+"s": 2.38,
+"audio": true
+},
+"od002/sfx/pop.mp3": {
+"s": 0.13,
+"audio": true
+},
+"od002/sfx/riser.mp3": {
+"s": 0.9,
+"audio": true
+},
+"od002/sfx/shutter.mp3": {
+"s": 0.46,
+"audio": true
+},
+"od002/sfx/stamp.mp3": {
+"s": 0.5,
+"audio": true
+},
+"od002/sfx/swish.mp3": {
+"s": 0.26,
+"audio": true
+},
+"od002/sfx/vine-boom.mp3": {
+"s": 1.25,
+"audio": true
+},
+"od002/sfx/whoosh.mp3": {
+"s": 0.55,
+"audio": true
+},
+"od002/sfx/xp-error.mp3": {
+"s": 0.89,
+"audio": true
+},
+"od002/vo/1.wav": {
+"s": 8.3,
+"audio": true
+},
+"od002/vo/10.wav": {
+"s": 13.61,
+"audio": true
+},
+"od002/vo/11.wav": {
+"s": 5.38,
+"audio": true
+},
+"od002/vo/2.wav": {
+"s": 3.16,
+"audio": true
+},
+"od002/vo/3.wav": {
+"s": 6.91,
+"audio": true
+},
+"od002/vo/4.wav": {
+"s": 9.41,
+"audio": true
+},
+"od002/vo/5.wav": {
+"s": 8.28,
+"audio": true
+},
+"od002/vo/6.wav": {
+"s": 11.35,
+"audio": true
+},
+"od002/vo/7.wav": {
+"s": 10.39,
+"audio": true
+},
+"od002/vo/8.wav": {
+"s": 3.86,
+"audio": true
+},
+"od002/vo/9.wav": {
+"s": 6.61,
+"audio": true
+}
+}

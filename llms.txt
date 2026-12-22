@@ -1,0 +1,21 @@
+# RGP: Your AI video editor
+
+> An agent harness for video editing: 31 templates (Remotion, FFmpeg, Python, Blender), 291 transitions and effects, and a searchable memory of 57 finished videos. An LLM agent reads AGENTS.md, picks a template, builds a beat sheet from word timings, renders and checks the result.
+
+## Start here
+- [AGENTS.md](AGENTS.md): workflow, template chooser, hard rules, checks, traps
+- [README.md](README.md): what it is, what to install, quick start
+- [lumos/README.md](lumos/README.md): the Lumos templates
+
+## Specs
+- [Knowledge/](Knowledge/): one file per template (video-type-1.md to video-type-9.md, video-pov-1.md, video-pov-1-2.md, and others)
+- [Knowledge/fx-registry.json](Knowledge/fx-registry.json): transitions and effects by ID
+- [Knowledge/motion-lexicon.md](Knowledge/motion-lexicon.md): named motion moves
+- [docs/EDITOR-MANUAL.md](docs/EDITOR-MANUAL.md): the full manual
+
+## Memory
+- [learning/README.md](learning/README.md): record format and how to search it
+
+## Optional
+- [THIRD_PARTY.md](THIRD_PARTY.md): licences and credits
+- [docs/REBRAND.md](docs/REBRAND.md): use your own brand

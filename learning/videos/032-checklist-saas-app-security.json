@@ -1,0 +1,50 @@
+{
+  "id": "032-checklist-saas-app-security",
+  "type": 8,
+  "brand": "RR",
+  "date": "2026-10-14",
+  "runtime_s": 29.43,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 28.04 s",
+    "room": "green screen",
+    "framing": "two Flow shots, head top 98 / 145 px, shifted +30 / -17",
+    "audio": "voice -20.5 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 8 dark",
+    "silence_trim": "28.04 s to 25.83 s, 2.21 s removed, 6 segments",
+    "speaker": "scale 0.75, head top 1070, fade 260 px into black",
+    "list": "19 items, 11 left, 8 right at 44 px chips (listGeom sized down from 50 to fit 19)",
+    "music": "bg-music.mp3 pre-gain -9.0 dB; bed 10.0 LU under voice",
+    "mix_lufs": -21.3,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "Manvendra asked for dark mode",
+      "measured": "#F0313D passes on near-black; #CF2029 is the light-ground red",
+      "chose": "DARK theme in src/Type8/film.tsx, one prop"
+    },
+    {
+      "question": "blend his crop from the bottom",
+      "measured": "a mask alone leaves the frame edge visible on dark",
+      "chose": "260 px mask + ground gradient below y 1560"
+    },
+    {
+      "question": "19 items",
+      "measured": "at 50 px the left column (12) runs into his head",
+      "chose": "listGeom steps chips down to 44 px: 11 + 8"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "speech-to-text and render",
+      "fix": "whisper: 'root' for route, 'lockdown course' for lock down CORS, 'capture' for CAPTCHA, 'cloud' for Claude; labels are written, so none show. First render timed out pulling a webm frame at 16.1 s while the cover job loaded the machine; re-rendered at --concurrency 4 --timeout 120000"
+    }
+  ],
+  "verdict": "pending"
+}

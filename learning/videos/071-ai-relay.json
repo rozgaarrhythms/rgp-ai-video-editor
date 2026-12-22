@@ -1,0 +1,48 @@
+{
+ "type": "011 Apple Design build (Type 5 band on Type 7 dark), tools/type7/reel.py",
+ "date": "2026-11-20",
+ "id": "071-ai-relay",
+ "runtime_s": 47.13,
+ "verdict": "awaiting QA",
+ "source": {
+  "clips": 2,
+  "resolution": "iPhone 4K HEVC 16:9, VFR, rotation 180; pink room, grey t-shirt; proof = phone shot of his screen",
+  "audio": "own voice, -20.2 LUFS"
+ },
+ "settings": {
+  "silence_db": -30,
+  "silence_d": 0.3,
+  "beats": 9,
+  "bed_under_lu": 10.0,
+  "mix_lufs": -20.9
+ },
+ "decisions": [
+  {
+   "question": "Where the proof goes",
+   "measured": "handoff: after 'when Claude came back' (20.35 s)",
+   "chose": "spliced into the source before the trim, shown as a crop zoomed on the agent's paragraph"
+  },
+  {
+   "question": "The unclear word at ~25 s",
+   "measured": "small: 'opened out'; medium.en: 'opened outer'",
+   "chose": "OpenRouter"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Silence trim only removed 1.7 s",
+   "cause": "room tone at about -32 dB, above the engine's -38 dB",
+   "fix": "video.json silence_db -30, silence_d 0.3"
+  },
+  {
+   "problem": "Beat marks fired at 0 s",
+   "cause": "wordAt strips punctuation, the queries had it ('expired.')",
+   "fix": "query bare words"
+  },
+  {
+   "problem": "whisper CLI not on PATH for reel.py",
+   "cause": "python.org framework bin",
+   "fix": "WHISPER_BIN default path in reel.py"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "043-pov-snote-launch",
+ "type": "POV 1.1",
+ "brand": "RR",
+ "date": "2026-10-26",
+ "runtime_s": 46.7,
+ "source": {
+  "clips": 1,
+  "resolution": "1920x1080 60 fps (SNOTE launch showreel, Remotion, made with Opus 5.5)",
+  "orientation": "landscape screen content on a 9:16 POV plate",
+  "plate": "Manvendra's photo, 1168x1346, monitor with green screen + laptop on a desk",
+  "audio": "showreel's own score, not used"
+ },
+ "settings": {
+  "master": "1080x1920",
+  "style": "POV 1.1: hook clip, then phone POV of a monitor",
+  "plate_fit": "1110 wide, bottom aligned, photo top y 641, wall continued above",
+  "screen_quad": "TL 44.5,760.7 TR 1037,760.7 BR 1042,1318.3 BL 41.9,1319.1",
+  "handheld": "V2: x ±9, y ±7.5 px, rot ±0.4 deg, scale 1.036 (V1 half that, too subtle)",
+  "music": "none: screen video's own audio, untouched (POV IP rule)",
+  "mix_lufs": -13.1,
+  "graphic_font": "Plus Jakarta Sans 800 84 px"
+ },
+ "decisions": [
+  {
+   "question": "4:5-ish photo into a 9:16 frame without stretching the computer",
+   "measured": "photo 0.87 aspect; at 1110 wide it is 1279 tall, leaving 641 px above",
+   "chose": "bottom-align the photo, continue its wall upward from its own top rows, put the headline on that wall"
+  },
+  {
+   "question": "Manvendra's example headline 'Premiere Pro + Opus 5.5'",
+   "measured": "SNOTE showreel README: built in Remotion code, no Premiere",
+   "chose": "'No Premiere Pro. / Just Opus 5.5 😱': keeps the Premiere hook, stays true"
+  },
+  {
+   "question": "does the headline shake with the handheld",
+   "measured": "a phone overlay text is added in post, it never moves with the camera",
+   "chose": "headline static, everything photographed shakes"
+  },
+  {
+   "question": "screen perspective",
+   "measured": "4 px keystone across 1050 px (left edge leans out at the bottom)",
+   "chose": "fit all four edges as lines, warp with matrix3d rather than a rectangle"
+  },
+  {
+   "question": "audio for the POV IP",
+   "measured": "Manvendra's V1 note: use the video's own audio",
+   "chose": "screen video's own soundtrack untouched, hook's own audio before it, silence under the end screen; no bg-music.mp3 anywhere in POV"
+  },
+  {
+   "question": "how strong is the handheld",
+   "measured": "V1 drift 12 x 10 px over 40 s: Manvendra 'too subtle'; V2 19 x 16 px",
+   "chose": "amplitudes x1.8, same slow frequencies, overscan 1.036, edges checked on 80 frames"
+  },
+  {
+   "question": "hook loudness against the screen's score",
+   "measured": "hook -24.1 LUFS, screen opening -17.5 LUFS",
+   "chose": "+6.5 dB plain gain on the hook (pov.json hookGainDb), nothing else touched"
+  },
+  {
+   "question": "where the hook ends",
+   "measured": "whisper: last word 'made.' ends 2.98 s of a 4.10 s clip",
+   "chose": "hookOut 3.1 s, straight into the POV"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "headline at y 300 left a dead band of wall between it and the lamp",
+   "fix": "headline top y 372, centred in the wall band"
+  },
+  {
+   "problem": "dock icons on the laptop are green too",
+   "fix": "key only inside the largest green slab's box"
+  }
+ ],
+ "verdict": "V1: audio wrong for the IP, shake too subtle. V2 part B approved 26 Oct. V3 full video (with hook) 27 Oct pending"
+}

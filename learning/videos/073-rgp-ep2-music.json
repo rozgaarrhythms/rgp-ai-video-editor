@@ -1,0 +1,15 @@
+{
+ "type": "011 Apple Design build via tools/type7/reel.py; RGP episode (stitch of 072 block A + 7 parts)",
+ "date": "2026-11-23", "id": "073-rgp-ep2-music", "runtime_s": 48.9, "verdict": "QA lead GO 23 Nov",
+ "source": {"clips": 8, "resolution": "Flow AI clone 1080p 24 fps, joined 072 part1 + 073 master", "audio": "clone voice, -21.5 LUFS"},
+ "settings": {"silence_db": -38, "silence_d": 0.25, "beats": 9, "duck_attack_ms": 80, "duck_release_ms": 450, "mix_lufs": -22.3},
+ "decisions": [
+  {"question": "The script says the music drops in 80 ms; reel.py ducked at 60 ms", "measured": "duck_envelope.py ATTACK_S 0.08 vs reel.py sidechain attack=60", "chose": "video.json duck_attack_ms / duck_release_ms, set to 80/450 so the video's own mix is true"},
+  {"question": "Proof for an audio claim", "measured": "duck_envelope.py on this video's voice", "chose": "graph windows of the real envelope with a film-time playhead, brackets at the measured onset and release"},
+  {"question": "Series stitch length", "measured": "072 part 1 is three sentences", "chose": "first sentence only, per the series plan; rest cut in edl.json"}
+ ],
+ "problems": [
+  {"problem": "whisper skipped 7 s mid-sentence", "cause": "small.en dropped a window ('voice track ... 80 milliseconds')", "fix": "re-transcribe the window and splice the words into cut16k.json"},
+  {"problem": "parallel remotion stills hung", "cause": "several headless Chrome at once", "fix": "render stills one at a time with --timeout"}
+ ]
+}

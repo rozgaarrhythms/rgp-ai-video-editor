@@ -1,0 +1,113 @@
+{
+  "id": "016-openai-dots",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-02",
+  "runtime_s": 43.633,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080",
+    "orientation": "landscape",
+    "camera": "four generated 10s takes at 24 fps, hard cuts at 10.04, 20.04, 30.04, plus in-take camera changes at 24.54 (profile close-up) and 25.42",
+    "room": "New York street, different spot per take",
+    "framing": "Apple Vision at 2 fps: per-take medians cx 947-984, eyeline 300-329; close-up segment eye 410",
+    "audio": "untouched, -15.7 LUFS, already 5 full-scale samples in the source",
+    "note": "visual research pack keyed to this exact 40s cut, with an in-clip pick list (ASSET-INDEX.md)"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 18,
+    "beat_mean_s": 2.22,
+    "beat_max_s": 3.24,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "pip",
+      "square",
+      "hero"
+    ],
+    "speaker_share": "42% carded or hero, 59% with pip",
+    "morph_s": 0.4,
+    "caption_px": 31,
+    "caption_max_chars": 40,
+    "caption_orphan_max_chars": 46,
+    "label_px": "22-34",
+    "music_bed_db": -19,
+    "music": "root bg-music.mp3 (house rule); lifted to -9 dB over the end screen",
+    "mix_lufs": -15.7,
+    "proof_assets": 16,
+    "sfx_cues": 6,
+    "motion_engine": "/brag slim mode (Opus 5.5 dispatch), code-built in the Type 7 kit",
+    "end_screen": "RREndScreenVertical, 108 frames appended"
+  },
+  "decisions": [
+    {
+      "question": "which RGP type for a 'something every 3 seconds' brief",
+      "measured": "Type 7 beats run 2-3.5s; Type 5 blocks run 4-14s; the street is a real location",
+      "chose": "Type 7 with /brag craft on the motion beats",
+      "why": "only locked format whose grammar already mixes code motion, proof windows and a reframed speaker at a ~2.5s pulse"
+    },
+    {
+      "question": "what makes the motion specific to Dots and not any agent launch",
+      "measured": "the product's identity is four plush characters; Type 7 puts packets on every wire",
+      "chose": "the cast drawn in vector in sampled colours, and used as the packets (beads) on every wire",
+      "why": "an agent travelling through work is literally what a dot is; brag's 'specific' law"
+    },
+    {
+      "question": "where beat cuts go",
+      "measured": "scene detection on the source: 10.04, 20.04, 24.54, 25.42, 30.04",
+      "chose": "snap those five beat starts to the camera changes instead of the next word",
+      "why": "a take change inside a beat reads as a glitch; on a beat cut it reads as a cut"
+    },
+    {
+      "question": "music",
+      "measured": "V1 used /brag ende.app vol 1 (CC BY 4.0); Manvendra: \"we will always use this music\" (bg-music.mp3)",
+      "chose": "root bg-music.mp3 at -19 dB, lifted to -9 dB after the last word, faded over the final 2.5s; six Kenney CC0 cues kept",
+      "why": "house rule from Manvendra on V1 review; the end screen has a silent track, so the bed carries it"
+    },
+    {
+      "question": "claims the voice simplifies",
+      "measured": "@OpenAI and the DevDay slide also list Enterprise and eligible markets; the PR video detail is VentureBeat's",
+      "chose": "amber caveat nodes and an amber source line, nothing removed from the voice",
+      "why": "Type 7 rule: amber is caveat; same honesty move as Top 6's FLASHX tag"
+    }
+  ],
+  "problems": [
+    {
+      "what": "V1 shipped with /brag's bundled music and without the RR end screen",
+      "cause": "followed the skill's own audio defaults instead of the house assets in the workspace root; neither rule was written down anywhere a build would read it",
+      "fix": "V2 uses bg-music.mp3 and appends RREndScreenVertical; written as a HARD RULE in CLAUDE.md, memory and the Type 7 doc"
+    },
+    {
+      "what": "PR card rendered under the demo window's titlebar",
+      "cause": "Window's titlebar carries zIndex 2 and escapes to the scene's stacking context, so a later sibling without a z-index paints below it",
+      "fix": "give any card that covers a Window zIndex 5"
+    },
+    {
+      "what": "a proof tile cut to a blurry face mid-beat",
+      "cause": "the film holds Alfred's message for about a second; the tile needed 1.4s",
+      "fix": "use a still with a push when the source shot is shorter than the slot"
+    },
+    {
+      "what": "the hook's first frames were near black",
+      "cause": "every element in beat 1 ramped in from zero",
+      "fix": "beat 1 is composed on frame 0 (window and eyebrow pre-opened); only the counter races"
+    },
+    {
+      "what": "the laptop beat went empty after the lid shut",
+      "cause": "the dot shrank onto a thin slab and the middle third of the frame was void",
+      "fix": "dot rises to centre stage inside a turning progress ring above a readable closed lid"
+    },
+    {
+      "what": "crossfading a card over a busy window made a double exposure",
+      "cause": "0.35s opacity ramp across two dense layouts",
+      "fix": "solid card that slides in (opacity reaches 1 in a fifth of the move), per brag's stagger rule"
+    },
+    {
+      "what": "mix came out 0.18s long",
+      "cause": "amix duration=shortest stopped at the briefest SFX stream",
+      "fix": "pad the voice with apad=whole_dur and mix duration=longest"
+    }
+  ],
+  "verdict": "pending Manvendra's review"
+}

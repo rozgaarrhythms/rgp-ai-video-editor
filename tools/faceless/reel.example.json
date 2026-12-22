@@ -1,0 +1,27 @@
+{
+ "id": "130",
+ "slug": "130-example-topic",
+ "title": "Example: what the template takes",
+ "dark": true,
+ "voice": {"name": "af_heart", "speed": 1.2, "gap": 0.22},
+ "keyword": "GUIDE",
+ "credits": ["Demo footage: Example Co."],
+ "fix": {"Higgs Field": "Higgsfield"},
+ "caption": {
+  "body": "One line hook for the Instagram description.\n\nTwo or three lines of what the video shows.\n\nComment GUIDE and I'll send you the full guide.",
+  "keywords": ["keyword one", "keyword two"],
+  "hashtags": ["ai", "aitools"]
+ },
+ "beats": [
+  {"spoken": "Example launched a new model, and they say it beats everyone.",
+   "card": "Headline", "anchor_word": "example launched",
+   "props": {"title": "New model\nvs *EVERYONE*", "chips": [{"text": "\"beats everyone\" · Example", "style": "red", "say": "beats everyone"}]}},
+  {"spoken": "Here is the launch demo.", "card": "DemoClip",
+   "props": {"title": "The *demo*", "media": {"src": "assets/demo.mp4", "from": 2.0, "credit": "Demo: Example Co."},
+             "chips": [{"text": "what it does", "say": "launch demo"}]}},
+  {"spoken": "It costs three cents an image.", "card": "StatBoard",
+   "props": {"title": "Price", "rows": [{"label": "API", "value": "$0.03", "hero": true, "say": "three cents"}]}},
+  {"spoken": "Comment guide and I will send you the full guide.", "card": "CommentKeyword",
+   "props": {"word": "GUIDE", "chips": [{"text": "the full guide", "say": "full guide"}]}}
+ ]
+}

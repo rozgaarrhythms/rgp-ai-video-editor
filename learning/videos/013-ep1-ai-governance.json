@@ -1,0 +1,90 @@
+{
+ "id": "013-ep1-ai-governance",
+ "type": null,
+ "brand": "RR",
+ "date": "2026-09-27",
+ "runtime_s": 297.996,
+ "source": {
+  "clips": 1,
+  "resolution": "1920x1080",
+  "orientation": "landscape",
+  "camera": "4:40 generated talking head, angle changes every ~5 s, New York street",
+  "room": "real street; kept, never matted",
+  "framing": "Apple Vision at 4 fps, passers-by rejected (width < 45% of median, cx outside 600-1500), 7-sample median",
+  "audio": "untouched",
+  "news": "CNN AC360 (Cooper, Amodei), Washington Post (Canva protest), ABC News (Google Gemini), NBC News (Hinton); rights not cleared",
+  "note": "machine transcript mishears OpenAI as 'Open Eye' and Hugging Face as 'hugging phase'; research brief flags Feb 2026 India institutions as recommended, not announced"
+ },
+ "settings": {
+  "master": "1920x1080",
+  "cold_open_s": 92.08,
+  "body_s": 202.47,
+  "body_ranges": 15,
+  "pause_rule": "gaps over 0.8 s cut to 0.28 out + 0.14 in; one stumbled repeat removed (219.05-222.30 src)",
+  "jump_cut_punch": 1.06,
+  "speaker_layouts": ["full", "card", "left", "right", "pip", "off"],
+  "morph_s": 0.62,
+  "scenes": 20,
+  "music_bpm_measured": 120.19,
+  "music_bed_db": -29,
+  "mix_lufs": -16.1,
+  "true_peak_dbfs": -1.0,
+  "number_font": "Plus Jakarta Sans, digits-only unicode-range 'RRNum' first in every stack",
+  "sfx_cues": 43
+ },
+ "decisions": [
+  {
+   "question": "brag for this build",
+   "measured": "brag needs Hyperframes (absent) and targets website launch videos",
+   "chose": "Remotion; brag's analyze_music_cues.py for the beat grid",
+   "why": "house pipeline already renders here; brag's analyser is the useful part"
+  },
+  {
+   "question": "music to picture",
+   "measured": "ElevenLabs Music put the drop at 16.42 s against a plan at 4.5 s",
+   "chose": "offset the cue 11.92 s, repeat four drive bars, cut on beats",
+   "why": "the generator ignores section plans; the beat grid itself was exact"
+  },
+  {
+   "question": "street speaker on a gradient stage",
+   "measured": "real location in every take",
+   "chose": "one video in a morphing card over the glow; no matte",
+   "why": "keep-the-room rule; the card gives the gradient room to exist"
+  },
+  {
+   "question": "number font across the film",
+   "measured": "digits appear in counters, stamps, dates, figure labels, 1,200 counter",
+   "chose": "FontFace with unicode-range U+0030-0039 etc., prepended to every stack",
+   "why": "one change reaches every digit without touching a single component"
+  },
+  {
+   "question": "India institutions line",
+   "measured": "PIB 15 Feb 2026 recommends TPEC and AISI; TPEC constituted 18 Apr 2026",
+   "chose": "on-screen notes say 'recommended' and 'constituted Apr 2026'; his audio unchanged",
+   "why": "the paper must not assert more than the record"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "first V1 render wrote no file but reported EXIT 0",
+   "cause": "exit status of `| tail` was printed, not Remotion's",
+   "fix": "redirect to a log and echo $? of the render itself"
+  },
+  {
+   "problem": "speaker card vanished under the paper board for ~0.5 s",
+   "cause": "board entered while the card was still morphing through its area",
+   "fix": "paper boards enter after the morph clears (start + 0.32 s)"
+  },
+  {
+   "problem": "first Vision matte frame was empty",
+   "cause": "Vision person segmentation warms up",
+   "fix": "use matte frame 3"
+  },
+  {
+   "problem": "end screen went silent",
+   "cause": "RR-End-Screen-16x9.mp4 carries a silent audio track, and cue_body decays to silence at 258 s",
+   "fix": "anchor cue_body's closing chord (to 257.2 s) on the end screen, lifted 17 dB after the last line"
+  }
+ ],
+ "verdict": "cold open V1 approved by Manvendra as is, apart from the number font; full episode awaiting review"
+}

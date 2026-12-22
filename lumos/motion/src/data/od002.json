@@ -1,0 +1,2841 @@
+{
+ "fps": 30,
+ "voEnd": 2428,
+ "voSpans": [
+  [
+   10,
+   216
+  ],
+  [
+   221,
+   286
+  ],
+  [
+   290,
+   478
+  ],
+  [
+   483,
+   730
+  ],
+  [
+   827,
+   1053
+  ],
+  [
+   1057,
+   1312
+  ],
+  [
+   1316,
+   1594
+  ],
+  [
+   1673,
+   1749
+  ],
+  [
+   1754,
+   1915
+  ],
+  [
+   1919,
+   2294
+  ],
+  [
+   2298,
+   2424
+  ]
+ ],
+ "total": 2548,
+ "vo": [
+  {
+   "i": 1,
+   "from": 10,
+   "startFrom": 14,
+   "dur": 206
+  },
+  {
+   "i": 2,
+   "from": 221,
+   "startFrom": 0,
+   "dur": 65
+  },
+  {
+   "i": 3,
+   "from": 290,
+   "startFrom": 0,
+   "dur": 188
+  },
+  {
+   "i": 4,
+   "from": 483,
+   "startFrom": 0,
+   "dur": 247
+  },
+  {
+   "i": 5,
+   "from": 827,
+   "startFrom": 0,
+   "dur": 226
+  },
+  {
+   "i": 6,
+   "from": 1057,
+   "startFrom": 22,
+   "dur": 255
+  },
+  {
+   "i": 7,
+   "from": 1316,
+   "startFrom": 0,
+   "dur": 278
+  },
+  {
+   "i": 8,
+   "from": 1673,
+   "startFrom": 0,
+   "dur": 76
+  },
+  {
+   "i": 9,
+   "from": 1754,
+   "startFrom": 22,
+   "dur": 161
+  },
+  {
+   "i": 10,
+   "from": 1919,
+   "startFrom": 0,
+   "dur": 375
+  },
+  {
+   "i": 11,
+   "from": 2298,
+   "startFrom": 0,
+   "dur": 126
+  }
+ ],
+ "shots": [
+  {
+   "clip": "0492",
+   "from": 0,
+   "dur": 48,
+   "clipIn": 36,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.45,
+   "enter": "cut",
+   "vo": 1
+  },
+  {
+   "clip": "0509",
+   "from": 48,
+   "dur": 51,
+   "clipIn": 66,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 1
+  },
+  {
+   "clip": "0487",
+   "from": 99,
+   "dur": 48,
+   "clipIn": 48,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 1
+  },
+  {
+   "clip": "0503",
+   "from": 147,
+   "dur": 45,
+   "clipIn": 60,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.42,
+   "enter": "cut",
+   "vo": 1
+  },
+  {
+   "clip": "0503",
+   "from": 192,
+   "dur": 29,
+   "clipIn": 120,
+   "rate": 1.2,
+   "motion": "punch",
+   "fx": 0.5,
+   "fy": 0.42,
+   "enter": "cut",
+   "vo": 1
+  },
+  {
+   "clip": "0490",
+   "from": 221,
+   "dur": 69,
+   "clipIn": 24,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 2
+  },
+  {
+   "clip": "gfx-new",
+   "from": 290,
+   "dur": 63,
+   "clipIn": 0,
+   "rate": 1.0,
+   "motion": "static",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "whip",
+   "vo": 3
+  },
+  {
+   "clip": "0495",
+   "from": 353,
+   "dur": 44,
+   "clipIn": 36,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.45,
+   "fy": 0.55,
+   "enter": "cut",
+   "vo": 3
+  },
+  {
+   "clip": "0487",
+   "from": 397,
+   "dur": 86,
+   "clipIn": 226,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 3
+  },
+  {
+   "clip": "0483",
+   "from": 483,
+   "dur": 88,
+   "clipIn": 5,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 4
+  },
+  {
+   "clip": "0484",
+   "from": 571,
+   "dur": 45,
+   "clipIn": 6,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.45,
+   "fy": 0.45,
+   "enter": "cut",
+   "vo": 4
+  },
+  {
+   "clip": "0489",
+   "from": 616,
+   "dur": 21,
+   "clipIn": 9,
+   "rate": 1.2,
+   "motion": "out",
+   "fx": 0.5,
+   "fy": 0.4,
+   "enter": "cut",
+   "vo": 4
+  },
+  {
+   "clip": "0510",
+   "from": 637,
+   "dur": 97,
+   "clipIn": 0,
+   "rate": 1.1589,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 4
+  },
+  {
+   "clip": "gfx-paid",
+   "from": 734,
+   "dur": 93,
+   "clipIn": 0,
+   "rate": 1.0,
+   "motion": "static",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 4
+  },
+  {
+   "clip": "0482",
+   "from": 827,
+   "dur": 58,
+   "clipIn": 18,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.45,
+   "fy": 0.45,
+   "enter": "whip",
+   "vo": 5
+  },
+  {
+   "clip": "0499",
+   "from": 885,
+   "dur": 41,
+   "clipIn": 9,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.55,
+   "enter": "cut",
+   "vo": 5
+  },
+  {
+   "clip": "0495",
+   "from": 926,
+   "dur": 37,
+   "clipIn": 0,
+   "rate": 1.2,
+   "motion": "out",
+   "fx": 0.3,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 5
+  },
+  {
+   "clip": "0505",
+   "from": 963,
+   "dur": 26,
+   "clipIn": 12,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 5
+  },
+  {
+   "clip": "0501",
+   "from": 989,
+   "dur": 68,
+   "clipIn": 6,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.55,
+   "enter": "cut",
+   "vo": 5
+  },
+  {
+   "clip": "0513",
+   "from": 1057,
+   "dur": 59,
+   "clipIn": 18,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.45,
+   "fy": 0.6,
+   "enter": "whip",
+   "vo": 6
+  },
+  {
+   "clip": "0486",
+   "from": 1116,
+   "dur": 59,
+   "clipIn": 12,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 6
+  },
+  {
+   "clip": "0484",
+   "from": 1175,
+   "dur": 52,
+   "clipIn": 15,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.4,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 6
+  },
+  {
+   "clip": "0489",
+   "from": 1227,
+   "dur": 89,
+   "clipIn": 43,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.4,
+   "enter": "cut",
+   "vo": 6
+  },
+  {
+   "clip": "0507",
+   "from": 1316,
+   "dur": 72,
+   "clipIn": 9,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0488",
+   "from": 1388,
+   "dur": 59,
+   "clipIn": 9,
+   "rate": 1.2,
+   "motion": "out",
+   "fx": 0.5,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0487",
+   "from": 1447,
+   "dur": 64,
+   "clipIn": 72,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.3,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0514",
+   "from": 1511,
+   "dur": 60,
+   "clipIn": 132,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.55,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0514",
+   "from": 1571,
+   "dur": 27,
+   "clipIn": 216,
+   "rate": 1.2,
+   "motion": "punch",
+   "fx": 0.55,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0514",
+   "from": 1598,
+   "dur": 75,
+   "clipIn": 210,
+   "rate": 1.2,
+   "motion": "punch",
+   "fx": 0.55,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 7
+  },
+  {
+   "clip": "0504",
+   "from": 1673,
+   "dur": 81,
+   "clipIn": 30,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.4,
+   "enter": "cut",
+   "vo": 8
+  },
+  {
+   "clip": "0485",
+   "from": 1754,
+   "dur": 66,
+   "clipIn": 30,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.55,
+   "fy": 0.45,
+   "enter": "whip",
+   "vo": 9
+  },
+  {
+   "clip": "0511",
+   "from": 1820,
+   "dur": 99,
+   "clipIn": 6,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 9
+  },
+  {
+   "clip": "0506",
+   "from": 1919,
+   "dur": 81,
+   "clipIn": 12,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "whip",
+   "vo": 10
+  },
+  {
+   "clip": "0513",
+   "from": 2000,
+   "dur": 72,
+   "clipIn": 75,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.45,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "0514",
+   "from": 2072,
+   "dur": 21,
+   "clipIn": 30,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "0507",
+   "from": 2093,
+   "dur": 45,
+   "clipIn": 120,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.6,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "gfx-wait",
+   "from": 2138,
+   "dur": 63,
+   "clipIn": 0,
+   "rate": 1.0,
+   "motion": "static",
+   "fx": 0.5,
+   "fy": 0.5,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "0491",
+   "from": 2201,
+   "dur": 48,
+   "clipIn": 30,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.4,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "0504",
+   "from": 2249,
+   "dur": 49,
+   "clipIn": 180,
+   "rate": 1.2,
+   "motion": "punch",
+   "fx": 0.5,
+   "fy": 0.4,
+   "enter": "cut",
+   "vo": 10
+  },
+  {
+   "clip": "0493",
+   "from": 2298,
+   "dur": 130,
+   "clipIn": 30,
+   "rate": 1.2,
+   "motion": "in",
+   "fx": 0.5,
+   "fy": 0.45,
+   "enter": "whip",
+   "vo": 11
+  }
+ ],
+ "captions": [
+  {
+   "words": [
+    {
+     "t": "Aaj",
+     "hl": false,
+     "at": 14
+    },
+    {
+     "t": "humara",
+     "hl": false,
+     "at": 29
+    },
+    {
+     "t": "sabse",
+     "hl": false,
+     "at": 39
+    }
+   ],
+   "from": 14,
+   "to": 50
+  },
+  {
+   "words": [
+    {
+     "t": "bada",
+     "hl": false,
+     "at": 50
+    },
+    {
+     "t": "din",
+     "hl": false,
+     "at": 56
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 61
+    }
+   ],
+   "from": 50,
+   "to": 77
+  },
+  {
+   "words": [
+    {
+     "t": "kyunki",
+     "hl": false,
+     "at": 77
+    },
+    {
+     "t": "humein",
+     "hl": false,
+     "at": 83
+    },
+    {
+     "t": "humara",
+     "hl": false,
+     "at": 92
+    }
+   ],
+   "from": 77,
+   "to": 105
+  },
+  {
+   "words": [
+    {
+     "t": "pehla",
+     "hl": true,
+     "at": 105
+    },
+    {
+     "t": "order",
+     "hl": true,
+     "at": 122
+    },
+    {
+     "t": "mila",
+     "hl": false,
+     "at": 130
+    }
+   ],
+   "from": 105,
+   "to": 147
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 147
+    },
+    {
+     "t": "last",
+     "hl": false,
+     "at": 150
+    },
+    {
+     "t": "tak",
+     "hl": false,
+     "at": 156
+    }
+   ],
+   "from": 147,
+   "to": 160
+  },
+  {
+   "words": [
+    {
+     "t": "dekhna",
+     "hl": false,
+     "at": 160
+    },
+    {
+     "t": "bhai",
+     "hl": false,
+     "at": 169
+    }
+   ],
+   "from": 160,
+   "to": 173
+  },
+  {
+   "words": [
+    {
+     "t": "kyunki",
+     "hl": false,
+     "at": 173
+    },
+    {
+     "t": "end",
+     "hl": false,
+     "at": 179
+    },
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 186
+    }
+   ],
+   "from": 173,
+   "to": 189
+  },
+  {
+   "words": [
+    {
+     "t": "ek",
+     "hl": false,
+     "at": 189
+    },
+    {
+     "t": "kaand",
+     "hl": true,
+     "at": 193
+    },
+    {
+     "t": "ho",
+     "hl": false,
+     "at": 198
+    },
+    {
+     "t": "gaya.",
+     "hl": false,
+     "at": 202
+    }
+   ],
+   "from": 189,
+   "to": 216
+  },
+  {
+   "words": [
+    {
+     "t": "Toh",
+     "hl": false,
+     "at": 221
+    },
+    {
+     "t": "hello",
+     "hl": false,
+     "at": 229
+    },
+    {
+     "t": "guys",
+     "hl": false,
+     "at": 235
+    }
+   ],
+   "from": 221,
+   "to": 243
+  },
+  {
+   "words": [
+    {
+     "t": "welcome",
+     "hl": false,
+     "at": 243
+    },
+    {
+     "t": "to",
+     "hl": false,
+     "at": 253
+    },
+    {
+     "t": "Lumos",
+     "hl": true,
+     "at": 258
+    },
+    {
+     "t": "3D",
+     "hl": true,
+     "at": 267
+    }
+   ],
+   "from": 243,
+   "to": 285
+  },
+  {
+   "words": [
+    {
+     "t": "Toh",
+     "hl": false,
+     "at": 290
+    },
+    {
+     "t": "humara",
+     "hl": false,
+     "at": 296
+    },
+    {
+     "t": "jo",
+     "hl": false,
+     "at": 303
+    }
+   ],
+   "from": 290,
+   "to": 307
+  },
+  {
+   "words": [
+    {
+     "t": "pehla",
+     "hl": true,
+     "at": 307
+    },
+    {
+     "t": "customer",
+     "hl": false,
+     "at": 315
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 326
+    }
+   ],
+   "from": 307,
+   "to": 331
+  },
+  {
+   "words": [
+    {
+     "t": "usse",
+     "hl": false,
+     "at": 331
+    },
+    {
+     "t": "Batman",
+     "hl": true,
+     "at": 334
+    },
+    {
+     "t": "ka",
+     "hl": false,
+     "at": 348
+    },
+    {
+     "t": "nahi",
+     "hl": false,
+     "at": 350
+    }
+   ],
+   "from": 331,
+   "to": 355
+  },
+  {
+   "words": [
+    {
+     "t": "ek",
+     "hl": false,
+     "at": 355
+    },
+    {
+     "t": "custom",
+     "hl": true,
+     "at": 361
+    },
+    {
+     "t": "Spider-Man",
+     "hl": true,
+     "at": 380
+    }
+   ],
+   "from": 355,
+   "to": 397
+  },
+  {
+   "words": [
+    {
+     "t": "ka",
+     "hl": false,
+     "at": 397
+    },
+    {
+     "t": "shadow lamp",
+     "hl": true,
+     "at": 399
+    },
+    {
+     "t": "chahiye",
+     "hl": false,
+     "at": 413
+    }
+   ],
+   "from": 397,
+   "to": 422
+  },
+  {
+   "words": [
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 422
+    },
+    {
+     "t": "jo",
+     "hl": false,
+     "at": 426
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 430
+    },
+    {
+     "t": "kuch",
+     "hl": false,
+     "at": 433
+    }
+   ],
+   "from": 422,
+   "to": 441
+  },
+  {
+   "words": [
+    {
+     "t": "aisa",
+     "hl": false,
+     "at": 441
+    },
+    {
+     "t": "dikhta",
+     "hl": false,
+     "at": 448
+    },
+    {
+     "t": "hai.",
+     "hl": false,
+     "at": 458
+    }
+   ],
+   "from": 441,
+   "to": 478
+  },
+  {
+   "words": [
+    {
+     "t": "Toh",
+     "hl": false,
+     "at": 483
+    },
+    {
+     "t": "bhai",
+     "hl": false,
+     "at": 493
+    }
+   ],
+   "from": 483,
+   "to": 498
+  },
+  {
+   "words": [
+    {
+     "t": "humne",
+     "hl": false,
+     "at": 498
+    },
+    {
+     "t": "customer",
+     "hl": false,
+     "at": 502
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 513
+    }
+   ],
+   "from": 498,
+   "to": 516
+  },
+  {
+   "words": [
+    {
+     "t": "requirement",
+     "hl": false,
+     "at": 516
+    },
+    {
+     "t": "samjhi",
+     "hl": false,
+     "at": 528
+    }
+   ],
+   "from": 516,
+   "to": 540
+  },
+  {
+   "words": [
+    {
+     "t": "usse",
+     "hl": false,
+     "at": 540
+    },
+    {
+     "t": "DM",
+     "hl": true,
+     "at": 546
+    },
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 553
+    }
+   ],
+   "from": 540,
+   "to": 556
+  },
+  {
+   "words": [
+    {
+     "t": "baat",
+     "hl": false,
+     "at": 556
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 566
+    }
+   ],
+   "from": 556,
+   "to": 572
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 572
+    },
+    {
+     "t": "customer",
+     "hl": false,
+     "at": 576
+    },
+    {
+     "t": "ne",
+     "hl": false,
+     "at": 585
+    }
+   ],
+   "from": 572,
+   "to": 590
+  },
+  {
+   "words": [
+    {
+     "t": "design",
+     "hl": false,
+     "at": 590
+    },
+    {
+     "t": "bheja",
+     "hl": false,
+     "at": 598
+    }
+   ],
+   "from": 590,
+   "to": 606
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 606
+    },
+    {
+     "t": "humne",
+     "hl": false,
+     "at": 612
+    },
+    {
+     "t": "sab-kuch",
+     "hl": false,
+     "at": 617
+    }
+   ],
+   "from": 606,
+   "to": 625
+  },
+  {
+   "words": [
+    {
+     "t": "lock",
+     "hl": true,
+     "at": 625
+    },
+    {
+     "t": "kiya",
+     "hl": false,
+     "at": 631
+    }
+   ],
+   "from": 625,
+   "to": 638
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 638
+    },
+    {
+     "t": "customer",
+     "hl": false,
+     "at": 641
+    },
+    {
+     "t": "bhai",
+     "hl": false,
+     "at": 654
+    }
+   ],
+   "from": 638,
+   "to": 657
+  },
+  {
+   "words": [
+    {
+     "t": "itna",
+     "hl": false,
+     "at": 657
+    },
+    {
+     "t": "sahi",
+     "hl": false,
+     "at": 664
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 668
+    }
+   ],
+   "from": 657,
+   "to": 674
+  },
+  {
+   "words": [
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 674
+    },
+    {
+     "t": "usne",
+     "hl": false,
+     "at": 675
+    },
+    {
+     "t": "advance",
+     "hl": true,
+     "at": 682
+    }
+   ],
+   "from": 674,
+   "to": 695
+  },
+  {
+   "words": [
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 695
+    },
+    {
+     "t": "paise",
+     "hl": false,
+     "at": 698
+    },
+    {
+     "t": "pay",
+     "hl": false,
+     "at": 705
+    }
+   ],
+   "from": 695,
+   "to": 710
+  },
+  {
+   "words": [
+    {
+     "t": "kar",
+     "hl": false,
+     "at": 710
+    },
+    {
+     "t": "diye.",
+     "hl": false,
+     "at": 714
+    }
+   ],
+   "from": 710,
+   "to": 729
+  },
+  {
+   "words": [
+    {
+     "t": "Toh",
+     "hl": false,
+     "at": 827
+    },
+    {
+     "t": "phir",
+     "hl": false,
+     "at": 838
+    },
+    {
+     "t": "kya",
+     "hl": false,
+     "at": 843
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 851
+    }
+   ],
+   "from": 827,
+   "to": 860
+  },
+  {
+   "words": [
+    {
+     "t": "hum",
+     "hl": false,
+     "at": 860
+    },
+    {
+     "t": "kaam",
+     "hl": false,
+     "at": 864
+    },
+    {
+     "t": "pe",
+     "hl": false,
+     "at": 870
+    }
+   ],
+   "from": 860,
+   "to": 872
+  },
+  {
+   "words": [
+    {
+     "t": "lag",
+     "hl": false,
+     "at": 872
+    },
+    {
+     "t": "gaye",
+     "hl": false,
+     "at": 878
+    }
+   ],
+   "from": 872,
+   "to": 886
+  },
+  {
+   "words": [
+    {
+     "t": "Pasha",
+     "hl": true,
+     "at": 886
+    },
+    {
+     "t": "Bhai",
+     "hl": false,
+     "at": 893
+    },
+    {
+     "t": "ne",
+     "hl": false,
+     "at": 896
+    }
+   ],
+   "from": 886,
+   "to": 898
+  },
+  {
+   "words": [
+    {
+     "t": "apna",
+     "hl": false,
+     "at": 898
+    },
+    {
+     "t": "printer",
+     "hl": true,
+     "at": 902
+    },
+    {
+     "t": "start",
+     "hl": false,
+     "at": 911
+    }
+   ],
+   "from": 898,
+   "to": 920
+  },
+  {
+   "words": [
+    {
+     "t": "kiya",
+     "hl": false,
+     "at": 920
+    },
+    {
+     "t": "apna",
+     "hl": false,
+     "at": 927
+    },
+    {
+     "t": "custom",
+     "hl": true,
+     "at": 933
+    },
+    {
+     "t": "tool",
+     "hl": true,
+     "at": 943
+    }
+   ],
+   "from": 920,
+   "to": 950
+  },
+  {
+   "words": [
+    {
+     "t": "start",
+     "hl": false,
+     "at": 950
+    },
+    {
+     "t": "kiya",
+     "hl": false,
+     "at": 958
+    }
+   ],
+   "from": 950,
+   "to": 964
+  },
+  {
+   "words": [
+    {
+     "t": "jis",
+     "hl": false,
+     "at": 964
+    },
+    {
+     "t": "pe",
+     "hl": false,
+     "at": 968
+    },
+    {
+     "t": "image",
+     "hl": false,
+     "at": 971
+    }
+   ],
+   "from": 964,
+   "to": 979
+  },
+  {
+   "words": [
+    {
+     "t": "daali",
+     "hl": false,
+     "at": 979
+    },
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 986
+    },
+    {
+     "t": "print",
+     "hl": false,
+     "at": 990
+    }
+   ],
+   "from": 979,
+   "to": 997
+  },
+  {
+   "words": [
+    {
+     "t": "maar",
+     "hl": false,
+     "at": 997
+    },
+    {
+     "t": "diya",
+     "hl": false,
+     "at": 1005
+    },
+    {
+     "t": "bas.",
+     "hl": false,
+     "at": 1028
+    }
+   ],
+   "from": 997,
+   "to": 1052
+  },
+  {
+   "words": [
+    {
+     "t": "Pehla",
+     "hl": true,
+     "at": 1061
+    },
+    {
+     "t": "print",
+     "hl": false,
+     "at": 1076
+    },
+    {
+     "t": "maarte",
+     "hl": false,
+     "at": 1083
+    }
+   ],
+   "from": 1061,
+   "to": 1094
+  },
+  {
+   "words": [
+    {
+     "t": "hi",
+     "hl": false,
+     "at": 1094
+    },
+    {
+     "t": "ye",
+     "hl": false,
+     "at": 1097
+    },
+    {
+     "t": "samajh",
+     "hl": false,
+     "at": 1100
+    }
+   ],
+   "from": 1094,
+   "to": 1108
+  },
+  {
+   "words": [
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 1108
+    },
+    {
+     "t": "aaya",
+     "hl": false,
+     "at": 1112
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 1118
+    }
+   ],
+   "from": 1108,
+   "to": 1125
+  },
+  {
+   "words": [
+    {
+     "t": "ye",
+     "hl": false,
+     "at": 1125
+    },
+    {
+     "t": "design",
+     "hl": false,
+     "at": 1132
+    },
+    {
+     "t": "thoda",
+     "hl": false,
+     "at": 1142
+    }
+   ],
+   "from": 1125,
+   "to": 1151
+  },
+  {
+   "words": [
+    {
+     "t": "complicated",
+     "hl": true,
+     "at": 1151
+    },
+    {
+     "t": "hai",
+     "hl": false,
+     "at": 1168
+    }
+   ],
+   "from": 1151,
+   "to": 1176
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 1176
+    },
+    {
+     "t": "isme",
+     "hl": false,
+     "at": 1180
+    },
+    {
+     "t": "jo",
+     "hl": false,
+     "at": 1193
+    }
+   ],
+   "from": 1176,
+   "to": 1205
+  },
+  {
+   "words": [
+    {
+     "t": "edges",
+     "hl": true,
+     "at": 1205
+    },
+    {
+     "t": "ban",
+     "hl": false,
+     "at": 1217
+    },
+    {
+     "t": "rahe",
+     "hl": false,
+     "at": 1221
+    }
+   ],
+   "from": 1205,
+   "to": 1226
+  },
+  {
+   "words": [
+    {
+     "t": "hain",
+     "hl": false,
+     "at": 1226
+    },
+    {
+     "t": "shadow",
+     "hl": false,
+     "at": 1229
+    },
+    {
+     "t": "ke",
+     "hl": false,
+     "at": 1239
+    }
+   ],
+   "from": 1226,
+   "to": 1251
+  },
+  {
+   "words": [
+    {
+     "t": "woh",
+     "hl": false,
+     "at": 1251
+    },
+    {
+     "t": "bahut",
+     "hl": false,
+     "at": 1257
+    },
+    {
+     "t": "clearly",
+     "hl": false,
+     "at": 1265
+    }
+   ],
+   "from": 1251,
+   "to": 1274
+  },
+  {
+   "words": [
+    {
+     "t": "visible",
+     "hl": false,
+     "at": 1274
+    },
+    {
+     "t": "nahi",
+     "hl": false,
+     "at": 1283
+    },
+    {
+     "t": "hain.",
+     "hl": false,
+     "at": 1290
+    }
+   ],
+   "from": 1274,
+   "to": 1311
+  },
+  {
+   "words": [
+    {
+     "t": "Shadow",
+     "hl": false,
+     "at": 1316
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 1334
+    },
+    {
+     "t": "problem",
+     "hl": false,
+     "at": 1337
+    }
+   ],
+   "from": 1316,
+   "to": 1344
+  },
+  {
+   "words": [
+    {
+     "t": "ke",
+     "hl": false,
+     "at": 1344
+    },
+    {
+     "t": "saath",
+     "hl": false,
+     "at": 1348
+    },
+    {
+     "t": "saath",
+     "hl": false,
+     "at": 1356
+    }
+   ],
+   "from": 1344,
+   "to": 1361
+  },
+  {
+   "words": [
+    {
+     "t": "size",
+     "hl": true,
+     "at": 1361
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 1370
+    },
+    {
+     "t": "bhi",
+     "hl": false,
+     "at": 1374
+    }
+   ],
+   "from": 1361,
+   "to": 1377
+  },
+  {
+   "words": [
+    {
+     "t": "thodi",
+     "hl": false,
+     "at": 1377
+    },
+    {
+     "t": "si",
+     "hl": false,
+     "at": 1382
+    },
+    {
+     "t": "problem",
+     "hl": false,
+     "at": 1386
+    }
+   ],
+   "from": 1377,
+   "to": 1393
+  },
+  {
+   "words": [
+    {
+     "t": "phas",
+     "hl": false,
+     "at": 1393
+    },
+    {
+     "t": "rahi",
+     "hl": false,
+     "at": 1400
+    },
+    {
+     "t": "thi",
+     "hl": false,
+     "at": 1404
+    }
+   ],
+   "from": 1393,
+   "to": 1407
+  },
+  {
+   "words": [
+    {
+     "t": "toh",
+     "hl": false,
+     "at": 1407
+    },
+    {
+     "t": "woh",
+     "hl": false,
+     "at": 1411
+    },
+    {
+     "t": "bhi",
+     "hl": false,
+     "at": 1415
+    }
+   ],
+   "from": 1407,
+   "to": 1419
+  },
+  {
+   "words": [
+    {
+     "t": "humein",
+     "hl": false,
+     "at": 1419
+    },
+    {
+     "t": "samajhna",
+     "hl": false,
+     "at": 1424
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 1436
+    }
+   ],
+   "from": 1419,
+   "to": 1440
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 1440
+    },
+    {
+     "t": "jo",
+     "hl": false,
+     "at": 1446
+    },
+    {
+     "t": "Gwen",
+     "hl": true,
+     "at": 1451
+    }
+   ],
+   "from": 1440,
+   "to": 1458
+  },
+  {
+   "words": [
+    {
+     "t": "ko",
+     "hl": false,
+     "at": 1458
+    },
+    {
+     "t": "pakde",
+     "hl": false,
+     "at": 1473
+    },
+    {
+     "t": "rakhta",
+     "hl": false,
+     "at": 1482
+    },
+    {
+     "t": "hai",
+     "hl": false,
+     "at": 1493
+    }
+   ],
+   "from": 1458,
+   "to": 1502
+  },
+  {
+   "words": [
+    {
+     "t": "woh",
+     "hl": false,
+     "at": 1502
+    },
+    {
+     "t": "itna",
+     "hl": false,
+     "at": 1508
+    },
+    {
+     "t": "patla",
+     "hl": true,
+     "at": 1514
+    }
+   ],
+   "from": 1502,
+   "to": 1524
+  },
+  {
+   "words": [
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 1524
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 1538
+    },
+    {
+     "t": "print",
+     "hl": false,
+     "at": 1546
+    }
+   ],
+   "from": 1524,
+   "to": 1556
+  },
+  {
+   "words": [
+    {
+     "t": "hote",
+     "hl": false,
+     "at": 1556
+    },
+    {
+     "t": "hi",
+     "hl": false,
+     "at": 1569
+    },
+    {
+     "t": "toot",
+     "hl": true,
+     "at": 1572
+    },
+    {
+     "t": "gaya.",
+     "hl": false,
+     "at": 1580
+    }
+   ],
+   "from": 1556,
+   "to": 1593
+  },
+  {
+   "words": [
+    {
+     "t": "Maine",
+     "hl": false,
+     "at": 1673
+    },
+    {
+     "t": "Pasha",
+     "hl": true,
+     "at": 1679
+    },
+    {
+     "t": "Bhai",
+     "hl": false,
+     "at": 1688
+    }
+   ],
+   "from": 1673,
+   "to": 1689
+  },
+  {
+   "words": [
+    {
+     "t": "se",
+     "hl": false,
+     "at": 1689
+    },
+    {
+     "t": "poocha",
+     "hl": false,
+     "at": 1693
+    }
+   ],
+   "from": 1689,
+   "to": 1701
+  },
+  {
+   "words": [
+    {
+     "t": "bhai",
+     "hl": false,
+     "at": 1701
+    },
+    {
+     "t": "ban",
+     "hl": false,
+     "at": 1707
+    },
+    {
+     "t": "toh",
+     "hl": false,
+     "at": 1712
+    }
+   ],
+   "from": 1701,
+   "to": 1715
+  },
+  {
+   "words": [
+    {
+     "t": "jayega",
+     "hl": false,
+     "at": 1715
+    },
+    {
+     "t": "na?",
+     "hl": false,
+     "at": 1725
+    }
+   ],
+   "from": 1715,
+   "to": 1749
+  },
+  {
+   "words": [
+    {
+     "t": "Raat",
+     "hl": false,
+     "at": 1757
+    },
+    {
+     "t": "bahut",
+     "hl": false,
+     "at": 1767
+    },
+    {
+     "t": "ho",
+     "hl": false,
+     "at": 1773
+    }
+   ],
+   "from": 1757,
+   "to": 1778
+  },
+  {
+   "words": [
+    {
+     "t": "chuki",
+     "hl": false,
+     "at": 1778
+    },
+    {
+     "t": "thi",
+     "hl": false,
+     "at": 1784
+    },
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 1787
+    }
+   ],
+   "from": 1778,
+   "to": 1790
+  },
+  {
+   "words": [
+    {
+     "t": "hum",
+     "hl": false,
+     "at": 1790
+    },
+    {
+     "t": "design",
+     "hl": false,
+     "at": 1794
+    },
+    {
+     "t": "karte",
+     "hl": false,
+     "at": 1803
+    }
+   ],
+   "from": 1790,
+   "to": 1816
+  },
+  {
+   "words": [
+    {
+     "t": "karte",
+     "hl": false,
+     "at": 1816
+    },
+    {
+     "t": "thak",
+     "hl": false,
+     "at": 1817
+    },
+    {
+     "t": "gaye",
+     "hl": false,
+     "at": 1823
+    },
+    {
+     "t": "the",
+     "hl": false,
+     "at": 1827
+    }
+   ],
+   "from": 1816,
+   "to": 1830
+  },
+  {
+   "words": [
+    {
+     "t": "toh",
+     "hl": false,
+     "at": 1830
+    },
+    {
+     "t": "humne",
+     "hl": false,
+     "at": 1833
+    },
+    {
+     "t": "ek",
+     "hl": false,
+     "at": 1838
+    }
+   ],
+   "from": 1830,
+   "to": 1840
+  },
+  {
+   "words": [
+    {
+     "t": "chhota",
+     "hl": false,
+     "at": 1840
+    },
+    {
+     "t": "sa",
+     "hl": false,
+     "at": 1848
+    },
+    {
+     "t": "break",
+     "hl": false,
+     "at": 1850
+    }
+   ],
+   "from": 1840,
+   "to": 1856
+  },
+  {
+   "words": [
+    {
+     "t": "liya",
+     "hl": false,
+     "at": 1856
+    },
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 1861
+    },
+    {
+     "t": "chai",
+     "hl": true,
+     "at": 1866
+    }
+   ],
+   "from": 1856,
+   "to": 1875
+  },
+  {
+   "words": [
+    {
+     "t": "ke",
+     "hl": false,
+     "at": 1875
+    },
+    {
+     "t": "liye",
+     "hl": false,
+     "at": 1879
+    },
+    {
+     "t": "nikle.",
+     "hl": false,
+     "at": 1881
+    }
+   ],
+   "from": 1875,
+   "to": 1914
+  },
+  {
+   "words": [
+    {
+     "t": "Chai",
+     "hl": true,
+     "at": 1919
+    },
+    {
+     "t": "se",
+     "hl": false,
+     "at": 1928
+    },
+    {
+     "t": "wapas",
+     "hl": false,
+     "at": 1931
+    }
+   ],
+   "from": 1919,
+   "to": 1938
+  },
+  {
+   "words": [
+    {
+     "t": "aake",
+     "hl": false,
+     "at": 1938
+    },
+    {
+     "t": "jo-bhi",
+     "hl": false,
+     "at": 1944
+    },
+    {
+     "t": "humne",
+     "hl": false,
+     "at": 1951
+    }
+   ],
+   "from": 1938,
+   "to": 1956
+  },
+  {
+   "words": [
+    {
+     "t": "designing",
+     "hl": false,
+     "at": 1956
+    },
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 1966
+    },
+    {
+     "t": "change",
+     "hl": false,
+     "at": 1968
+    }
+   ],
+   "from": 1956,
+   "to": 1976
+  },
+  {
+   "words": [
+    {
+     "t": "kiye",
+     "hl": false,
+     "at": 1976
+    },
+    {
+     "t": "the",
+     "hl": false,
+     "at": 1983
+    }
+   ],
+   "from": 1976,
+   "to": 1985
+  },
+  {
+   "words": [
+    {
+     "t": "humne",
+     "hl": false,
+     "at": 1985
+    },
+    {
+     "t": "socha",
+     "hl": false,
+     "at": 1990
+    },
+    {
+     "t": "use",
+     "hl": false,
+     "at": 1994
+    }
+   ],
+   "from": 1985,
+   "to": 2001
+  },
+  {
+   "words": [
+    {
+     "t": "print",
+     "hl": false,
+     "at": 2001
+    },
+    {
+     "t": "lagate",
+     "hl": false,
+     "at": 2006
+    },
+    {
+     "t": "hain",
+     "hl": false,
+     "at": 2017
+    }
+   ],
+   "from": 2001,
+   "to": 2020
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 2020
+    },
+    {
+     "t": "woh",
+     "hl": false,
+     "at": 2024
+    },
+    {
+     "t": "kuch-hi",
+     "hl": false,
+     "at": 2032
+    }
+   ],
+   "from": 2020,
+   "to": 2041
+  },
+  {
+   "words": [
+    {
+     "t": "ghanton",
+     "hl": false,
+     "at": 2041
+    },
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 2049
+    },
+    {
+     "t": "print",
+     "hl": false,
+     "at": 2050
+    }
+   ],
+   "from": 2041,
+   "to": 2056
+  },
+  {
+   "words": [
+    {
+     "t": "ho",
+     "hl": false,
+     "at": 2056
+    },
+    {
+     "t": "gaya",
+     "hl": false,
+     "at": 2060
+    }
+   ],
+   "from": 2056,
+   "to": 2074
+  },
+  {
+   "words": [
+    {
+     "t": "par",
+     "hl": false,
+     "at": 2074
+    },
+    {
+     "t": "phir",
+     "hl": false,
+     "at": 2078
+    },
+    {
+     "t": "wahi.",
+     "hl": true,
+     "at": 2082
+    }
+   ],
+   "from": 2074,
+   "to": 2094
+  },
+  {
+   "words": [
+    {
+     "t": "Teesri",
+     "hl": true,
+     "at": 2094
+    },
+    {
+     "t": "baar",
+     "hl": false,
+     "at": 2108
+    },
+    {
+     "t": "bhi",
+     "hl": false,
+     "at": 2118
+    },
+    {
+     "t": "wahi.",
+     "hl": true,
+     "at": 2122
+    }
+   ],
+   "from": 2094,
+   "to": 2141
+  },
+  {
+   "words": [
+    {
+     "t": "Paisa",
+     "hl": false,
+     "at": 2141
+    },
+    {
+     "t": "aa",
+     "hl": false,
+     "at": 2151
+    },
+    {
+     "t": "chuka",
+     "hl": false,
+     "at": 2156
+    },
+    {
+     "t": "tha",
+     "hl": false,
+     "at": 2163
+    }
+   ],
+   "from": 2141,
+   "to": 2170
+  },
+  {
+   "words": [
+    {
+     "t": "customer",
+     "hl": false,
+     "at": 2170
+    },
+    {
+     "t": "wait",
+     "hl": false,
+     "at": 2180
+    },
+    {
+     "t": "kar",
+     "hl": false,
+     "at": 2186
+    }
+   ],
+   "from": 2170,
+   "to": 2193
+  },
+  {
+   "words": [
+    {
+     "t": "raha",
+     "hl": false,
+     "at": 2193
+    },
+    {
+     "t": "hai",
+     "hl": false,
+     "at": 2197
+    }
+   ],
+   "from": 2193,
+   "to": 2200
+  },
+  {
+   "words": [
+    {
+     "t": "aur",
+     "hl": false,
+     "at": 2200
+    },
+    {
+     "t": "humare",
+     "hl": false,
+     "at": 2203
+    },
+    {
+     "t": "paas",
+     "hl": false,
+     "at": 2212
+    }
+   ],
+   "from": 2200,
+   "to": 2226
+  },
+  {
+   "words": [
+    {
+     "t": "lamp",
+     "hl": false,
+     "at": 2226
+    },
+    {
+     "t": "ready",
+     "hl": true,
+     "at": 2238
+    },
+    {
+     "t": "nahi.",
+     "hl": true,
+     "at": 2246
+    }
+   ],
+   "from": 2226,
+   "to": 2250
+  },
+  {
+   "words": [
+    {
+     "t": "Ab",
+     "hl": false,
+     "at": 2250
+    },
+    {
+     "t": "kya",
+     "hl": false,
+     "at": 2272
+    },
+    {
+     "t": "karein?",
+     "hl": false,
+     "at": 2277
+    }
+   ],
+   "from": 2250,
+   "to": 2294
+  },
+  {
+   "words": [
+    {
+     "t": "Part",
+     "hl": false,
+     "at": 2298
+    },
+    {
+     "t": "2",
+     "hl": false,
+     "at": 2307
+    },
+    {
+     "t": "mein",
+     "hl": false,
+     "at": 2310
+    }
+   ],
+   "from": 2298,
+   "to": 2313
+  },
+  {
+   "words": [
+    {
+     "t": "dekhte",
+     "hl": false,
+     "at": 2313
+    },
+    {
+     "t": "hain",
+     "hl": false,
+     "at": 2322
+    },
+    {
+     "t": "ki",
+     "hl": false,
+     "at": 2327
+    }
+   ],
+   "from": 2313,
+   "to": 2328
+  },
+  {
+   "words": [
+    {
+     "t": "hum",
+     "hl": false,
+     "at": 2328
+    },
+    {
+     "t": "deliver",
+     "hl": true,
+     "at": 2334
+    },
+    {
+     "t": "kar",
+     "hl": false,
+     "at": 2345
+    }
+   ],
+   "from": 2328,
+   "to": 2350
+  },
+  {
+   "words": [
+    {
+     "t": "payenge",
+     "hl": false,
+     "at": 2350
+    },
+    {
+     "t": "ya",
+     "hl": false,
+     "at": 2359
+    },
+    {
+     "t": "nahi.",
+     "hl": true,
+     "at": 2362
+    }
+   ],
+   "from": 2350,
+   "to": 2376
+  },
+  {
+   "words": [
+    {
+     "t": "Follow",
+     "hl": true,
+     "at": 2376
+    },
+    {
+     "t": "kar",
+     "hl": false,
+     "at": 2383
+    },
+    {
+     "t": "lo",
+     "hl": false,
+     "at": 2388
+    }
+   ],
+   "from": 2376,
+   "to": 2393
+  },
+  {
+   "words": [
+    {
+     "t": "warna",
+     "hl": false,
+     "at": 2393
+    },
+    {
+     "t": "miss",
+     "hl": false,
+     "at": 2401
+    },
+    {
+     "t": "ho jayega.",
+     "hl": false,
+     "at": 2405
+    }
+   ],
+   "from": 2393,
+   "to": 2418
+  }
+ ],
+ "fx": [
+  {
+   "at": 735,
+   "kind": "sfx",
+   "arg": "paytm",
+   "vol": 1.0
+  },
+  {
+   "at": 809,
+   "kind": "sfx",
+   "arg": "bruh",
+   "vol": 1.0
+  },
+  {
+   "at": 1598,
+   "kind": "sfx",
+   "arg": "oh-no",
+   "vol": 1.0
+  },
+  {
+   "at": 192,
+   "kind": "sfx",
+   "arg": "dun-dun",
+   "vol": 0.55
+  },
+  {
+   "at": 192,
+   "kind": "shake",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 230,
+   "kind": "logo",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 230,
+   "kind": "sfx",
+   "arg": "bubble",
+   "vol": 0.7
+  },
+  {
+   "at": 293,
+   "kind": "sfx",
+   "arg": "bubble",
+   "vol": 0.8
+  },
+  {
+   "at": 590,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.7
+  },
+  {
+   "at": 625,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.7
+  },
+  {
+   "at": 902,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.6
+  },
+  {
+   "at": 943,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.7
+  },
+  {
+   "at": 971,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.7
+  },
+  {
+   "at": 998,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.6
+  },
+  {
+   "at": 1293,
+   "kind": "sfx",
+   "arg": "bruh",
+   "vol": 0.9
+  },
+  {
+   "at": 1571,
+   "kind": "shake",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 1571,
+   "kind": "sfx",
+   "arg": "xp-error",
+   "vol": 1.0
+  },
+  {
+   "at": 1676,
+   "kind": "name",
+   "arg": "Pasha Bhai",
+   "vol": null
+  },
+  {
+   "at": 1676,
+   "kind": "sfx",
+   "arg": "bubble",
+   "vol": 0.6
+  },
+  {
+   "at": 1968,
+   "kind": "sfx",
+   "arg": "click",
+   "vol": 0.6
+  },
+  {
+   "at": 2072,
+   "kind": "tries",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 2074,
+   "kind": "sfx",
+   "arg": "xp-error",
+   "vol": 1.0
+  },
+  {
+   "at": 2094,
+   "kind": "sfx",
+   "arg": "bubble",
+   "vol": 0.7
+  },
+  {
+   "at": 2123,
+   "kind": "sfx",
+   "arg": "vine-boom",
+   "vol": 1.0
+  },
+  {
+   "at": 2123,
+   "kind": "shake",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 2170,
+   "kind": "sfx",
+   "arg": "bubble",
+   "vol": 0.6
+  },
+  {
+   "at": 2198,
+   "kind": "dexter",
+   "arg": null,
+   "vol": null
+  },
+  {
+   "at": 288,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  },
+  {
+   "at": 825,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  },
+  {
+   "at": 1055,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  },
+  {
+   "at": 1752,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  },
+  {
+   "at": 1917,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  },
+  {
+   "at": 2296,
+   "kind": "sfx",
+   "arg": "shutter",
+   "vol": 0.8
+  }
+ ]
+}

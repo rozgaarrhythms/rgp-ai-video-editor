@@ -1,0 +1,59 @@
+{
+  "id": "038-claude-code-mods",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-21",
+  "runtime_s": 30.2,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 30.04 s, AI clone, 14 shots",
+    "room": "pink home office, dressed (kept, no matte)",
+    "framing": "Apple Vision face track 4 fps, 14 shots",
+    "audio": "voice -19.0 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 7 dark",
+    "silence_trim": "30.04 s to 26.58 s, 3.46 s removed, 10 segments",
+    "beats": "12, mean 2.22 s, starts on camera cuts",
+    "presence": "~56% (wide/square/pip)",
+    "music": "bg-music.mp3 pre-gain -6.9 dB; bed 10.0 LU under voice",
+    "mix_lufs": -19.8,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "facts to verify (script flagged both)",
+      "measured": "Claude Code 2.1.287 (1 Oct 2026) added mods; You Should Know built in, off by default; auto handoff = alexknowshtml/claude-auto-handoff, MIT, 98 stars",
+      "chose": "shown as stated; OFF BY DEFAULT as an amber caveat"
+    },
+    {
+      "question": "proof for auto handoff",
+      "measured": "repo ships docs/demo.mp4 showing 'writing brief' and 'handed off 71k -> 31k'",
+      "chose": "2x crop of the panel as the proof in beats 9 and 10, beside the mechanism"
+    },
+    {
+      "question": "IG safe zone vs the older Type 7 kit",
+      "measured": "kit eyebrow at y 190; CommentCta SEND at x ~984 below y 860",
+      "chose": "eyebrow y 262 and CTA in the band, inside this scene file; kit untouched (026-028 use it)"
+    },
+    {
+      "question": "minute 1 vs hour 3 claim",
+      "measured": "no source measures detail kept",
+      "chose": "chart labelled ILLUSTRATION · NOT TO SCALE in amber"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "whisper wrote the trigger as 'modes'",
+      "fix": "FIX map 'Comment modes' -> 'Comment MODS'"
+    },
+    {
+      "problem": "flag chips ran past x 1000 on first still",
+      "fix": "shorter labels, 22 px, x 686"
+    }
+  ],
+  "verdict": "pending"
+}

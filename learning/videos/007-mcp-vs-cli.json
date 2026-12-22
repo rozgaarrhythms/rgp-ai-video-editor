@@ -1,0 +1,109 @@
+{
+    "id": "007-mcp-vs-cli",
+    "type": 6,
+    "brand": "RR",
+    "date": "2026-09-19",
+    "runtime_s": 177.56,
+    "source": {
+        "clips": 1,
+        "resolution": "3840x2160",
+        "orientation": "landscape",
+        "rotation_flag": 0,
+        "camera": "tripod, locked off",
+        "room": "same set as the LinkedIn shoot: pink wall, yellow ceiling, sticky-note board, green curtain",
+        "framing": "medium close, seated. Face centre at x=1472 of 3840",
+        "audio": "camera audio, untouched",
+        "pre_trimmed": false,
+        "note": "2:57 is long for a reel and was published as a YouTube-shape master instead"
+    },
+    "settings": {
+        "master": "1920x1080",
+        "pad": 56,
+        "card_w": 545,
+        "card_h": 968,
+        "card_radius": 26,
+        "hero_px": 122,
+        "connective_px": 38,
+        "reframe_s": 0.5,
+        "layouts": ["full", "right", "left", "motion"],
+        "blocks": 21,
+        "caption_cards": 175,
+        "card_mean_s": 1.01,
+        "card_max_s": 2.44,
+        "gradients": 5,
+        "generated_assets": 0,
+        "sfx_cues": 0
+    },
+    "decisions": [
+        {
+            "question": "what actually makes the reference captions read premium",
+            "measured": "read both Pinterest reference videos frame by frame; a phrase is never set in one uniform style",
+            "chose": "small light connectives around exactly one heavy italic serif word with a gradient. One card, one hero, never two",
+            "why": "the contrast is the effect. Set the whole line in the gradient and it reads as a lyric video"
+        },
+        {
+            "question": "what fonts",
+            "measured": "the reference pairs a light sans against an italic serif for the emphasis word",
+            "chose": "Helvetica Neue plus Cormorant Garamond Bold Italic, both already in brand.ts",
+            "why": "RR had owned the exact pairing since Type 1. Nothing new needed licensing"
+        },
+        {
+            "question": "9:16 or 16:9",
+            "measured": "first pass cropped the 16:9 recording to 9:16 and filled the sides with a blurred copy",
+            "chose": "16:9 master, no blur anywhere",
+            "why": "Manvendra: the blur defeats the point of the video. Blur is what you reach for when the frame is the wrong shape, so fix the shape"
+        },
+        {
+            "question": "how often should the frame change",
+            "measured": "captions change roughly every second",
+            "chose": "blocks change every 4 to 14 seconds, on a separate clock from the cards",
+            "why": "a frame that changed with every caption would strobe. Captions carry the rhythm, blocks carry the structure"
+        },
+        {
+            "question": "how to build the 9:16 card",
+            "measured": "squeezing the 16:9 file into a tall box puts him off centre and soft at once",
+            "chose": "a second pre-cropped proxy, crop=1215:2160:865:0, derived from the measured face centre",
+            "why": "same rule as Type 5: crops are measured off a full-resolution frame, never guessed"
+        }
+    ],
+    "problems": [
+        {
+            "what": "every hero word lost its descenders and the captions looked cropped along the baseline",
+            "cause": "background-clip: text paints the gradient only inside the element's background box. line-height 0.94 made that box shorter than the glyphs, so descenders were never painted. It is a paint bug that presents as a crop",
+            "fix": "line-height 1.05 plus padding 0.05em 0.18em 0.32em 0.05em and a matching negative margin to cancel the layout shift. Applies to any gradient-filled type in any format"
+        },
+        {
+            "what": "whisper heard the video's own title as 'NCP versus CLI' and wrote 'sedans 2.5' for Seedance",
+            "cause": "speech to text writes pronunciation, not spelling, and these captions are burned in",
+            "fix": "a FIX map in the card builder, applied once at the source. Only add a name when certain"
+        },
+        {
+            "what": "the first cards ran to six words and the hero stopped reading as the point",
+            "cause": "card ceiling copied from Type 1's caption chunking, which is a different job",
+            "fix": "four words, 2.1s ceiling, sentence boundary always wins, sub-0.75s folds into its neighbour"
+        },
+        {
+            "what": "hero picker chose stop words, contractions and sentence-initial capitals",
+            "cause": "naive scoring: 'I'm' dodged the stop list, a sentence's first capital looked like a product name, and an all-stopword card fell back to index 0",
+            "fix": "reduce contractions to their stem, only treat a mid-sentence capital as a product name, and fall back to the longest word"
+        },
+        {
+            "what": "graphics were laid over clips that carried their own burned-in labels",
+            "cause": "source clips came from other people's videos and most have titles baked in",
+            "fix": "check every clip for burned-in text before using it as a backdrop; prefer stills with a slow push"
+        }
+    ],
+    "flagged": [
+        {
+            "what": "MS2.0 at 88.9s is an unresolved product name",
+            "measured": "Manvendra says 'instead of GPT, MS2.0 or greater models'; the intended product is not identifiable from the audio",
+            "action": "left as heard rather than guessed. A confidently wrong product name on screen is worse than an odd-looking one"
+        },
+        {
+            "what": "'re-engineer' splits across two cards at ~155s and reads as '-engineer' for a beat",
+            "measured": "whisper hyphenation artifact",
+            "action": "one line in the FIX map if it matters"
+        }
+    ],
+    "verdict": "Everything is current, nothing is problematic. Finished in Antigravity 2026-09-19"
+}

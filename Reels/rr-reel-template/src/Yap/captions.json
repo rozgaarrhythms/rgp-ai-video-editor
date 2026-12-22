@@ -1,0 +1,2463 @@
+{
+"lowY": 1450,
+"highY": 380,
+"captions": [
+{
+"text": "If",
+"start": 0.059,
+"end": 0.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "your",
+"start": 0.219,
+"end": 0.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "office",
+"start": 0.439,
+"end": 0.699,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 0.74,
+"end": 0.86,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "sending",
+"start": 0.879,
+"end": 1.159,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 1.179,
+"end": 1.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 1.299,
+"end": 1.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Gurgaon",
+"start": 1.399,
+"end": 1.74,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "for",
+"start": 1.779,
+"end": 1.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 1.919,
+"end": 2.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "week,",
+"start": 2.019,
+"end": 2.2,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "rule",
+"start": 2.319,
+"end": 2.439,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "number",
+"start": 2.48,
+"end": 2.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "one,",
+"start": 2.759,
+"end": 2.879,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "after",
+"start": 3.099,
+"end": 3.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "6:00",
+"start": 3.46,
+"end": 3.58,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "PM,",
+"start": 3.579,
+"end": 3.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "one",
+"start": 4.039,
+"end": 4.159,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "dinner,",
+"start": 4.239,
+"end": 4.44,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "two",
+"start": 4.579,
+"end": 4.699,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "dinner,",
+"start": 4.759,
+"end": 4.98,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "that's",
+"start": 5.159,
+"end": 5.359,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "fine.",
+"start": 5.4,
+"end": 5.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "That",
+"start": 5.779,
+"end": 5.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 5.94,
+"end": 6.119,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actually",
+"start": 6.219,
+"end": 6.46,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "polite.",
+"start": 6.539,
+"end": 6.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "After",
+"start": 7.0,
+"end": 7.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "that,",
+"start": 7.219,
+"end": 7.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 7.46,
+"end": 7.58,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "evening",
+"start": 7.619,
+"end": 7.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 7.859,
+"end": 7.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "yours",
+"start": 8.0,
+"end": 8.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "because",
+"start": 8.42,
+"end": 8.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Gurgaon",
+"start": 8.72,
+"end": 9.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 9.099,
+"end": 9.219,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "not",
+"start": 9.22,
+"end": 9.34,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 9.38,
+"end": 9.5,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "sad",
+"start": 9.519,
+"end": 9.719,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "city.",
+"start": 9.779,
+"end": 9.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "You",
+"start": 10.159,
+"end": 10.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "just",
+"start": 10.279,
+"end": 10.399,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "have",
+"start": 10.46,
+"end": 10.58,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 10.579,
+"end": 10.699,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "plan",
+"start": 10.699,
+"end": 10.88,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "it",
+"start": 10.899,
+"end": 11.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "better.",
+"start": 11.039,
+"end": 11.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "If",
+"start": 11.539,
+"end": 11.659,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 11.659,
+"end": 11.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "drink",
+"start": 11.819,
+"end": 12.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "frequently,",
+"start": 12.079,
+"end": 12.559,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 12.639,
+"end": 12.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "wine",
+"start": 12.779,
+"end": 12.96,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "shops",
+"start": 13.039,
+"end": 13.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "are",
+"start": 13.319,
+"end": 13.439,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actually",
+"start": 13.439,
+"end": 13.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "decorated",
+"start": 14.099,
+"end": 14.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "like",
+"start": 14.699,
+"end": 14.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "malls.",
+"start": 14.899,
+"end": 15.359,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "I'm",
+"start": 15.399,
+"end": 15.659,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "not",
+"start": 15.719,
+"end": 16.02,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "exaggerating.",
+"start": 16.119,
+"end": 16.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Some",
+"start": 16.92,
+"end": 17.04,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "of",
+"start": 17.059,
+"end": 17.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "them",
+"start": 17.219,
+"end": 17.399,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "look",
+"start": 17.579,
+"end": 17.76,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "like",
+"start": 17.819,
+"end": 18.199,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "one",
+"start": 18.299,
+"end": 18.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "or",
+"start": 18.44,
+"end": 18.56,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "two",
+"start": 18.6,
+"end": 18.72,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "story,",
+"start": 18.779,
+"end": 19.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "three",
+"start": 19.139,
+"end": 19.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "story",
+"start": 19.359,
+"end": 19.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "malls.",
+"start": 19.719,
+"end": 20.199,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Now,",
+"start": 20.26,
+"end": 20.399,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "if",
+"start": 20.479,
+"end": 20.599,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 20.6,
+"end": 20.72,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "don't",
+"start": 20.739,
+"end": 20.92,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "drink",
+"start": 21.02,
+"end": 21.219,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 21.26,
+"end": 21.38,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 21.379,
+"end": 21.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "came",
+"start": 21.559,
+"end": 21.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "here",
+"start": 21.779,
+"end": 21.939,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "for",
+"start": 21.979,
+"end": 22.139,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "food,",
+"start": 22.219,
+"end": 22.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "honestly,",
+"start": 22.639,
+"end": 22.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Gurgaon",
+"start": 23.059,
+"end": 23.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 23.519,
+"end": 23.699,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "not",
+"start": 23.76,
+"end": 23.959,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "where",
+"start": 24.039,
+"end": 24.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "North",
+"start": 24.479,
+"end": 24.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Indian",
+"start": 24.699,
+"end": 24.92,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "food",
+"start": 25.079,
+"end": 25.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "peaks.",
+"start": 25.42,
+"end": 25.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "The",
+"start": 26.0,
+"end": 26.12,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "real",
+"start": 26.139,
+"end": 26.34,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "answer",
+"start": 26.439,
+"end": 26.76,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 26.84,
+"end": 26.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Lucknow,",
+"start": 27.119,
+"end": 27.539,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "but",
+"start": 27.619,
+"end": 27.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "that's",
+"start": 27.76,
+"end": 27.94,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 27.979,
+"end": 28.099,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "different",
+"start": 28.039,
+"end": 28.34,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "trip.",
+"start": 28.379,
+"end": 28.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "From",
+"start": 28.819,
+"end": 29.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Gurgaon,",
+"start": 29.119,
+"end": 29.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "your",
+"start": 29.699,
+"end": 29.92,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "closest",
+"start": 29.959,
+"end": 30.479,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "fix",
+"start": 30.559,
+"end": 30.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 30.939,
+"end": 31.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Delhi.",
+"start": 31.299,
+"end": 31.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "You",
+"start": 31.739,
+"end": 31.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "can",
+"start": 31.84,
+"end": 31.96,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "take",
+"start": 32.0,
+"end": 32.12,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 32.159,
+"end": 32.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "cab",
+"start": 32.279,
+"end": 32.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "or",
+"start": 32.639,
+"end": 32.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "rent",
+"start": 32.799,
+"end": 32.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 33.0,
+"end": 33.12,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "car",
+"start": 33.099,
+"end": 33.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 33.54,
+"end": 33.66,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 33.719,
+"end": 33.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "can",
+"start": 33.819,
+"end": 33.979,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "drive",
+"start": 34.02,
+"end": 34.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 34.479,
+"end": 34.68,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Purani",
+"start": 34.979,
+"end": 35.259,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Dilli,",
+"start": 35.299,
+"end": 35.599,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "where",
+"start": 35.739,
+"end": 36.18,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "near",
+"start": 36.299,
+"end": 36.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Jama",
+"start": 36.52,
+"end": 36.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Masjid.",
+"start": 36.799,
+"end": 37.139,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Karim's",
+"start": 37.299,
+"end": 37.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 37.619,
+"end": 37.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "also",
+"start": 37.739,
+"end": 37.959,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "there.",
+"start": 38.0,
+"end": 38.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "We",
+"start": 38.299,
+"end": 38.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actually",
+"start": 38.419,
+"end": 38.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "went",
+"start": 38.7,
+"end": 38.84,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 38.879,
+"end": 38.999,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Karim's,",
+"start": 38.979,
+"end": 39.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "had",
+"start": 39.479,
+"end": 39.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "nihari",
+"start": 39.719,
+"end": 39.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "kulcha,",
+"start": 39.959,
+"end": 40.18,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 40.2,
+"end": 40.32,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "it",
+"start": 40.299,
+"end": 40.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "was",
+"start": 40.399,
+"end": 40.659,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "delicious.",
+"start": 40.719,
+"end": 41.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "For",
+"start": 41.319,
+"end": 41.519,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "veg,",
+"start": 41.599,
+"end": 42.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "I",
+"start": 42.319,
+"end": 42.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "honestly",
+"start": 42.579,
+"end": 42.919,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "don't",
+"start": 42.959,
+"end": 43.099,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "know",
+"start": 43.159,
+"end": 43.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 43.299,
+"end": 43.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "lot",
+"start": 43.379,
+"end": 43.499,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "of",
+"start": 43.52,
+"end": 43.64,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "places.",
+"start": 43.639,
+"end": 44.04,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Please",
+"start": 44.139,
+"end": 44.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "comment",
+"start": 44.34,
+"end": 44.539,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "down",
+"start": 44.579,
+"end": 44.7,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "some",
+"start": 44.759,
+"end": 44.879,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "of",
+"start": 44.879,
+"end": 44.999,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 44.959,
+"end": 45.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "places.",
+"start": 45.059,
+"end": 45.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Let's",
+"start": 45.419,
+"end": 45.599,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "talk",
+"start": 45.639,
+"end": 45.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "about",
+"start": 45.84,
+"end": 45.96,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 46.0,
+"end": 46.12,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actual",
+"start": 46.159,
+"end": 46.479,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "week.",
+"start": 46.539,
+"end": 46.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Monday",
+"start": 46.899,
+"end": 47.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 47.279,
+"end": 47.399,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Thursday",
+"start": 47.419,
+"end": 48.02,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 48.079,
+"end": 48.199,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "can",
+"start": 48.219,
+"end": 48.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "hop",
+"start": 48.919,
+"end": 49.119,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "on",
+"start": 49.299,
+"end": 49.479,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "food,",
+"start": 49.579,
+"end": 50.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "party,",
+"start": 50.279,
+"end": 50.84,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "clubbing,",
+"start": 50.919,
+"end": 51.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 51.619,
+"end": 51.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "just",
+"start": 52.02,
+"end": 52.14,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "chill",
+"start": 52.159,
+"end": 52.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 52.379,
+"end": 52.599,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 52.619,
+"end": 52.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "city.",
+"start": 52.759,
+"end": 53.0,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Friday",
+"start": 53.139,
+"end": 53.539,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "night",
+"start": 53.599,
+"end": 53.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 53.939,
+"end": 54.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "where",
+"start": 54.139,
+"end": 54.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "it",
+"start": 54.36,
+"end": 54.48,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "gets",
+"start": 54.539,
+"end": 54.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "good.",
+"start": 54.84,
+"end": 55.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Just",
+"start": 55.36,
+"end": 55.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "rent",
+"start": 55.559,
+"end": 55.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 55.799,
+"end": 55.919,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "car",
+"start": 55.919,
+"end": 56.139,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 56.18,
+"end": 56.3,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "start",
+"start": 56.36,
+"end": 56.539,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "driving",
+"start": 56.599,
+"end": 56.84,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 56.899,
+"end": 57.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "midnight",
+"start": 57.139,
+"end": 57.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "for",
+"start": 57.719,
+"end": 57.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Mussoorie.",
+"start": 58.02,
+"end": 58.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "It's",
+"start": 58.399,
+"end": 58.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 58.559,
+"end": 58.679,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "five",
+"start": 58.68,
+"end": 58.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 58.919,
+"end": 59.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "six",
+"start": 59.079,
+"end": 59.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "hours",
+"start": 59.379,
+"end": 59.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "drive,",
+"start": 59.819,
+"end": 60.139,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "so",
+"start": 60.299,
+"end": 60.419,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "when",
+"start": 60.399,
+"end": 60.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you'll",
+"start": 60.579,
+"end": 60.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "reach",
+"start": 60.819,
+"end": 61.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Mussoorie,",
+"start": 61.119,
+"end": 61.559,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "it",
+"start": 61.619,
+"end": 61.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "will",
+"start": 61.759,
+"end": 61.879,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "be",
+"start": 61.919,
+"end": 62.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "probably",
+"start": 62.039,
+"end": 62.34,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 62.419,
+"end": 62.659,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "2:00,",
+"start": 62.859,
+"end": 63.119,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "3:00.",
+"start": 63.159,
+"end": 63.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Just",
+"start": 63.439,
+"end": 63.84,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "sleep",
+"start": 63.919,
+"end": 64.099,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "like",
+"start": 64.139,
+"end": 64.259,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 64.279,
+"end": 64.399,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "baby",
+"start": 64.379,
+"end": 64.72,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 64.819,
+"end": 64.959,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "wake",
+"start": 65.019,
+"end": 65.159,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "up",
+"start": 65.199,
+"end": 65.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 65.319,
+"end": 65.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "12:00,",
+"start": 65.739,
+"end": 66.139,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "1:00.",
+"start": 66.279,
+"end": 66.479,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "You",
+"start": 66.54,
+"end": 66.66,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "can",
+"start": 66.639,
+"end": 66.76,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "hop",
+"start": 66.799,
+"end": 66.959,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "on",
+"start": 67.0,
+"end": 67.12,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "cafes,",
+"start": 67.18,
+"end": 67.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "try",
+"start": 67.839,
+"end": 67.999,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "different",
+"start": 68.04,
+"end": 68.36,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "food.",
+"start": 68.419,
+"end": 68.699,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "The",
+"start": 68.739,
+"end": 68.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "weather",
+"start": 68.839,
+"end": 69.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "is",
+"start": 69.08,
+"end": 69.2,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actually",
+"start": 69.26,
+"end": 69.58,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "really",
+"start": 69.639,
+"end": 69.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "good.",
+"start": 69.939,
+"end": 70.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Now,",
+"start": 70.339,
+"end": 70.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "here's",
+"start": 70.5,
+"end": 70.679,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 70.72,
+"end": 70.84,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "part",
+"start": 70.839,
+"end": 71.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "people",
+"start": 71.08,
+"end": 71.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "get",
+"start": 71.439,
+"end": 71.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "wrong.",
+"start": 71.659,
+"end": 72.119,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Do",
+"start": 72.159,
+"end": 72.36,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "not",
+"start": 72.379,
+"end": 72.68,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "drive",
+"start": 72.799,
+"end": 73.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "on",
+"start": 73.339,
+"end": 73.519,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "a",
+"start": 73.599,
+"end": 73.719,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Saturday",
+"start": 73.72,
+"end": 74.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "night",
+"start": 74.159,
+"end": 74.439,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "from",
+"start": 74.5,
+"end": 74.62,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Mussoorie",
+"start": 74.68,
+"end": 75.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 75.199,
+"end": 75.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Delhi",
+"start": 75.36,
+"end": 75.72,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "or",
+"start": 75.819,
+"end": 76.18,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Gurgaon.",
+"start": 76.199,
+"end": 76.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Take",
+"start": 76.619,
+"end": 76.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "rest.",
+"start": 76.839,
+"end": 77.099,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Leave",
+"start": 77.139,
+"end": 77.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 77.339,
+"end": 77.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "6:00",
+"start": 77.979,
+"end": 78.199,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "or",
+"start": 78.22,
+"end": 78.34,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "7:00-ish,",
+"start": 78.819,
+"end": 79.359,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 79.4,
+"end": 79.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "then",
+"start": 79.5,
+"end": 79.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 79.979,
+"end": 80.099,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "will",
+"start": 80.139,
+"end": 80.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "be",
+"start": 80.339,
+"end": 80.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "able",
+"start": 80.459,
+"end": 80.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "to",
+"start": 80.659,
+"end": 80.779,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "reach",
+"start": 80.819,
+"end": 81.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "by",
+"start": 81.099,
+"end": 81.219,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "12:00,",
+"start": 81.36,
+"end": 82.159,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "1:00.",
+"start": 82.199,
+"end": 82.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "We",
+"start": 82.319,
+"end": 82.439,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "went",
+"start": 82.4,
+"end": 82.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "around",
+"start": 82.699,
+"end": 82.919,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "March,",
+"start": 83.04,
+"end": 83.339,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "April",
+"start": 83.419,
+"end": 83.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "off",
+"start": 83.9,
+"end": 84.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "season",
+"start": 84.08,
+"end": 84.359,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "time,",
+"start": 84.4,
+"end": 84.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "so",
+"start": 84.699,
+"end": 84.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Mussoorie",
+"start": 84.939,
+"end": 85.119,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "was",
+"start": 85.159,
+"end": 85.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "actually",
+"start": 85.54,
+"end": 85.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "not",
+"start": 85.879,
+"end": 86.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "super",
+"start": 86.059,
+"end": 86.259,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "crowded,",
+"start": 86.319,
+"end": 86.639,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 86.699,
+"end": 86.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "it",
+"start": 86.819,
+"end": 86.939,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "was",
+"start": 86.939,
+"end": 87.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "super",
+"start": 87.08,
+"end": 87.299,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "fun",
+"start": 87.36,
+"end": 87.539,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "as",
+"start": 87.599,
+"end": 87.739,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "well.",
+"start": 87.779,
+"end": 88.0,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "So",
+"start": 88.059,
+"end": 88.179,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "if",
+"start": 88.259,
+"end": 88.379,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 88.4,
+"end": 88.52,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "are",
+"start": 88.5,
+"end": 88.62,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "flying",
+"start": 88.659,
+"end": 88.879,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "from",
+"start": 88.939,
+"end": 89.059,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Bangalore,",
+"start": 89.119,
+"end": 89.519,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Chennai,",
+"start": 89.559,
+"end": 89.86,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Hyderabad,",
+"start": 89.919,
+"end": 90.319,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "or",
+"start": 90.36,
+"end": 90.48,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "any",
+"start": 90.459,
+"end": 90.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "of",
+"start": 90.639,
+"end": 90.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 90.739,
+"end": 90.859,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "south",
+"start": 90.86,
+"end": 91.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "regions,",
+"start": 91.119,
+"end": 91.579,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "that's",
+"start": 91.639,
+"end": 91.839,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "how",
+"start": 91.86,
+"end": 91.999,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "you",
+"start": 92.04,
+"end": 92.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "see",
+"start": 92.299,
+"end": 92.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "some",
+"start": 92.699,
+"end": 92.819,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "part",
+"start": 92.919,
+"end": 93.039,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "of",
+"start": 93.079,
+"end": 93.199,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "the",
+"start": 93.159,
+"end": 93.279,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "north",
+"start": 93.299,
+"end": 93.619,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "on",
+"start": 93.68,
+"end": 93.8,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "your",
+"start": 93.839,
+"end": 94.019,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "company's",
+"start": 94.059,
+"end": 94.439,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "money.",
+"start": 94.479,
+"end": 94.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "And",
+"start": 94.799,
+"end": 94.919,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "seriously,",
+"start": 94.979,
+"end": 95.479,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "just",
+"start": 95.599,
+"end": 95.759,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "go",
+"start": 95.819,
+"end": 95.939,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "and",
+"start": 95.939,
+"end": 96.079,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "check",
+"start": 96.119,
+"end": 96.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "out",
+"start": 96.299,
+"end": 96.459,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "these",
+"start": 96.5,
+"end": 96.659,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "wine",
+"start": 96.72,
+"end": 96.899,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "shops,",
+"start": 96.939,
+"end": 97.18,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "man.",
+"start": 97.239,
+"end": 97.519,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "Dude,",
+"start": 97.579,
+"end": 97.959,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "these",
+"start": 98.019,
+"end": 98.239,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "are",
+"start": 98.259,
+"end": 98.54,
+"pos": "low",
+"color": "#FFFFFF"
+},
+{
+"text": "massive",
+"start": 98.599,
+"end": 99.08,
+"pos": "low",
+"color": "#FFFFFF"
+}
+]
+}

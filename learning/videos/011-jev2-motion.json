@@ -1,0 +1,86 @@
+{
+    "id": "011-jev2-motion",
+    "type": 7,
+    "brand": "RR",
+    "date": "2026-09-22",
+    "runtime_s": 72.17,
+    "source": {
+        "clips": 1,
+        "resolution": "1920x1920",
+        "orientation": "square",
+        "camera": "AI avatar clone on a flat brick-red seamless",
+        "room": "flat seamless, no set",
+        "framing": "headTop 150, faceCx 972, eyeline ~422 of 1920",
+        "audio": "clone track, untouched",
+        "note": "built by Claude to near-final, session ran out; finished by Antigravity (lip sync fix, B-roll Sequences, STATUS/RENDER-SPEC)"
+    },
+    "settings": {
+        "master": "1080x1920",
+        "beats": 30,
+        "beat_mean_s": 2.41,
+        "clone_modes": [
+            "off",
+            "wide",
+            "square",
+            "tall",
+            "hero",
+            "pip",
+            "cut"
+        ],
+        "clone_presence": 0.47,
+        "caption_px": 25,
+        "label_px": "18-21",
+        "ground": "#08080A",
+        "sfx_cues": 0,
+        "music": "none"
+    },
+    "decisions": [
+        {
+            "question": "what carries each beat",
+            "measured": "30 beats from word timings",
+            "chose": "a named mechanism per beat (ports, wires, packets, gauges, dimension lines), never the sentence in big type",
+            "why": "Manvendra: 'mostly motion design, not text design'. This became the Type 7 rule"
+        },
+        {
+            "question": "how to say 'it does not do X'",
+            "measured": "two capability ports",
+            "chose": "draw the wire, then strike it and let it go dead",
+            "why": "negation happens to the mechanism, not to a word"
+        },
+        {
+            "question": "where the speaker sits in the stack",
+            "measured": "diagrams need to cross him",
+            "chose": "clone UNDER the graphics layer",
+            "why": "he reads as part of the board, not a window pasted on top"
+        },
+        {
+            "question": "how to state numbers",
+            "measured": "1,700 emails, 4.2M tokens, $0.18, 20x, 40-400x",
+            "chose": "Counter that races and stops hard, DimLine for ratios, amber hatched frame for the vendor claim",
+            "why": "a number is believed when it is measured on screen; an unverified claim is marked as such"
+        }
+    ],
+    "problems": [
+        {
+            "what": "lip sync drifted",
+            "cause": "startFrom={b.start*F} on a clone proxy already on the film timeline double-offset every frame",
+            "fix": "remove startFrom; the proxy plays at the film frame (Antigravity)"
+        },
+        {
+            "what": "final render predates the last shell.tsx edit by 3 minutes",
+            "cause": "render then edit",
+            "fix": "verified: rendered clone frames match the proxy at 6.0, 40.5, 66.0s. Always check timestamps before trusting a final"
+        },
+        {
+            "what": "consecutive same-shape beats blink",
+            "cause": "each beat faded its clone card in and out",
+            "fix": "Type 7 kit: one video under a morphing rect; same-shape neighbours do nothing"
+        },
+        {
+            "what": "labels and captions small on a phone",
+            "cause": "18-21px labels, 25px caption",
+            "fix": "Type 7 floor: labels 22-24, caption 31"
+        }
+    ],
+    "verdict": "Manvendra: 'pretty solid'. Asked for it to become Type 7 and to get better from here"
+}

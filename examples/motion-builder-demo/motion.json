@@ -1,0 +1,15 @@
+{
+  "id": "900", "slug": "900-motion-demo", "layout": "beforeAfterList",
+  "title": "3 animation rules your AI designs skip", "subtitle": "(in ten seconds)",
+  "beats": [
+    {"term": "Fitts's law", "match": "fitts law", "demo": "fittsTarget",
+     "line": "Bigger and closer targets are faster to hit.", "before": "small and far", "after": "big and near"},
+    {"term": "Hick's law", "match": "hicks law", "demo": "hickChoices",
+     "line": "Fewer choices, faster decisions.", "before": "ten options", "after": "three options"},
+    {"term": "Easing", "match": "easing", "demo": "easeSlider",
+     "line": "Real things speed up and slow down.", "before": "linear", "after": "eased"}
+  ],
+  "cta": {"match": "comment motion", "word": "MOTION", "pdf_title": "3 rules", "pdf_sub": "animation basics", "note": "I will DM you the list"},
+  "spoken": "Three animation rules your designs skip. Fitts law. Hicks law. Easing. Comment motion and I will send you the list.",
+  "sfx": {"term": "walk-sfx/tick.mp3", "cta": "walk-sfx/whoosh.mp3", "term_db": -20, "cta_db": -14}
+}

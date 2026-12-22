@@ -1,0 +1,108 @@
+{
+  "id": "023-prompt-motion",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-07",
+  "runtime_s": 23.633,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p, two 10 s parts)",
+    "orientation": "landscape",
+    "camera": "24 fps, 20.04 s, one cut at 10.0 (part join, the street changes)",
+    "room": "NYC street selfie",
+    "framing": "Apple Vision 4 fps, face ~345 px, 0 false detections",
+    "audio": "AAC join at 10.0; extracted by timestamp, 0 ms throughout",
+    "note": "subject is a website whose name must never appear on screen"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 8,
+    "beat_mean_s": 2.5,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "style": "print on beige graph paper (src/Print/)",
+    "him": "halftone mono for the hook only, colour after",
+    "caption_px": 54,
+    "caption_max_chars": 30,
+    "music": "root bg-music.mp3, -11 dB under voice, -5 dB over end screen, sum -1 dB (V2; V1 -19/-9 was too low)",
+    "end_screen": "RREndScreenVertical outside the paper",
+    "mix_lufs": -17.1,
+    "graphic_font": "Plus Jakarta Sans",
+    "voice_extract": "aresample=async=1 (timestamp placement)"
+  },
+  "decisions": [
+    {
+      "question": "Manvendra: 'we will not show the name of the website', bring people to the DMs",
+      "measured": "the name lives in the nav brand, the H1 and the <title>; the feed cards carry only creator handles",
+      "chose": "hide the name IN THE PAGE before recording (visibility hidden), remove any self-promo card, then record",
+      "why": "nothing to mask afterwards and no blur; the footage is clean at the source"
+    },
+    {
+      "question": "he says the name out loud at 5.96 s",
+      "measured": "caption would print it",
+      "chose": "{{13}} redaction token in FIX, drawn as an ink bar by Print/film.tsx; a CLASSIFIED beat makes the hidden name the hook for the DM",
+      "why": "turns the constraint into the bit; the bulletin style already reads as a declassified document"
+    },
+    {
+      "question": "how to record a scroll of a live feed at quality",
+      "measured": "Playwright recordVideo is low-bitrate VP8; headless CDP screencast returns 720 px frames even at deviceScaleFactor 2",
+      "chose": "CDP Page.startScreencast in a VISIBLE Chrome with --force-device-scale-factor=2, timestamped JPEGs to 30 fps CFR via ffconcat",
+      "why": "1440x1576 frames, real playback of the tiles"
+    },
+    {
+      "question": "caption lines broke mid clause ('...insane work and')",
+      "measured": "one 9 s sentence was a single unit",
+      "chose": "a comma after 3+ words closes a unit (023 emit.py only), plus FIX commas where he pauses",
+      "why": "lines now land on his clauses; 'built \u2588\u2588\u2588' gets its own line during the redact beat"
+    },
+    {
+      "question": "Manvendra: a dark-mode version of the same video",
+      "measured": "the site has no dark theme (body #FFF under prefers-color-scheme dark); invert+hue-rotate on page and media clipped saturated lime to mint",
+      "chose": "PromptMotionDark on the Type 7 dark stage, same beats.ts and mix; captures with html{filter:invert(1)} and img,video{filter:invert(1)} (exact round trip, chrome is greyscale); X in its own dark mode",
+      "why": "one cut, two skins; no white page blocks on the dark stage, creators' colours untouched"
+    },
+    {
+      "question": "B&W halftone opening on him",
+      "measured": "Manvendra, 7 Oct: 'the starting black and white thing was just one time'",
+      "chose": "retired for all future videos incl. light mode (monoUntil 0); delivered light films keep theirs",
+      "why": "Manvendra's rule"
+    }
+  ],
+  "problems": [
+    {
+      "what": "X blocks headless Chrome (ERR_HTTP_RESPONSE_CODE_FAILURE)",
+      "cause": "bot detection",
+      "fix": "visible Chrome with AutomationControlled disabled and a real UA (tools/x_capture.cjs)"
+    },
+    {
+      "what": "screencast frames 720x701 instead of 1440x1576",
+      "cause": "headless screencast ignores device scale",
+      "fix": "headless:false + --force-device-scale-factor=2"
+    },
+    {
+      "what": "ffconcat rejected the post recording",
+      "cause": "screencast timestamps not monotonic (-2 ms)",
+      "fix": "clamp each duration to >= 1 ms (tools/frames_to_mp4.py)"
+    },
+    {
+      "what": "nine parallel `remotion still` calls hung",
+      "cause": "each bundles separately",
+      "fix": "render the film once and pull frames with ffmpeg"
+    },
+    {
+      "what": "share chips covered the top-row creator handles; 231 sticker label wrapped; INSANE. stamp touched the frame edge",
+      "cause": "layout",
+      "fix": "handles to the tile top on row 1; label shortened; stamp in and smaller"
+    },
+    {
+      "what": "Manvendra: background music missed or too low (V1)",
+      "cause": "-19 dB bed on a -15 LUFS track sat ~18 dB under a -16 LUFS voice; pauses measured -33.7 dB",
+      "fix": "bed -11 dB, end -5 dB, sum -1 dB for headroom (peak -0.9 dBFS); pauses now -27.2 dB"
+    }
+  ],
+  "verdict": "light V2 (music raised) and DARK V1 awaiting review"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "024-ffmpeg-city",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-08",
+  "runtime_s": 92.467,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p, eleven 10 s parts)",
+    "orientation": "landscape",
+    "camera": "24 fps, 110.04 s, cuts every 10.04 s + one punch-in at 43.375",
+    "room": "a different city location per part (terminal room, station, customs, UN, tailor, port, Paris x2, night street, rooftop)",
+    "framing": "Apple Vision 4 fps on the trimmed proxy, 1 false detection of 355",
+    "audio": "AAC joins at each part; voice extracted by timestamp, -16.7 LUFS"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 21,
+    "beat_mean_s": 4.23,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall",
+      "hero"
+    ],
+    "style": "Type 7 dark stage",
+    "him": "colour throughout, light grade",
+    "silence_trim": "-38 dB / 0.25 s, pad 0.10 out + 0.06 in, frame-snapped to 24 fps; 110.0 -> 88.88 s, 47 segments",
+    "grade": "eq contrast 1.06 sat 1.08 gamma 0.98, teal shadows / warm highlights, soft S, cas 0.4",
+    "caption_px": 54,
+    "caption_max_chars": 30,
+    "music": "bg-music.mp3, -7 dB pre-gain + sidechaincompress thr 0.05 ratio 2.5 att 60 rel 450; bed -26.6 LUFS under speech = 9.9 LU under voice; -18.3 LUFS on end screen",
+    "mix_lufs": -17.4,
+    "graphic_font": "Plus Jakarta Sans",
+    "av_lag_ms": 0
+  },
+  "decisions": [
+    {
+      "question": "Manvendra: type is your call; talking head a lot, dark",
+      "measured": "every 10 s part is a new location matching the metaphor",
+      "chose": "Type 7 dark, speaker on screen 16/21 beats, never matted; each city stop = the real FFmpeg library (libavformat, libavcodec, libavfilter)"
+    },
+    {
+      "question": "Manvendra mid-build: trim the silences",
+      "measured": "21.12 s of pauses over 0.25 s; every source cut sits in one",
+      "chose": "frame-snapped EDL applied identically to picture and voice; 0 ms drift by construction"
+    },
+    {
+      "question": "Manvendra: 'see the correct ducking value'",
+      "measured": "023: ~16 LU under = 'missing', ~8.6 LU under = audible",
+      "chose": "sidechain duck calibrated to 9.9 LU under speech, rises in gaps"
+    },
+    {
+      "question": "original photo of the creator",
+      "measured": "Wikipedia has none; the Commons 'FabriceBellardPortrait.jpg' describes Simon Plouffe",
+      "chose": "Computer History Museum TDIH 6 Jan 2010 photo, credited on screen"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "fetch_visuals.py flags short pages as bot walls (bellard.org/pi is 300 px of content)",
+      "fix": "re-shot at viewport; added optional color_scheme to the tool for dark captures"
+    },
+    {
+      "problem": "Commons image titled after Bellard is captioned as another person",
+      "fix": "open every asset and read its metadata before using it"
+    }
+  ],
+  "verdict": "pending"
+}

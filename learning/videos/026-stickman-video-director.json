@@ -1,0 +1,49 @@
+{
+  "id": "026-stickman-video-director",
+  "type": 7,
+  "brand": "RR",
+  "date": "2026-10-12",
+  "runtime_s": 22.267,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 20.04 s, two 10 s parts",
+    "room": "NYC street",
+    "framing": "Apple Vision 4 fps",
+    "audio": "voice -19.1 LUFS, extracted by timestamp"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 7 dark stage",
+    "engine": "tools/type7/reel.py (shared, first use)",
+    "silence_trim": "20.0417 -> 18.6668 s, 7 segments",
+    "grade": "same as 024",
+    "music": "bg-music.mp3 pre-gain -6.2 dB + sidechain; bed 10.0 LU under voice",
+    "mix_lufs": -19.9,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "no style given",
+      "measured": "025's brief was the latest",
+      "chose": "carry it over; Type 7 dark"
+    },
+    {
+      "question": "proof",
+      "measured": "README ships four 10 s demo clips, one per style",
+      "chose": "the repo's own clips in a 2x2 hook and as the Flow output"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "three reels of the same shape would have tripled 025's per-video tools",
+      "fix": "lifted them into tools/type7/reel.py + src/Type7/reel.tsx"
+    },
+    {
+      "problem": "public/stickman already belonged to the 9 Oct stickman test",
+      "fix": "this film uses public/stickmandir"
+    }
+  ],
+  "verdict": "pending"
+}

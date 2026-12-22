@@ -1,0 +1,59 @@
+{
+ "type": "Manvendra's new look: full-screen WHITE Type 9 card world + 075 collage moves (src/Solaris), A/B hooks",
+ "date": "2026-11-24",
+ "id": "076-runway-solaris",
+ "runtime_s": 77.07,
+ "verdict": "V1 QA (28 Nov): GO after one fix, frame 0 was pure white (fade-in from blank). V2 A/B: hook drawn on frame 0",
+ "source": {
+  "clips": 12,
+  "resolution": "Flow true 9:16 1080x1920 24 fps, home look, watermark patch at y 1688-1792",
+  "audio": "clone voice -21.6 LUFS"
+ },
+ "settings": {
+  "speaker_zoom": 1.14,
+  "window": "807x760 @ y600",
+  "chest_caption_y": 1180,
+  "inserts_pct": 66,
+  "mix_lufs": -22.1,
+  "sfx": "walk-sfx, rendered as WAV"
+ },
+ "decisions": [
+  {
+   "question": "A/B with one shared body",
+   "measured": "body offset A 5.04 / B 8.20 s",
+   "chose": "every body beat keyed to its words via a phrase finder, so moves land identically in both"
+  },
+  {
+   "question": "Sound on every move without Remotion's AAC lag",
+   "measured": "Remotion AAC is 43-90 ms late",
+   "chose": "render the sfx track with --codec=wav, mix over mix.wav in ffmpeg"
+  },
+  {
+   "question": "Proof on runway.com",
+   "measured": "headless blank; DOM rects off (hidden duplicate paragraphs); networkidle never fires",
+   "chose": "tools/walk/proof_scan.py: scroll the real container, OCR the pixels with Apple Vision"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "B's frame 0 was pure white",
+   "cause": "the hook card racked in from blank, the window faded in, the words appeared only as spoken; the train clip also started on the sand shot",
+   "fix": "frame 0 is the feed thumbnail: card already in (from -0.5), window at full opacity, hook words drawn (s -0.3), clip cut where the train is visible (6.2 s); A's first caption up on frame 0"
+  },
+  {
+   "problem": "verticals card covered 20 s of the film",
+   "cause": "anchor 'Shopping,' matched the earlier 'shopping app'",
+   "fix": "anchor on a two-word phrase ('Shopping, games'); single-word anchors must be unique after their start"
+  },
+  {
+   "problem": "whisper skipped words in B ('still invite only, and it')",
+   "cause": "small.en drops windows",
+   "fix": "re-transcribe the window and splice; the phrase finder throws on a missing phrase, which caught it"
+  },
+  {
+   "problem": "video windows inside a Card started from frame 0",
+   "cause": "OffthreadVideo plays from composition time",
+   "fix": "wrap in <Sequence from={start}>"
+  }
+ ]
+}

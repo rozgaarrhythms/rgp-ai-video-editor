@@ -1,0 +1,50 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+out/
+/tools/faceless/voice/models/
+/tools/walk/ocr
+/tools/cutout/cutout
+.placeholders.json
+
+# Your footage and renders stay on your machine. Only the shared audio, fonts and plates are tracked.
+/Main Files- RR/*
+!/Main Files- RR/.gitkeep
+/YT Videos/
+/Video editing tools/*/projects/*
+!/Video editing tools/*/projects/.gitkeep
+/examples/*/*
+!/examples/*/*.json
+!/examples/README.md
+/Reels/rr-reel-template/public/*
+!/Reels/rr-reel-template/public/audio/
+!/Reels/rr-reel-template/public/sfx/
+!/Reels/rr-reel-template/public/sfx004/
+!/Reels/rr-reel-template/public/walk-sfx/
+!/Reels/rr-reel-template/public/rr-end-screen/
+!/Reels/rr-reel-template/public/print/
+!/Reels/rr-reel-template/public/fonts/
+!/Reels/rr-reel-template/public/yap/
+/Reels/rr-reel-template/public/yap/*
+!/Reels/rr-reel-template/public/yap/fonts/
+!/Reels/rr-reel-template/public/blamed/
+/Reels/rr-reel-template/public/blamed/*
+!/Reels/rr-reel-template/public/blamed/proofs/
+/Reels/rr-reel-template/public/blamed/proofs/*
+!/Reels/rr-reel-template/public/blamed/proofs/*.json
+!/Reels/rr-reel-template/public/solaris/
+/Reels/rr-reel-template/public/solaris/*
+!/Reels/rr-reel-template/public/solaris/*.json
+!/Reels/rr-reel-template/public/videouse/
+/Reels/rr-reel-template/public/videouse/*
+!/Reels/rr-reel-template/public/videouse/*.json
+/lumos/motion/public/*
+!/lumos/motion/public/fonts/
+!/lumos/motion/public/brand/
+/lumos/styles/*/project/public/*
+!/lumos/styles/*/project/public/svg/

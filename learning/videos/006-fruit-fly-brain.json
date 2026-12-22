@@ -1,0 +1,93 @@
+{
+    "id": "006-fruit-fly-brain",
+    "type": 4,
+    "brand": "RR",
+    "date": "2026-09-14",
+    "runtime_s": 353.11,
+    "source": {
+        "clips": 2,
+        "resolution": "3840x2160 HEVC camera, plus a 416s continuous narration m4a",
+        "orientation": "landscape",
+        "rotation_flag": 0,
+        "camera": "tripod, locked off",
+        "room": "same set as the LinkedIn and MCP shoots",
+        "framing": "medium, seated",
+        "audio": "two sources: continuous narration at 1.08x and camera audio at 1.04x, both pitch-preserved",
+        "pre_trimmed": false
+    },
+    "settings": {
+        "master": "1920x1080",
+        "beats": 44,
+        "talk_beats": 9,
+        "camera_audio_beats": 16,
+        "presenter_cutaways": 4,
+        "face_time_pct": 13,
+        "crf": 16,
+        "bitrate_mbps": 6.0,
+        "loudness_lufs": -16.2,
+        "true_peak_dbtp": -1.5,
+        "intro_s": 32.84
+    },
+    "decisions": [
+        {
+            "question": "how to join a continuous narration take to the on-camera take",
+            "measured": "whisper word timings on both recordings, aligned against the script",
+            "chose": "narration is the default source; camera audio replaces it on all 16 recorded beats. atempo preserves pitch. The two never overlap",
+            "why": "the visible lips and the audible voice have to come from the same take, or the whole film reads as dubbed"
+        },
+        {
+            "question": "how to verify lip sync",
+            "measured": "cross-correlated the hybrid track against raw camera audio on four beats across the film",
+            "chose": "accepted at +-10ms, correlations 0.966 to 0.974",
+            "why": "eyeballing a talking head at 30fps cannot resolve a third of a frame. Measure it"
+        },
+        {
+            "question": "what to do about a line missing from both recordings",
+            "measured": "'160 trillion pixels' is absent from the narration and the camera take",
+            "chose": "drop the beat rather than splice one sentence of the old synthetic voice into a real read",
+            "why": "a single synthetic sentence inside a real read is more noticeable than a missing line"
+        },
+        {
+            "question": "where the call to action belongs",
+            "measured": "the question card originally carried the question and the subscribe ask together",
+            "chose": "question card ends on a red rule; the ad-libbed sign-off carries the CTA after it",
+            "why": "a card that asks a real question and asks for a subscribe in the same breath splits attention at the moment the question should land"
+        },
+        {
+            "question": "what made the preview look blurry",
+            "measured": "Codex V1 encoded at 3.45 Mbps for 1920x1080",
+            "chose": "CRF 16, and both document shots enlarged to full frame",
+            "why": "the bitrate was a quarter of what the frame needs, but the larger win was type that is two to three times bigger on screen"
+        }
+    ],
+    "problems": [
+        {
+            "what": "predicted the CRF 16 render would land at 20 to 30 Mbps; it came out at 6.0",
+            "cause": "CRF targets quality, not bitrate, and most of this film is flat near-black or flat cream, which costs an encoder almost nothing",
+            "fix": "quote the quality setting, not a predicted bitrate. State the number after measuring it"
+        },
+        {
+            "what": "ran a sharpness measurement to prove the quality claim and had to throw it out",
+            "cause": "cropped different regions at different scales in the two files, so it measured text size rather than quality",
+            "fix": "a sharpness comparison is only valid on the same content at the same scale. If that is not available, do not claim a measurement"
+        },
+        {
+            "what": "the internal build stamp, label collisions and small document shots all shipped in the Codex preview",
+            "cause": "the preview was rendered before a frame-by-frame review",
+            "fix": "sample frames at every flagged timestamp before calling a cut reviewable"
+        },
+        {
+            "what": "a waiter loop reported the render finished when the output file merely appeared",
+            "cause": "Remotion writes the container progressively and the moov atom lands last, so the file exists long before it is playable",
+            "fix": "wait for the renderer process to exit, not for the file to appear"
+        }
+    ],
+    "flagged": [
+        {
+            "what": "face time is 13 percent of the film, about 46s of 353s",
+            "measured": "roughly 100s of usable camera was recorded and aligned",
+            "action": "more of him is available without a reshoot; it is a scene assignment in tools/type4/scenes.py"
+        }
+    ],
+    "verdict": null
+}

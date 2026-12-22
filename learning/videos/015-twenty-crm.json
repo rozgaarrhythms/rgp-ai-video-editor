@@ -1,0 +1,86 @@
+{
+  "id": "015-twenty-crm",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-04",
+  "runtime_s": 26.333,
+  "source": {
+    "clips": 2,
+    "resolution": "1920x1080 HEVC talking head + 3024x1700 silent screen recording",
+    "orientation": "landscape",
+    "camera": "single take, 30 fps, 22.73 s",
+    "room": "red seamless backdrop, black tee",
+    "framing": "Apple Vision on 12 frames 1-22 s: cx median 937 (902-973), eye 329",
+    "audio": "untouched, -17.0 LUFS, no music in source",
+    "note": "b-roll is twenty.com (2-42 s) then github.com/twentyhq/twenty (43-60 s)"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 9,
+    "beat_mean_s": 2.53,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "reframe": "Type 7 Speaker (one proxy, moving rect) on Type 5's edge, as Melies",
+    "caption_px": 54,
+    "caption_max_chars": 26,
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical 108 frames",
+    "sfx_cues": 0,
+    "mix_lufs": -17.3,
+    "graphic_font": "Plus Jakarta Sans",
+    "mux": "ffmpeg AAC from mix.wav onto stream-copied Remotion picture"
+  },
+  "decisions": [
+    {
+      "question": "which type for talking head + screen recording, 22 s",
+      "measured": "same input shape as 012b Melies (approved); red seamless, no dressed room",
+      "chose": "Type 5 on the Melies code path",
+      "why": "proven path for these inputs; the red ground is already the brand colour, no matte needed"
+    },
+    {
+      "question": "how to make three prices land",
+      "measured": "$90 + $1,500, $195, $9, $0 across 9 s of speech",
+      "chose": "a cream invoice for HubSpot, then ONE per-user ladder scaled to 195 that carries through two beats; Twenty drawn at true height, a sliver",
+      "why": "the comparison is the mechanism; true scale says 'overcharging' without a word"
+    },
+    {
+      "question": "beat boundaries: whisper small vs medium disagreed by 0.15 s",
+      "measured": "silencedetect -35 dB onsets matched small (4.19, 7.82, 10.09, 13.81, 20.25)",
+      "chose": "snap beats to the silences",
+      "why": "the audio is ground truth; medium's word starts ran late"
+    },
+    {
+      "question": "the trust line 'I pulled this up myself'",
+      "measured": "his recording's menu bar reads Sun 4 Oct",
+      "chose": "flip his own screen through five tabs, chip MY SCREEN \u00b7 SUN 4 OCT",
+      "why": "a fact he cites gets a proof, and his own recording is the proof"
+    }
+  ],
+  "problems": [
+    {
+      "what": "audio 43 ms late against picture in the Remotion export",
+      "cause": "Remotion's AAC encode; voice.wav and mix.wav were sample-exact (012 Melies V2 has 90 ms the same way)",
+      "fix": "tools/mux.py: stream-copy picture, re-encode mix.wav with ffmpeg AAC, pad to video length. Verified 0 ms by cross-correlation"
+    },
+    {
+      "what": "remux with -shortest dropped the last end-screen frame (789/790)",
+      "cause": "mix.wav 10 ms shorter than the video",
+      "fix": "apad + -t frames/30 instead of -shortest"
+    },
+    {
+      "what": "chip painted under a Window titlebar",
+      "cause": "Window's titlebar is position relative zIndex 2 in the root stacking context",
+      "fix": "zIndex 5 on anything meant to straddle a Window's top edge"
+    },
+    {
+      "what": "JUST TO START stamp covered the $1,500 figure",
+      "cause": "stamp placed over the receipt rows",
+      "fix": "stamp below the receipt, which also filled the empty lower half"
+    }
+  ],
+  "verdict": "Manvendra: approved V1 (4 Oct 2026), 'these were really good'"
+}

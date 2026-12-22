@@ -1,0 +1,204 @@
+{
+ "id": "089",
+ "count": 19,
+ "headline": {
+  "lines": [
+   {
+    "text": "19 security holes",
+    "size": "big"
+   },
+   {
+    "text": "to close",
+    "size": "big"
+   },
+   {
+    "text": "on your vibe-coded",
+    "size": "small"
+   },
+   {
+    "text": "SaaS app:",
+    "size": "small"
+   }
+  ],
+  "highlight": [
+   "security holes"
+  ]
+ },
+ "windowTitle": "security checklist · 19 holes",
+ "tabs": [
+  {
+   "label": "ACCESS",
+   "items": [
+    {
+     "name": "Turn on row level security",
+     "why": "or any user can read every row"
+    },
+    {
+     "name": "Auth on every API route",
+     "why": "one open route leaks your data"
+    },
+    {
+     "name": "Never trust the frontend",
+     "why": "check prices and roles on the server"
+    }
+   ]
+  },
+  {
+   "label": "DATA",
+   "items": [
+    {
+     "name": "Stop IDOR bugs",
+     "why": "/invoice/124 must not show someone else's"
+    },
+    {
+     "name": "Make storage buckets private",
+     "why": "serve user files through signed URLs"
+    },
+    {
+     "name": "Hide admin pages properly",
+     "why": "the server checks the role, not the menu"
+    }
+   ]
+  },
+  {
+   "label": "INPUT",
+   "items": [
+    {
+     "name": "Sanitize user input",
+     "why": "or it renders as stored XSS"
+    },
+    {
+     "name": "Use parameterized queries",
+     "why": "SQL built from strings is injection"
+    },
+    {
+     "name": "Check file upload types",
+     "why": "by file content, with a size limit"
+    }
+   ]
+  },
+  {
+   "label": "BOTS",
+   "items": [
+    {
+     "name": "Add rate limiting",
+     "why": "on login, signup and AI endpoints"
+    },
+    {
+     "name": "CAPTCHA on public forms",
+     "why": "bots find your signup form in days"
+    }
+   ]
+  },
+  {
+   "label": "NETWORK",
+   "items": [
+    {
+     "name": "Lock down CORS",
+     "why": "an allowlist of your own domains"
+    },
+    {
+     "name": "Force HTTPS everywhere",
+     "why": "plus HSTS and secure cookies"
+    },
+    {
+     "name": "Add security headers",
+     "why": "CSP, frame-ancestors, nosniff"
+    }
+   ]
+  },
+  {
+   "label": "PROD",
+   "items": [
+    {
+     "name": "Turn off debug mode",
+     "why": "no stack traces or source maps in prod"
+    },
+    {
+     "name": "Verify webhook signatures",
+     "why": "or anyone can fake a paid order"
+    }
+   ]
+  },
+  {
+   "label": "UPKEEP",
+   "items": [
+    {
+     "name": "Log admin actions",
+     "why": "who changed what, and when"
+    },
+    {
+     "name": "Update vulnerable packages",
+     "why": "run npm audit before launch"
+    },
+    {
+     "name": "Ask Claude for a security review",
+     "why": "/security-review in a fresh session"
+    }
+   ]
+  }
+ ],
+ "keyword": "SECURE",
+ "ctaLine": "and I'll send you the full checklist PDF",
+ "beats": [
+  3.947,
+  4.644,
+  5.341,
+  6.037,
+  6.711,
+  7.407,
+  8.104,
+  8.8,
+  9.474,
+  10.17,
+  10.867,
+  11.54,
+  12.237,
+  12.934,
+  13.63,
+  14.303,
+  15.0,
+  15.697,
+  16.37,
+  17.067,
+  17.763,
+  18.437,
+  19.133,
+  19.83,
+  20.503,
+  21.2,
+  21.896,
+  22.593,
+  23.266,
+  23.963,
+  24.66,
+  25.333,
+  26.03,
+  26.726,
+  27.423,
+  28.096,
+  28.793,
+  29.466
+ ],
+ "windowBeat": 0,
+ "beatsPerTab": 5,
+ "durationS": 30.1,
+ "background": {
+  "kind": "clips",
+  "clips": [
+   {
+    "src": "checklist-b/089/bg-00.mp4",
+    "durationS": 7.916667,
+    "focusX": 0.5
+   },
+   {
+    "src": "checklist-b/089/bg-01.mp4",
+    "durationS": 7.916667,
+    "focusX": 0.5
+   }
+  ],
+  "darken": 0.38,
+  "softenPx": 3
+ },
+ "endScreen": true
+}

@@ -1,0 +1,284 @@
+[
+ {
+  "id": "paytm-bleeped",
+  "title": "Paytm par [beep beep] prapt hue",
+  "file": "od002/sfx/paytm.mp3",
+  "tags": [
+   "payment"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 00:24.5"
+  ],
+  "note": "Built from MyInstants upi-souond.mp3 (Paytm par paanch sau rupaye prapt hue): amount replaced with two censor beeps. Follow with bruh.",
+  "source_page": "https://www.myinstants.com/media/sounds/upi-souond.mp3"
+ },
+ {
+  "match": "movie_1.mp3",
+  "id": "bruh",
+  "title": "BRUH",
+  "file": "od002/sfx/bruh.mp3",
+  "tags": [
+   "deadpan",
+   "payment"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 00:27.0, 00:43.1"
+  ],
+  "note": "After the payment sound, and on any 'really?' beat."
+ },
+ {
+  "id": "xp-error",
+  "title": "Windows XP Critical Error",
+  "file": "od002/sfx/xp-error.mp3",
+  "tags": [
+   "fail"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 00:52.4, 01:09.1"
+  ],
+  "note": "Every failed attempt. Pair with a shake.",
+  "source_page": "https://www.myinstants.com/media/sounds/windows-xp-critical-stop-original.mp3"
+ },
+ {
+  "match": "capone-oh-no_JSNHmad.mp3",
+  "id": "oh-no",
+  "title": "Oh No (Capone)",
+  "file": "od002/sfx/oh-no.mp3",
+  "tags": [
+   "fail-big"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 00:53.3"
+  ],
+  "note": "The big fail. VO pauses 2.5 s so it plays alone."
+ },
+ {
+  "match": "vine-boom.mp3",
+  "id": "vine-boom",
+  "title": "VINE BOOM SOUND",
+  "file": "od002/sfx/vine-boom.mp3",
+  "tags": [
+   "realise"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 01:10.8",
+   "Order Diaries #001 P2 lights off"
+  ],
+  "note": "Third strike, the penny drops. Pair with a shake."
+ },
+ {
+  "match": "dexter-meme.mp3",
+  "id": "dexter",
+  "title": "Dexter meme",
+  "file": "od002/sfx/dexter-meme.mp3",
+  "tags": [
+   "sad"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 01:13.3"
+  ],
+  "note": "Sad, giving-up beat. Runs under the VO; song dips while it plays."
+ },
+ {
+  "match": "dun-dun-dun-sound-effect-brass_8nFBccR.mp3",
+  "id": "dun-dun",
+  "title": "dun dun dunnnnnnnn",
+  "file": "od002/sfx/dun-dun.mp3",
+  "tags": [
+   "sting"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 @ 00:06.4",
+   "Order Diaries #001 P2 cliffhanger"
+  ],
+  "note": "Hook sting, kept low (0.55)."
+ },
+ {
+  "id": "shutter",
+  "title": "Camera shutter",
+  "file": "od002/sfx/shutter.mp3",
+  "tags": [
+   "transition"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1, every section"
+  ],
+  "note": "2 frames before each new VO section."
+ },
+ {
+  "id": "click",
+  "title": "Mouse click",
+  "file": "od002/sfx/click.mp3",
+  "tags": [
+   "ui"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1, design and print beats"
+  ],
+  "note": "Screens, buttons, anything tapped."
+ },
+ {
+  "id": "bubble",
+  "title": "Bubble pop",
+  "file": "od002/sfx/bubble.mp3",
+  "tags": [
+   "popup"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1, logo, cards, chips"
+  ],
+  "note": "Whenever a graphic pops on."
+ },
+ {
+  "match": "harry-potter-theme-by-vj.mp3",
+  "id": "harry-potter",
+  "title": "Harry Potter Theme by VJ",
+  "file": "od002/sfx/harry-potter.mp3",
+  "tags": [
+   "cta"
+  ],
+  "used_in": [
+   "Order Diaries #001 P1 end card @ 01:20.9"
+  ],
+  "note": "Under the logo + Follow card at 0.24, fades with it."
+ },
+ {
+  "match": "censor-beep-1.mp3",
+  "id": "censor-beep",
+  "title": "Censor Beep 1",
+  "tags": [
+   "payment"
+  ],
+  "note": "Used inside the Paytm sound to bleep the amount (0.25 s, -10 dB)."
+ },
+ {
+  "id": "tape-rewind",
+  "title": "Tape Rewind",
+  "file": "od003/sfx/tape-rewind.mp3",
+  "tags": [
+   "recap"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Under a \"previously\" recap at the top of a part.",
+  "source_page": "https://www.myinstants.com/media/sounds/y2mate_S1LPbpU.mp3"
+ },
+ {
+  "id": "ringtone",
+  "title": "IPhone Ringtone (trap remix)",
+  "file": "od003/sfx/ringtone.mp3",
+  "tags": [
+   "call"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "A phone or video call comes in.",
+  "source_page": "https://www.myinstants.com/media/sounds/iphone_ringtone_trap_remixbigconverter.mp3"
+ },
+ {
+  "id": "heavenly",
+  "title": "heavenly musiic",
+  "file": "od003/sfx/heavenly.mp3",
+  "tags": [
+   "reveal"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "The product finally works: hold on the glow with this choir.",
+  "source_page": "https://www.myinstants.com/media/sounds/heavenly-music-gaming-sound-effect-hd-mp3cut.mp3"
+ },
+ {
+  "id": "switch",
+  "title": "TV Switch Off",
+  "file": "od003/sfx/switch.mp3",
+  "tags": [
+   "lights-off"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Lights go off for the shadow reveal. Pair with vine boom one word later.",
+  "source_page": "https://www.myinstants.com/media/sounds/12-tv-switch-off.mp3"
+ },
+ {
+  "id": "mission-impossible",
+  "title": "Mission Impossible by VJ",
+  "file": "od003/sfx/mission-impossible.mp3",
+  "tags": [
+   "mission"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Setting out on a mission (midnight delivery on the bike).",
+  "source_page": "https://www.myinstants.com/media/sounds/mission-impossible-by-vj.mp3"
+ },
+ {
+  "id": "record-scratch",
+  "title": "record scratch *CLEAN*",
+  "file": "od003/sfx/record-scratch.mp3",
+  "tags": [
+   "cold-open"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Out of a customer cold open into the welcome.",
+  "source_page": "https://www.myinstants.com/media/sounds/record-scratch-clean.mp3"
+ },
+ {
+  "id": "bike-horn",
+  "title": "Bike Horn",
+  "file": "od003/sfx/bike-horn.mp3",
+  "tags": [
+   "arrive"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Arriving at the customer.",
+  "source_page": "https://www.myinstants.com/media/sounds/bike-horn-soundbible.mp3"
+ },
+ {
+  "id": "ruko-jara",
+  "title": "Ruko jara",
+  "file": "od003/sfx/ruko-jara.mp3",
+  "tags": [
+   "caution"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "\"Careful / wait\" beat (parts are delicate).",
+  "source_page": "https://www.myinstants.com/media/sounds/tmp_z5b93np.mp3"
+ },
+ {
+  "id": "anime-wow",
+  "title": "Anime Wow",
+  "file": "od003/sfx/anime-wow.mp3",
+  "tags": [
+   "switch-on"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Customer switches the lamp on.",
+  "source_page": "https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"
+ },
+ {
+  "id": "garfield-laugh",
+  "title": "Andrew Garfield laugh",
+  "file": "od003/sfx/garfield-laugh.mp3",
+  "tags": [
+   "laugh"
+  ],
+  "used_in": [
+   "Order Diaries #001 P2/P3 (Manvendra approved 2026-12-20)"
+  ],
+  "note": "Laughing beat; Spider-Man actor, so it doubles as a tie-in on Spider-Man orders.",
+  "source_page": "https://www.myinstants.com/media/sounds/andrew-garfield-ehhehehehhehehheee.mp3"
+ }
+]

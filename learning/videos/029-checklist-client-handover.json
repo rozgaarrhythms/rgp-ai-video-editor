@@ -1,0 +1,58 @@
+{
+  "id": "029-checklist-client-handover",
+  "type": 8,
+  "brand": "RR",
+  "date": "2026-10-12",
+  "runtime_s": 25.3,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 24.04 s, three Flow parts",
+    "room": "green screen",
+    "framing": "measured from the matte: head top 120-132 px all parts, part 2 1.12x tighter",
+    "audio": "voice -19.8 LUFS, extracted by timestamp"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "print kit beige ground, keyed speaker bottom half, 15 floating chips above",
+    "key": "colour difference g-max(r,b), ramp 0.025-0.11, largest blob, 3x3 erode, despill; VP9 alpha webm",
+    "silence_trim": "24.04 -> 21.71 s, 9 segments",
+    "music": "bg-music.mp3 pre-gain -8.1 dB + sidechain; bed 10.0 LU under voice",
+    "mix_lufs": -20.8,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "how to key an uneven green screen",
+      "measured": "bright centre, dark falloff at edges",
+      "chose": "colour difference keyer, not a single key colour; clean on hair and beard, 1 px erode fixed the ear fringe"
+    },
+    {
+      "question": "when does a chip tick",
+      "measured": "items run 0.3-1.1 s",
+      "chose": "red on the first word, green on the last word + 0.08 s, so it reads as being said then done"
+    },
+    {
+      "question": "Manvendra asked for a comment box at the end",
+      "measured": "the read ends 'And follow RR for more', no comment word",
+      "chose": "follow card in the headline's place; no trigger invented"
+    },
+    {
+      "question": "chips on a phone",
+      "measured": "24 px labels read small at 540 px preview",
+      "chose": "26 px, 64 px chips, speaker dropped 40 px to make room"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "Plus Jakarta 800 with negative tracking squeezed the word gaps in the headline",
+      "fix": "wordSpacing 0.14em"
+    },
+    {
+      "problem": "headline at y 150 and chips at x 46-1034: on Manvendra's phone the IG header covered the headline and the phone cropped ~51 px off each side, cutting the chips",
+      "fix": "V1 left as is (Manvendra's call). Type 8 kit derives every box from SAFE x 80-1000, y 250-1500 (x 887 below y 860) and checkLayout() fails the render on a violation"
+    }
+  ],
+  "verdict": "watched on phone 12 Oct: format kept as Type 8; safe zone broken in V1, fix for the next video"
+}

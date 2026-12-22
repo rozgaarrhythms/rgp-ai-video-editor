@@ -1,0 +1,49 @@
+{
+ "type": "011 Apple Design build (Type 5 band on Type 7 dark), tools/type7/reel.py; plus a 16:9 cold open from the same scenes",
+ "date": "2026-11-22",
+ "id": "072-rgp-intro",
+ "runtime_s": 74.07,
+ "verdict": "V1 at QA lead gate",
+ "source": {
+  "clips": 12,
+  "resolution": "Flow AI clone, 1080p 24 fps, stitched master 101.62 s, evening home office, black tee",
+  "audio": "clone voice, -22.1 LUFS"
+ },
+ "settings": {
+  "silence_db": -38,
+  "silence_d": 0.25,
+  "beats": 15,
+  "bed_under_lu": 10.0,
+  "mix_lufs": -22.6,
+  "trim_s": "101.62 -> 70.46"
+ },
+ "decisions": [
+  {
+   "question": "How to prove 'this video was edited by Claude' on screen",
+   "measured": "the video's own EDL (31 s of dead air), a cutout of its own frame, its own mix",
+   "chose": "every proof plate is this video's own edit data, not a generic demo"
+  },
+  {
+   "question": "A 16:9 YouTube cold open from a 9:16 build without drift",
+   "measured": "two compositions with separate scenes would need double maintenance",
+   "chose": "RgpColdOpen mounts the same GraphicsLayer in a scaled 1080x1920 canvas; 'off' beats = Type 6 right card, other beats = full frame with the text lower-left"
+  },
+  {
+   "question": "Clone stutter 'brings the text, text in'",
+   "measured": "Flow QC flagged an extra 'text' at 0:22",
+   "chose": "manual cut in data/edl.json (source 22.000-22.458 s), not just a caption fix"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "reel.py mux failed with relative paths",
+   "cause": "it resolves paths against the cwd, not the video folder",
+   "fix": "pass absolute paths, or run from the folder with '.'"
+  },
+  {
+   "problem": "zsh loops over a quoted list rendered nothing",
+   "cause": "zsh does not word-split $var",
+   "fix": "use ${=var} or a literal list"
+  }
+ ]
+}

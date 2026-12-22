@@ -1,0 +1,45 @@
+{
+  "id": "031-checklist-ai-side-effects",
+  "type": 8,
+  "brand": "RR",
+  "date": "2026-10-12",
+  "runtime_s": 30.67,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 30.01 s",
+    "room": "green screen",
+    "framing": "three Flow shots, head top 170 / 99 / 132 px, shifted -42 / +29 / 0",
+    "audio": "voice -20.3 LUFS, extracted by timestamp"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "style": "Type 8 kit, print beige",
+    "silence_trim": "30.00 s to 27.08 s, 2.92 s removed, 5 segments",
+    "speaker": "scale 0.75, head top 1070, levelled per shot",
+    "list": "16 items, 9 left, 7 right (right column capped at 7, above the IG buttons)",
+    "music": "bg-music.mp3 pre-gain -8.5 dB; bed 10.0 LU under voice",
+    "mix_lufs": -21.0,
+    "graphic_font": "Plus Jakarta Sans"
+  },
+  "decisions": [
+    {
+      "question": "Flow parts framed at different heights",
+      "measured": "three Flow shots, head top 170 / 99 / 132 px, shifted -42 / +29 / 0",
+      "chose": "key.py levels each shot to head top 128 px in the crop"
+    },
+    {
+      "question": "16 items",
+      "measured": "8+8 puts the right column's last chip at y 900, inside the IG button zone",
+      "chose": "right column capped at 7 (RIGHT_MAX); 9 left"
+    }
+  ],
+  "problems": [
+    {
+      "problem": "speech-to-text mishearings",
+      "fix": "whisper heard 'hardcoded' as 'hard coded', 'CORS' as 'chorus', 'TODO' as 'two -dose'; labels are written, not transcribed. 'Ask Claude to find every one' is the `end` line: the last chip ticks before it"
+    }
+  ],
+  "verdict": "pending"
+}

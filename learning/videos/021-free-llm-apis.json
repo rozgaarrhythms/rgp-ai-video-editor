@@ -1,0 +1,87 @@
+{
+  "id": "021-free-llm-apis",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-06",
+  "runtime_s": 63.633,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 H.264 AI-clone render (FINAL_1080p)",
+    "orientation": "landscape",
+    "camera": "24 fps, 60.04 s, 13 shots",
+    "room": "Manvendra's pink set, several framings",
+    "framing": "Apple Vision 4 fps; 10 false w~600 detections on the black tee dropped",
+    "audio": "AAC packs 64 ms into 16 ms at each 10 s chunk join (5 joins)",
+    "note": "Gemini sparkle mark; proof is the mnfst/awesome-free-llm-apis README"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 18,
+    "beat_mean_s": 3.34,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "style": "print on beige graph paper (src/Print/)",
+    "him": "halftone mono for the hook only, colour after",
+    "caption_px": 54,
+    "caption_max_chars": 30,
+    "caption_split": "balanced + KEEP pairs + weak-end penalty, pause threshold 0.45 s",
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical outside the paper",
+    "mix_lufs": -16.8,
+    "graphic_font": "Plus Jakarta Sans",
+    "voice_extract": "aresample=async=1 (timestamp placement)",
+    "crops": "README sections at DOM-measured heading y (tools/measure.js)"
+  },
+  "decisions": [
+    {
+      "question": "a 60 s list of nine providers",
+      "measured": "13 shots, gaps at each provider change",
+      "chose": "one plate per provider (No. NN + its own README section + the numbers he says), alternating off / wide / square so he returns every ~5 s",
+      "why": "the README section is the proof, the numeral is the claim, and he never leaves the sheet for long"
+    },
+    {
+      "question": "'200 token context window'",
+      "measured": "README: GLM-4.7-Flash 200K; whisper medium hears 'two hand token'",
+      "chose": "screen and caption show 200K, flagged",
+      "why": "a 200-token window would be false; 200K is the source"
+    },
+    {
+      "question": "where to crop each provider",
+      "measured": "eyeballing a 13,000 px page is error-prone",
+      "chose": "Playwright DOM bounding boxes for every h3 and table, crop from heading to table end",
+      "why": "exactly one provider per plate, no neighbour bleeding in"
+    }
+  ],
+  "problems": [
+    {
+      "what": "false 'face' at (1392, 753) in the 40-50 s shot",
+      "cause": "Vision's largest detection was the black tee (w ~600 vs ~280)",
+      "fix": "drop detections outside 0.6-1.6x the shot's median width"
+    },
+    {
+      "what": "captions broke 'Mistral / Large', 'a free / key', left 'That's' alone",
+      "cause": "greedy, then pure balance, then fewest-lines constraint",
+      "fix": "KEEP pairs, weak-end and single-word penalties, allow one extra line, 0.45 s pause threshold"
+    },
+    {
+      "what": "$10 numeral ran into FREE API CREDIT; 100+ crowded the model grid; NOTHING BURNED wrapped",
+      "cause": "220 px numerals are ~400 px wide",
+      "fix": "labels to x 500, grid to x 640 at 32 px cells, numeral 180, stamp nowrap"
+    },
+    {
+      "what": "counters showed a bare 0 before their word",
+      "cause": "Counter visible from panel entry",
+      "fix": "fade counters in on their word"
+    },
+    {
+      "what": "grain texture printed over his talking head (Manvendra's V1 note)",
+      "cause": "PaperStage drew grain.png multiplied AFTER its children",
+      "fix": "grain drawn on the paper, before the children (src/Print/print.tsx); V2"
+    }
+  ],
+  "verdict": "V1: Manvendra flagged grain over his face; V2 with grain behind him, awaiting review"
+}

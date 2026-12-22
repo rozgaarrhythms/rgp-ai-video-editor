@@ -1,0 +1,754 @@
+{
+ "id": "124tpl",
+ "slug": "124-bitcoin-six-words-tpl",
+ "title": "6 words crashed Bitcoin?",
+ "dark": true,
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.2,
+  "gap": 0.22
+ },
+ "credits": [],
+ "fix": {
+  "clod": "Claude",
+  "alain": "Elon",
+  "our rar": "RR",
+  "post quantum": "post-quantum",
+  "quantum safe": "quantum-safe",
+  "59 000": "$59,000",
+  "52": "$52,000",
+  "rsa": "RSA",
+  "ai": "AI",
+  "nsa": "NSA",
+  "openai": "OpenAI",
+  "Arar": "RR",
+  "arar": "RR"
+ },
+ "caption": {
+  "body": "Six words from Cloudflare's CEO, and Bitcoin fell from $59K to under $52K.\nDec 1: Anthropic says an unreleased Claude found theoretical weaknesses in post-quantum crypto. Dec 2: the NSA says move to quantum-safe encryption now, and 9 tech giants back it. Then: \"There are things worse than that.\" Deleted.\nThe US government says there's no immediate, widespread threat. Your BTC is safe… for now? 👇",
+  "keywords": [
+   "Bitcoin crash",
+   "Cloudflare CEO",
+   "AI encryption",
+   "RSA 2048",
+   "post-quantum cryptography",
+   "NSA warning"
+  ],
+  "hashtags": [
+   "bitcoin",
+   "crypto",
+   "ai",
+   "cybersecurity",
+   "encryption",
+   "anthropic"
+  ]
+ },
+ "beats": [
+  {
+   "spoken": "Bitcoin just crashed fourteen percent, and it started with six words from Cloudflare's CEO.",
+   "card": "Headline",
+   "anchor_word": "bitcoin just crashed",
+   "emph": [
+    "Bitcoin",
+    "14%",
+    "six",
+    "CEO"
+   ],
+   "props": {
+    "title": "*6 words* crashed\nBitcoin~?~",
+    "hero": {
+     "mark": "logo:bitcoin:#F7931A",
+     "disc": "#fff",
+     "size": 300,
+     "motion": "fall",
+     "crack": true,
+     "crack_at": 0.55,
+     "fall_say": "fourteen percent"
+    },
+    "big_chip": {
+     "text": "14%",
+     "arrow": "down",
+     "say": "fourteen percent",
+     "sfx": "thud"
+    },
+    "sticker": {
+     "src": "public/bitcoin124/prince1-cut.png",
+     "pos": "right",
+     "say": "cloudflare's ceo",
+     "label": "Matthew Prince · Cloudflare CEO",
+     "sfx": "pop",
+     "y": 222
+    },
+    "slots": {
+     "count": 6,
+     "say": "six words",
+     "label": "six words · one post"
+    }
+   }
+  },
+  {
+   "spoken": "December first. Anthropic says an unreleased Claude found weaknesses in post-quantum encryption. On paper only, for now.",
+   "card": "ProofPlate",
+   "anchor_word": "december first",
+   "emph": [
+    "December",
+    "Anthropic",
+    "Claude",
+    "weaknesses",
+    "encryption",
+    "now"
+   ],
+   "props": {
+    "date": {
+     "label": "DEC 1",
+     "sub": "2026"
+    },
+    "by": {
+     "mark": "logo:anthropic:#FFFFFF",
+     "text": "Anthropic",
+     "at": 0.35
+    },
+    "proof": {
+     "src": "public/bitcoin124/s12.png",
+     "crop": [
+      50,
+      520,
+      890,
+      345
+     ],
+     "url": "theguardian.com · Tue 1 Dec 2026",
+     "say": "anthropic says",
+     "sfx": "paper",
+     "rects": [
+      {
+       "r": [
+        70,
+        830,
+        152,
+        18
+       ],
+       "say": "an unreleased claude"
+      },
+      {
+       "r": [
+        650,
+        538,
+        228,
+        40
+       ],
+       "say": "found weaknesses"
+      },
+      {
+       "r": [
+        310,
+        578,
+        572,
+        36
+       ],
+       "say": "post-quantum encryption"
+      }
+     ]
+    },
+    "chips": [
+     {
+      "text": "~Claude~ found weaknesses in post-quantum encryption",
+      "size": 34,
+      "say": "post-quantum encryption"
+     },
+     {
+      "text": "On paper only · for now",
+      "style": "red",
+      "size": 40,
+      "say": "on paper only"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "December second. The NSA tells America's most sensitive systems to switch to quantum-safe encryption. Immediately.",
+   "card": "ProofPlate",
+   "anchor_word": "december second",
+   "emph": [
+    "December",
+    "NSA",
+    "sensitive",
+    "quantum-safe",
+    "Immediately"
+   ],
+   "props": {
+    "date": {
+     "label": "DEC 2",
+     "sub": "2026"
+    },
+    "gap_after_date": 120,
+    "sticker": {
+     "src": "public/bitcoin124/nsa-hq.jpg",
+     "photo": true,
+     "x": 524,
+     "y": 24,
+     "w": 330,
+     "rot": 5,
+     "from": [
+      420,
+      -60
+     ],
+     "say": "the nsa tells",
+     "sfx": "paper"
+    },
+    "proof": {
+     "src": "public/bitcoin124/s3.png",
+     "crop": [
+      520,
+      120,
+      580,
+      262
+     ],
+     "w": 803,
+     "url": "whitehouse.gov · Encryption-Statement.pdf",
+     "say": "the nsa tells",
+     "rects": [
+      {
+       "r": [
+        538,
+        147,
+        262,
+        18
+       ],
+       "say": "the nsa tells"
+      },
+      {
+       "r": [
+        538,
+        233,
+        120,
+        18
+       ],
+       "say": "america's most"
+      },
+      {
+       "r": [
+        648,
+        296,
+        404,
+        40
+       ],
+       "say": "most sensitive systems"
+      }
+     ]
+    },
+    "pair": {
+     "from": "Today's encryption",
+     "to": "Quantum-safe",
+     "say": "switch to quantum-safe"
+    },
+    "stamp": {
+     "text": "IMMEDIATELY",
+     "say": "immediately",
+     "x": 90,
+     "y": 420,
+     "rot": -7,
+     "size": 96
+    }
+   }
+  },
+  {
+   "spoken": "Hours later, nine tech giants back it. Anthropic, OpenAI, Google, Apple, Microsoft and more.",
+   "card": "ModelLineup",
+   "anchor_word": "hours later",
+   "emph": [
+    "nine",
+    "Anthropic",
+    "OpenAI",
+    "Google",
+    "Apple",
+    "Microsoft"
+   ],
+   "props": {
+    "layout": "grid",
+    "kicker": "Hours later",
+    "title": "~9~ tech giants back it",
+    "title_say": "nine tech giants",
+    "grid_say": "nine tech giants",
+    "items": [
+     {
+      "name": "Anthropic",
+      "mark": "logo:anthropic:#191919",
+      "lit_say": "anthropic"
+     },
+     {
+      "name": "OpenAI",
+      "mark": "logo:openai",
+      "lit_say": "openai"
+     },
+     {
+      "name": "Google",
+      "mark": "logo:google:#4285F4",
+      "lit_say": "google"
+     },
+     {
+      "name": "Apple",
+      "mark": "logo:apple",
+      "lit_say": "apple"
+     },
+     {
+      "name": "Microsoft",
+      "mark": "logo:microsoft",
+      "lit_say": "microsoft"
+     },
+     {
+      "name": "Amazon",
+      "mark": "logo:amazon:#FF9900",
+      "lit_say": "and more"
+     },
+     {
+      "name": "Cloudflare",
+      "mark": "logo:cloudflare:#F38020",
+      "lit_say": "and more"
+     },
+     {
+      "name": "Meta",
+      "mark": "logo:meta:#0467DF",
+      "lit_say": "and more"
+     },
+     {
+      "name": "Oracle",
+      "mark": "logo:oracle:#C74634",
+      "lit_say": "and more"
+     }
+    ],
+    "chips": [
+     {
+      "text": "Backing the US call to upgrade encryption",
+      "say": "openai"
+     }
+    ],
+    "note": {
+     "text": "Joint industry statement · AP, 3 Dec 2026",
+     "say": "openai"
+    }
+   }
+  },
+  {
+   "spoken": "Then Cloudflare's CEO says: assume anything using RSA or elliptic curves is affected.",
+   "card": "QuoteCard",
+   "anchor_word": "then cloudflare's ceo",
+   "emph": [
+    "CEO",
+    "RSA",
+    "curves"
+   ],
+   "props": {
+    "head": {
+     "mark": "logo:cloudflare:#F38020",
+     "text": "Cloudflare's CEO, on X"
+    },
+    "sticker": {
+     "src": "public/bitcoin124/prince1-cut.png",
+     "pos": "left",
+     "at": 0.15
+    },
+    "quotes": [
+     {
+      "who": "Matthew Prince",
+      "handle": "@eastdakota",
+      "avatar": "public/bitcoin124/prince1-cut.png",
+      "sync": true,
+      "say": "assume anything",
+      "sfx": "pop",
+      "text": "Assume anything that uses *RSA* or *Elliptic Curve* cryptography.",
+      "label": "Quote card · reply on X, as reported by Gizmodo, 3 Dec"
+     }
+    ],
+    "chips": [
+     {
+      "text": "RSA",
+      "say": "using rsa"
+     },
+     {
+      "text": "Elliptic curves",
+      "say": "elliptic curves"
+     },
+     {
+      "text": "= affected",
+      "style": "red",
+      "say": "is affected"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Someone asks, did AI crack RSA twenty forty-eight? He replies: there are things worse than that. Then deletes it.",
+   "card": "QuoteCard",
+   "anchor_word": "someone asks",
+   "emph": [
+    "AI",
+    "RSA",
+    "worse",
+    "deletes"
+   ],
+   "props": {
+    "ask": {
+     "text": "Has AI cracked *RSA-2048?*",
+     "sync": true,
+     "say": "did ai crack",
+     "note": "another X user asks (paraphrased)"
+    },
+    "quotes": [
+     {
+      "who": "Matthew Prince",
+      "handle": "@eastdakota · replying",
+      "avatar": "public/bitcoin124/prince1-cut.png",
+      "sync": true,
+      "say": "he replies",
+      "counter": true,
+      "size": 74,
+      "w": 912,
+      "text": "There are things worse than that.",
+      "strike_say": "then deletes it"
+     }
+    ],
+    "stamp": {
+     "text": "DELETED",
+     "say": "then deletes it",
+     "x": 290,
+     "y": 240,
+     "rot": -9,
+     "size": 104
+    },
+    "proof": {
+     "src": "public/bitcoin124/s7-quote.png",
+     "oy": 2960,
+     "crop": [
+      56,
+      3062,
+      760,
+      74
+     ],
+     "w": 900,
+     "url": "gizmodo.com · 3 Dec 2026",
+     "say": "he replies",
+     "rects": [
+      {
+       "r": [
+        635,
+        3072,
+        122,
+        26
+       ],
+       "say": "there are things"
+      },
+      {
+       "r": [
+        64,
+        3107,
+        132,
+        26
+       ],
+       "say": "worse than that"
+      },
+      {
+       "r": [
+        238,
+        3107,
+        224,
+        26
+       ],
+       "say": "then deletes it"
+      }
+     ]
+    },
+    "note": {
+     "text": "Deleted post, as reported by BeInCrypto and Gizmodo",
+     "say": "then deletes it"
+    }
+   }
+  },
+  {
+   "spoken": "Bitcoin drops from fifty-nine thousand to under fifty-two.",
+   "card": "Counter",
+   "anchor_word": "bitcoin drops",
+   "emph": [
+    "Bitcoin",
+    "$59,000",
+    "$52,000"
+   ],
+   "props": {
+    "mark": "logo:bitcoin:#F7931A",
+    "disc": "#fff",
+    "from": 59300,
+    "to": 50900,
+    "round": 10,
+    "prefix": "$",
+    "say": "from fifty-nine",
+    "end_say": "under fifty-two",
+    "sfx": "count",
+    "chart": {
+     "dir": "down",
+     "label": "BTC / USD",
+     "sub": "Wed night to Thu morning",
+     "top": "about $59,300",
+     "bottom": "low near $50,900"
+    },
+    "big_chip": {
+     "text": "14%",
+     "arrow": "down",
+     "say": "under fifty-two",
+     "x": 600,
+     "y": 110
+    },
+    "proof": {
+     "src": "public/bitcoin124/s7-para.png",
+     "oy": 1100,
+     "crop": [
+      60,
+      1254,
+      762,
+      76
+     ],
+     "w": 803,
+     "url": "gizmodo.com · 3 Dec 2026",
+     "at": 0.25,
+     "rects": [
+      {
+       "r": [
+        730,
+        1260,
+        52,
+        26
+       ],
+       "say": "from fifty-nine"
+      },
+      {
+       "r": [
+        114,
+        1296,
+        78,
+        26
+       ],
+       "say": "thousand"
+      },
+      {
+       "r": [
+        610,
+        1296,
+        82,
+        26
+       ],
+       "say": "under fifty-two"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "spoken": "Why Bitcoin? Your wallet key is elliptic curve math. Easy one way, practically impossible to reverse. If AI finds the way back, anyone can take your coins.",
+   "card": "Flow",
+   "anchor_word": "why bitcoin",
+   "emph": [
+    "Bitcoin",
+    "wallet",
+    "elliptic",
+    "math",
+    "impossible",
+    "reverse",
+    "AI",
+    "coins"
+   ],
+   "props": {
+    "title": "Why ~Bitcoin~?",
+    "accent": "#F7931A",
+    "nodes": [
+     {
+      "label": "Wallet key",
+      "mark": "icon:key-round",
+      "say": "your wallet key"
+     },
+     {
+      "label": "Your coins",
+      "mark": "icon:lock",
+      "mark_open": "icon:lock-open",
+      "open_say": "anyone can take"
+     }
+    ],
+    "forward": {
+     "label": "elliptic curve math",
+     "say": "elliptic curve math",
+     "go_say": "easy one way",
+     "ok": "easy one way"
+    },
+    "back": {
+     "say": "impossible to reverse",
+     "label": "back: impossible"
+    },
+    "attack": {
+     "say": "if ai finds",
+     "tag": "AI",
+     "label": "AI finds the way back?"
+    },
+    "burst": {
+     "mark": "logo:bitcoin:#F7931A",
+     "disc": "#fff",
+     "say": "anyone can take"
+    },
+    "chips": [
+     {
+      "text": "Anyone can take your coins",
+      "style": "red",
+      "say": "anyone can take"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "And it's not just Bitcoin. Banks, governments, the padlock in your browser. Same math.",
+   "card": "ModelLineup",
+   "anchor_word": "not just bitcoin",
+   "emph": [
+    "Bitcoin",
+    "Banks",
+    "governments",
+    "padlock",
+    "browser",
+    "math"
+   ],
+   "props": {
+    "layout": "tiles",
+    "title": "Not just ~Bitcoin~",
+    "accent": "#F7931A",
+    "title_size": 78,
+    "items": [
+     {
+      "name": "Banks",
+      "mark": "icon:landmark",
+      "say": "banks"
+     },
+     {
+      "name": "Governments",
+      "mark": "icon:flag",
+      "say": "governments"
+     },
+     {
+      "name": "Your browser",
+      "mark": "icon:app-window",
+      "say": "the padlock"
+     }
+    ],
+    "swarm": {
+     "mark": "icon:lock",
+     "red_say": "same math"
+    },
+    "chips": [
+     {
+      "text": "Same math: RSA + elliptic curves",
+      "style": "red",
+      "size": 42,
+      "say": "same math"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "The catch: the government says there's no immediate, widespread threat.",
+   "card": "QuoteCard",
+   "anchor_word": "the catch",
+   "emph": [
+    "catch",
+    "immediate",
+    "widespread"
+   ],
+   "props": {
+    "badge": {
+     "text": "~The catch~",
+     "style": "white"
+    },
+    "quotes": [
+     {
+      "text": "“…do not present an immediate and widespread threat…”",
+      "sync": true,
+      "at": 0.5,
+      "size": 50,
+      "tick_say": "no immediate",
+      "sfx": "ding",
+      "label": "Joint statement · ONCD, NSA and CISA · 2 Dec 2026"
+     }
+    ],
+    "proof": {
+     "src": "public/bitcoin124/s3.png",
+     "crop": [
+      520,
+      862,
+      620,
+      86
+     ],
+     "w": 803,
+     "url": "whitehouse.gov · Encryption-Statement.pdf",
+     "at": 0.5,
+     "rects": [
+      {
+       "r": [
+        775,
+        908,
+        332,
+        22
+       ],
+       "say": "no immediate"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "spoken": "Or as Elon put it, your Bitcoin is safe. For now.",
+   "card": "QuoteCard",
+   "anchor_word": "or as elon",
+   "emph": [
+    "Elon",
+    "Bitcoin",
+    "safe",
+    "now"
+   ],
+   "props": {
+    "kicker": "Or as Elon put it…",
+    "sticker": {
+     "src": "public/bitcoin124/elon1-cut.png",
+     "pos": "right",
+     "x": 566,
+     "y": 70,
+     "w": 330,
+     "rot": 4,
+     "from": [
+      440,
+      30
+     ],
+     "at": 0.08
+    },
+    "quotes": [
+     {
+      "who": "Elon Musk",
+      "handle": "@elonmusk",
+      "avatar": "public/bitcoin124/elon1-cut.png",
+      "sync": true,
+      "say": "your bitcoin is safe",
+      "size": 78,
+      "text": "Ur *BTC* is safe",
+      "after": "(for now)",
+      "after_say": "for now",
+      "label": "Quote card · post on X, as reported by Wccftech"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Follow RR for more.",
+   "card": "EndCard",
+   "anchor_word": "follow rr",
+   "emph": [
+    "FOLLOW"
+   ],
+   "props": {
+    "title": "AI news that\nactually matters",
+    "press_say": "for more"
+   }
+  }
+ ]
+}

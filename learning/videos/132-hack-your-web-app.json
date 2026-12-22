@@ -1,0 +1,19 @@
+{
+ "id": "132",
+ "slug": "132-hack-your-web-app",
+ "date": "2026-12-09",
+ "format": "Faceless reel template (tools/faceless), dark, Kokoro af_heart 1.2",
+ "settings": {"bed_gap_lu": 21.3, "mix_lufs": -14.2, "true_peak_dbtp": -2.0, "duration_s": 50.37, "beats": 11},
+ "decisions": [
+  {"what": "Script rows over 8 s split at sentence ends into separate beats (11 beats from 6 rows)", "measure": "longest beat 6.7 s; stills > 2 s: 0"},
+  {"what": "Flow card reused for the prompt-injection beat: attack arrow = hidden instruction, forward arrow = data out, go dot hidden (go_at 99)", "measure": "no bespoke card needed"},
+  {"what": "Brand marks not in logos.ts (Stripe, Vercel) used as img:assets/*.svg recoloured, no code change", "measure": "Simple Icons SVG, fill set"},
+  {"what": "Doc captures via headless system Chrome (playwright channel=chrome), 460 CSS px at DPR 2", "measure": "bundled chromium not installed"}
+ ],
+ "problems": [
+  {"p": "stamps at x 300 / 640 in card space crossed the right rail (QA 830 px / 306 px)", "fix": "stamp x <= 600 and size <= 70 for wide words"},
+  {"p": "trifecta ProofPlate + title + chips overfull, stack scaled down", "fix": "tighter crop (1230x760) + chip_size 28 in a row"},
+  {"p": "re-run auto-numbers V2", "fix": "renamed clean render to V1 (first pass was a seconds-old QA fail) and re-synced tracker"}
+ ],
+ "verdict": "RGP self-check passed; pending QA lead"
+}

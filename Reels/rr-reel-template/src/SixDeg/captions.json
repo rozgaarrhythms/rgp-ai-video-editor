@@ -1,0 +1,839 @@
+{
+"captions": [
+{
+"text": "So,",
+"start": 0.0,
+"end": 0.56
+},
+{
+"text": "I",
+"start": 0.82,
+"end": 1.0
+},
+{
+"text": "am",
+"start": 1.0,
+"end": 1.12
+},
+{
+"text": "getting",
+"start": 1.12,
+"end": 1.3
+},
+{
+"text": "a",
+"start": 1.3,
+"end": 1.52
+},
+{
+"text": "bit",
+"start": 1.52,
+"end": 1.52
+},
+{
+"text": "crazy",
+"start": 1.52,
+"end": 1.84
+},
+{
+"text": "right",
+"start": 1.84,
+"end": 2.04
+},
+{
+"text": "now.",
+"start": 2.04,
+"end": 2.52
+},
+{
+"text": "Let's",
+"start": 2.54,
+"end": 2.96
+},
+{
+"text": "say,",
+"start": 2.96,
+"end": 3.44
+},
+{
+"text": "I",
+"start": 4.12,
+"end": 4.12
+},
+{
+"text": "have",
+"start": 4.12,
+"end": 4.26
+},
+{
+"text": "Six",
+"start": 4.26,
+"end": 4.64
+},
+{
+"text": "Degrees",
+"start": 4.64,
+"end": 5.02
+},
+{
+"text": "of",
+"start": 5.02,
+"end": 5.3
+},
+{
+"text": "automated",
+"start": 5.3,
+"end": 5.9
+},
+{
+"text": "social",
+"start": 5.9,
+"end": 6.74
+},
+{
+"text": "media",
+"start": 6.74,
+"end": 7.08
+},
+{
+"text": "pipeline",
+"start": 7.08,
+"end": 7.48
+},
+{
+"text": "in",
+"start": 7.48,
+"end": 8.04
+},
+{
+"text": "Six",
+"start": 8.04,
+"end": 8.04
+},
+{
+"text": "Degrees,",
+"start": 8.04,
+"end": 8.16
+},
+{
+"text": "Six",
+"start": 8.64,
+"end": 9.18
+},
+{
+"text": "Degrees",
+"start": 9.18,
+"end": 9.5
+},
+{
+"text": "is",
+"start": 9.5,
+"end": 9.68
+},
+{
+"text": "the",
+"start": 9.68,
+"end": 9.84
+},
+{
+"text": "name",
+"start": 9.84,
+"end": 10.0
+},
+{
+"text": "of",
+"start": 10.0,
+"end": 10.18
+},
+{
+"text": "the",
+"start": 10.18,
+"end": 10.32
+},
+{
+"text": "CEO",
+"start": 10.32,
+"end": 10.52
+},
+{
+"text": "that",
+"start": 10.52,
+"end": 10.72
+},
+{
+"text": "I",
+"start": 10.72,
+"end": 10.82
+},
+{
+"text": "have",
+"start": 10.82,
+"end": 11.14
+},
+{
+"text": "given.",
+"start": 11.14,
+"end": 11.56
+},
+{
+"text": "Basically",
+"start": 11.76,
+"end": 12.14
+},
+{
+"text": "different",
+"start": 12.14,
+"end": 12.92
+},
+{
+"text": "Claude",
+"start": 12.92,
+"end": 13.24
+},
+{
+"text": "Code",
+"start": 13.24,
+"end": 13.52
+},
+{
+"text": "sessions",
+"start": 13.52,
+"end": 14.2
+},
+{
+"text": "are",
+"start": 14.2,
+"end": 14.48
+},
+{
+"text": "given.",
+"start": 14.48,
+"end": 14.62
+},
+{
+"text": "It",
+"start": 15.08,
+"end": 15.54
+},
+{
+"text": "can",
+"start": 15.54,
+"end": 15.74
+},
+{
+"text": "also",
+"start": 15.74,
+"end": 16.0
+},
+{
+"text": "talk",
+"start": 16.0,
+"end": 16.3
+},
+{
+"text": "to",
+"start": 16.3,
+"end": 16.52
+},
+{
+"text": "other",
+"start": 16.52,
+"end": 16.94
+},
+{
+"text": "LLMs",
+"start": 16.94,
+"end": 17.48
+},
+{
+"text": "you",
+"start": 17.48,
+"end": 17.62
+},
+{
+"text": "have",
+"start": 17.62,
+"end": 17.76
+},
+{
+"text": "connected.",
+"start": 17.76,
+"end": 17.98
+},
+{
+"text": "For",
+"start": 18.2,
+"end": 18.3
+},
+{
+"text": "example,",
+"start": 18.3,
+"end": 18.62
+},
+{
+"text": "if",
+"start": 18.62,
+"end": 18.62
+},
+{
+"text": "you",
+"start": 18.62,
+"end": 18.9
+},
+{
+"text": "have",
+"start": 18.9,
+"end": 18.96
+},
+{
+"text": "a",
+"start": 18.96,
+"end": 18.96
+},
+{
+"text": "token,",
+"start": 18.96,
+"end": 18.96
+},
+{
+"text": "I",
+"start": 19.36,
+"end": 19.74
+},
+{
+"text": "have",
+"start": 19.74,
+"end": 19.86
+},
+{
+"text": "Antigravity,",
+"start": 19.86,
+"end": 20.44
+},
+{
+"text": "so",
+"start": 20.64,
+"end": 20.84
+},
+{
+"text": "it",
+"start": 20.84,
+"end": 20.96
+},
+{
+"text": "can",
+"start": 20.96,
+"end": 21.14
+},
+{
+"text": "talk",
+"start": 21.14,
+"end": 21.32
+},
+{
+"text": "to",
+"start": 21.32,
+"end": 21.56
+},
+{
+"text": "that",
+"start": 21.56,
+"end": 21.76
+},
+{
+"text": "also.",
+"start": 21.76,
+"end": 22.14
+},
+{
+"text": "So,",
+"start": 22.34,
+"end": 22.34
+},
+{
+"text": "I",
+"start": 22.52,
+"end": 22.52
+},
+{
+"text": "have",
+"start": 22.52,
+"end": 22.7
+},
+{
+"text": "a",
+"start": 22.7,
+"end": 22.82
+},
+{
+"text": "screen",
+"start": 22.82,
+"end": 23.14
+},
+{
+"text": "on",
+"start": 23.14,
+"end": 23.3
+},
+{
+"text": "this",
+"start": 23.3,
+"end": 23.66
+},
+{
+"text": "side,",
+"start": 23.66,
+"end": 23.92
+},
+{
+"text": "basically",
+"start": 23.98,
+"end": 24.86
+},
+{
+"text": "there",
+"start": 24.86,
+"end": 25.84
+},
+{
+"text": "is",
+"start": 25.84,
+"end": 26.04
+},
+{
+"text": "a",
+"start": 26.04,
+"end": 26.28
+},
+{
+"text": "chat",
+"start": 26.28,
+"end": 26.52
+},
+{
+"text": "which",
+"start": 26.52,
+"end": 27.0
+},
+{
+"text": "I",
+"start": 27.0,
+"end": 27.16
+},
+{
+"text": "have",
+"start": 27.16,
+"end": 27.36
+},
+{
+"text": "named",
+"start": 27.36,
+"end": 27.56
+},
+{
+"text": "as",
+"start": 27.56,
+"end": 27.8
+},
+{
+"text": "thumbnail",
+"start": 27.8,
+"end": 28.1
+},
+{
+"text": "designer.",
+"start": 28.1,
+"end": 28.42
+},
+{
+"text": "So,",
+"start": 28.42,
+"end": 28.94
+},
+{
+"text": "RR,",
+"start": 29.52,
+"end": 29.6
+},
+{
+"text": "Content",
+"start": 29.84,
+"end": 30.04
+},
+{
+"text": "Repository",
+"start": 30.04,
+"end": 30.62
+},
+{
+"text": "is",
+"start": 30.62,
+"end": 30.9
+},
+{
+"text": "the",
+"start": 30.9,
+"end": 31.1
+},
+{
+"text": "CEO.",
+"start": 31.1,
+"end": 31.42
+},
+{
+"text": "His",
+"start": 31.64,
+"end": 31.86
+},
+{
+"text": "name",
+"start": 31.86,
+"end": 32.04
+},
+{
+"text": "is",
+"start": 32.04,
+"end": 32.42
+},
+{
+"text": "Six",
+"start": 32.42,
+"end": 32.74
+},
+{
+"text": "Degrees,",
+"start": 32.74,
+"end": 33.0
+},
+{
+"text": "but",
+"start": 33.26,
+"end": 33.26
+},
+{
+"text": "the",
+"start": 33.26,
+"end": 33.36
+},
+{
+"text": "thumbnail",
+"start": 33.36,
+"end": 33.58
+},
+{
+"text": "designer",
+"start": 33.58,
+"end": 33.96
+},
+{
+"text": "has",
+"start": 33.96,
+"end": 34.12
+},
+{
+"text": "triggered",
+"start": 34.12,
+"end": 34.32
+},
+{
+"text": "the",
+"start": 34.32,
+"end": 34.54
+},
+{
+"text": "CEO.",
+"start": 34.54,
+"end": 35.32
+},
+{
+"text": "And",
+"start": 35.7,
+"end": 35.94
+},
+{
+"text": "as",
+"start": 35.94,
+"end": 36.14
+},
+{
+"text": "a",
+"start": 36.14,
+"end": 36.28
+},
+{
+"text": "message,",
+"start": 36.28,
+"end": 36.6
+},
+{
+"text": "I",
+"start": 37.08,
+"end": 37.12
+},
+{
+"text": "told",
+"start": 37.12,
+"end": 37.38
+},
+{
+"text": "the",
+"start": 37.38,
+"end": 37.38
+},
+{
+"text": "CEO",
+"start": 37.38,
+"end": 37.66
+},
+{
+"text": "that",
+"start": 37.66,
+"end": 38.0
+},
+{
+"text": "he",
+"start": 38.0,
+"end": 38.46
+},
+{
+"text": "is",
+"start": 38.46,
+"end": 38.46
+},
+{
+"text": "going",
+"start": 38.46,
+"end": 38.46
+},
+{
+"text": "to",
+"start": 38.46,
+"end": 38.58
+},
+{
+"text": "log",
+"start": 38.58,
+"end": 38.58
+},
+{
+"text": "in",
+"start": 38.58,
+"end": 38.62
+},
+{
+"text": "to",
+"start": 38.62,
+"end": 38.62
+},
+{
+"text": "the",
+"start": 38.62,
+"end": 38.62
+},
+{
+"text": "Chrome",
+"start": 38.62,
+"end": 38.62
+},
+{
+"text": "login,",
+"start": 38.62,
+"end": 39.04
+},
+{
+"text": "he",
+"start": 39.86,
+"end": 40.0
+},
+{
+"text": "will",
+"start": 40.0,
+"end": 40.08
+},
+{
+"text": "get",
+"start": 40.08,
+"end": 40.16
+},
+{
+"text": "a",
+"start": 40.16,
+"end": 40.3
+},
+{
+"text": "thumbnail,",
+"start": 40.3,
+"end": 40.54
+},
+{
+"text": "and",
+"start": 40.62,
+"end": 41.62
+},
+{
+"text": "he",
+"start": 41.62,
+"end": 41.9
+},
+{
+"text": "will",
+"start": 41.9,
+"end": 41.92
+},
+{
+"text": "be",
+"start": 41.92,
+"end": 41.92
+},
+{
+"text": "able",
+"start": 41.92,
+"end": 42.06
+},
+{
+"text": "to",
+"start": 42.06,
+"end": 42.36
+},
+{
+"text": "set",
+"start": 42.36,
+"end": 42.48
+},
+{
+"text": "up",
+"start": 42.48,
+"end": 42.58
+},
+{
+"text": "all",
+"start": 42.58,
+"end": 42.64
+},
+{
+"text": "the",
+"start": 42.64,
+"end": 42.64
+},
+{
+"text": "tabs.",
+"start": 42.64,
+"end": 42.64
+},
+{
+"text": "So,",
+"start": 43.84,
+"end": 44.16
+},
+{
+"text": "it",
+"start": 44.36,
+"end": 44.62
+},
+{
+"text": "took",
+"start": 44.62,
+"end": 44.76
+},
+{
+"text": "me",
+"start": 44.76,
+"end": 44.9
+},
+{
+"text": "a",
+"start": 44.9,
+"end": 44.96
+},
+{
+"text": "lot",
+"start": 44.96,
+"end": 45.08
+},
+{
+"text": "of",
+"start": 45.08,
+"end": 45.22
+},
+{
+"text": "time",
+"start": 45.22,
+"end": 45.52
+},
+{
+"text": "to",
+"start": 45.52,
+"end": 45.8
+},
+{
+"text": "set",
+"start": 45.8,
+"end": 45.96
+},
+{
+"text": "up",
+"start": 45.96,
+"end": 46.14
+},
+{
+"text": "all",
+"start": 46.14,
+"end": 46.28
+},
+{
+"text": "of",
+"start": 46.28,
+"end": 46.74
+},
+{
+"text": "this",
+"start": 46.74,
+"end": 46.92
+},
+{
+"text": "and",
+"start": 46.92,
+"end": 47.22
+},
+{
+"text": "see",
+"start": 47.22,
+"end": 47.78
+},
+{
+"text": "actually",
+"start": 47.78,
+"end": 48.26
+},
+{
+"text": "my",
+"start": 48.26,
+"end": 48.46
+},
+{
+"text": "baby",
+"start": 48.46,
+"end": 48.7
+},
+{
+"text": "is",
+"start": 48.7,
+"end": 48.88
+},
+{
+"text": "working",
+"start": 48.88,
+"end": 49.1
+},
+{
+"text": "it",
+"start": 49.1,
+"end": 49.28
+},
+{
+"text": "together.",
+"start": 49.28,
+"end": 49.48
+}
+]
+}

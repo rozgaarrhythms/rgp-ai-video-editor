@@ -1,0 +1,103 @@
+{
+  "id": "011-apple-design-playbook",
+  "type": 5,
+  "brand": "RR",
+  "date": "2026-10-04",
+  "runtime_s": 23.567,
+  "source": {
+    "clips": 1,
+    "resolution": "1920x1080 HEVC talking head only",
+    "orientation": "landscape",
+    "camera": "Manvendra's own cut, 30 fps, 19.99 s, digital punch-ins at 2.17, 2.97, 6.00, 9.10, 10.00, 12.47, 15.40, 17.63",
+    "room": "Manvendra's pink set, sticky notes, desk, lamp, plant",
+    "framing": "Apple Vision at 4 fps: face width 300 (wide), 450 (close), 690 (closest, 12.47-15.40)",
+    "audio": "untouched, no music in source",
+    "note": "no b-roll: all proof is Playwright full-page captures of developer.apple.com"
+  },
+  "settings": {
+    "master": "1080x1920",
+    "beats": 9,
+    "beat_mean_s": 2.22,
+    "speaker_modes": [
+      "off",
+      "wide",
+      "square",
+      "tall"
+    ],
+    "reframe": "Type 7 Speaker with the new per-shot face track (Face.cuts + Face.track)",
+    "caption_px": 54,
+    "caption_max_chars": 28,
+    "music": "root bg-music.mp3, -19 dB, -9 dB over end screen",
+    "end_screen": "RREndScreenVertical 108 frames",
+    "sfx_cues": 0,
+    "mix_lufs": -16.5,
+    "graphic_font": "Plus Jakarta Sans",
+    "mux": "ffmpeg AAC from mix.wav onto stream-copied Remotion picture"
+  },
+  "decisions": [
+    {
+      "question": "which type for talking head only, a four-item list, a dressed room",
+      "measured": "same pink room as Melies; no b-roll; the subject is a website",
+      "chose": "Type 5, proof from Playwright captures of the pages the script names",
+      "why": "keep the room (never key a dressed set); the pages are the proof"
+    },
+    {
+      "question": "source already punches in; one face point mis-frames half the shots",
+      "measured": "face width jumps 300/450/690 px at 8 cuts found with scene score > 0.2",
+      "chose": "per-shot face track, 1 s moving average inside a shot, no interpolation across a cut",
+      "why": "follows him within a shot and jumps exactly on his cut, so the reframe never slides through a punch-in"
+    },
+    {
+      "question": "his cut lost 'Icon Composer' and the Design Awards setup line",
+      "measured": "transcript: 'Two, build app icons' and '...app style, inclusive design first'",
+      "chose": "restore both as No. 02 ICON COMPOSER and No. 04 DESIGN AWARDS on screen",
+      "why": "otherwise 'inclusive design first' arrives with no subject (the Melies precedent)"
+    },
+    {
+      "question": "'judged on inclusive design first' vs the Awards page",
+      "measured": "page lists Inclusivity as one of six equal categories",
+      "chose": "show the six categories with Inclusivity lit; caption says 'one of the six categories'",
+      "why": "never put a stronger claim on screen than the source makes"
+    },
+    {
+      "question": "how to show Liquid Glass as a mechanism, not a label",
+      "measured": "Apple's own icon grid is on the Icon Composer page",
+      "chose": "a lens that re-draws the grid under it magnified 1.22x with a specular rim, gliding across",
+      "why": "refraction and lift are what the material does"
+    },
+    {
+      "question": "Manvendra's light-mode experiment: halftone, technical poster, graph paper, collage, offset print shadows, mustard or red",
+      "measured": "#F0313D fails on cream (2.9:1); RR has no light print style yet",
+      "chose": "two-colour bulletin, ink + #CF2029 on #EFEADD graph paper; all pictures monochrome halftone, colour only inside the Liquid Glass lens; V1 beats untouched (AppleDesignLight)",
+      "why": "red keeps the brand and gives a true two-colour screen print; colour-through-glass makes the material the subject"
+    }
+  ],
+  "problems": [
+    {
+      "what": "caption split 'app's style,' across two lines",
+      "cause": "FIX lengthened 'app style' past the 26-char limit",
+      "fix": "28-char limit for this video, commas break after 2 words"
+    },
+    {
+      "what": "Photos icon crop carried the app toolbar strip",
+      "cause": "crop guessed from a 3x downscale",
+      "fix": "re-crop to the tile on the full-res capture and check the PNG before use"
+    },
+    {
+      "what": "awards window touched the DESIGN AWARDS label",
+      "cause": "window x 400 against a 34px label ending near x 390",
+      "fix": "window to x 450"
+    },
+    {
+      "what": "paper grain multiplied over the RR end screen (diff 1.06 vs 0.87)",
+      "cause": "end screen Sequence rendered inside the paper stage",
+      "fix": "end screen outside the PaperStage"
+    },
+    {
+      "what": "V2-light printed Manvendra in black and white for the whole video; grid too visible",
+      "cause": "monochrome applied to the speaker globally to fit the print look; graph lines at 11%/5% ink",
+      "fix": "V3-light: mono halftone on him for the hook only, colour from his return at 8.78 (off screen during the switch); grid 5%/2.5%"
+    }
+  ],
+  "verdict": "Manvendra: approved V1 (4 Oct 2026); liked V2-light's opening but not B&W him throughout, V3-light awaiting review"
+}

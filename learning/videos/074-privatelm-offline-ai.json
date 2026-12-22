@@ -1,0 +1,13 @@
+{
+ "type": "011 Apple Design build via tools/type7/reel.py, live GitHub proof plates (070 capture.py)",
+ "date": "2026-11-23", "id": "074-privatelm-offline-ai", "runtime_s": 17.73, "verdict": "V1 at QA lead gate",
+ "source": {"clips": 4, "resolution": "Flow AI clone 1080p 24 fps", "audio": "clone voice"},
+ "settings": {"silence_db": -38, "silence_d": 0.25, "beats": 5, "spoken_s": 14.13},
+ "decisions": [
+  {"question": "Keyword CTA when Flow refuses a spoken 'comment the word X'", "measured": "Flow filter, 3 tries", "chose": "voice says 'leave a comment', the comment box types OFFLINE on screen, CAPTION.md says Comment OFFLINE"},
+  {"question": "Repo About mentions 'uncensored'", "measured": "Manvendra dropped the word from the script", "chose": "never show that line; plates anchored on README sentences instead"}
+ ],
+ "problems": [
+  {"problem": "Re-running capture.py moved the gh-top plate", "cause": "needle 'PrivateLM' matched a later mention", "fix": "anchor on a unique sentence ('A production-ready, cross-platform AI chat client')"}
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "124",
+ "slug": "124-bitcoin-six-words",
+ "date": "2026-12-08",
+ "format": "Motion Builder fullCards, dark, faceless AI VO (Kokoro af_heart)",
+ "settings": {
+  "bed_gap_lu": 21,
+  "mix_target_lufs": -14,
+  "limit_db": -3.0,
+  "voice_comp": "acompressor threshold 0.015 ratio 3 attack 2 release 90",
+  "caption_words": 3
+ },
+ "decisions": [
+  {
+   "what": "voice compressor before mix instead of limiter-only loudness",
+   "measure": "Kokoro PLR 18.6 dB; limiter-only needed >6 dB on 23.6% of 10 ms windows, with comp 0.8%"
+  },
+  {
+   "what": "limiter -3 dBFS",
+   "measure": "-2 dBFS gave -1.1 dBTP after AAC; -3 gives -1.9 dBTP"
+  },
+  {
+   "what": "Guardian (1 Dec) as DEC 1 proof, not the Anthropic page",
+   "measure": "s1 capture shows Published Jul 28, 2026"
+  }
+ ],
+ "problems": [
+  {
+   "p": "whisper heard Elon as 'Alain', Claude as 'clod', RR as 'our RAR'",
+   "fix": "caption_fix incl. multi-word keys"
+  },
+  {
+   "p": "visual research s4/s10 captured Cloudflare bot walls",
+   "fix": "code-drawn chart; Gizmodo paragraph as price proof"
+  },
+  {
+   "p": "primary source lists 9 signers (incl. Meta), VO says eight",
+   "fix": "flagged to QA lead; built per approved script"
+  }
+ ],
+ "verdict": "pending QA"
+}

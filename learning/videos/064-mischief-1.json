@@ -1,0 +1,77 @@
+{
+ "type": "9 walk and talk (tools/walk/build.py)",
+ "date": "2026-11-12",
+ "source": {
+  "clips": 23,
+  "resolution": "3840x2160 HEVC 60 fps (two clips VFR), iPhone, rotation 90, bt709 SDR",
+  "orientation": "portrait selfie, handheld, walking outdoors under trees",
+  "room": "street, bright sky and leaves behind his head, navy sweatshirt, backpack, AirPods",
+  "audio": "phone mic, clips -15.2 to -18.8 LUFS before matching"
+ },
+ "verdict": "approved (Manvendra, 13 Nov 2026: 'Video is good'; asked for the style to be saved in the architecture)",
+ "id": "064-mischief-1",
+ "runtime_s": 131.8,
+ "settings": {
+  "master": "1080x1920, base layer joined at 1296x2304 for punch-in headroom",
+  "takes": "16 of 23 clips kept, 47 pieces, 178 s raw to 128.2 s",
+  "silence_trim": "energy threshold per clip, pad 0.08 s before and 0.12 s after, gaps under 0.14 s kept",
+  "exposure": "per-clip gamma to a face luma of 118 (0.91 to 1.16), saturation 1.06, contrast 1.03",
+  "loudness": "per-clip gain to -17 LUFS, no other processing; master +1.5 dB",
+  "music": "bg-music.mp3, bed 12.0 LU under voice",
+  "cues": "135 in 128 s, levels baked per sound class",
+  "mix_lufs": -19.8,
+  "graphic_font": "Plus Jakarta Sans",
+  "captions": "Jakarta 500 46 px white at y 290, 16 chars, 2 to 3 words, hidden under inserts",
+  "framing": "wide 1.0, tight 1.07 to 1.12, creep 0.6% a second",
+  "sync": "0 ms at six points after alimiter latency=1 (5 ms late without it)"
+ },
+ "decisions": [
+  {
+   "question": "Where do word timings come from when the cut has 47 joins",
+   "measured": "per-clip transcripts carried through the EDL put 30 of 361 words more than 0.08 s off (up to 0.6 s) where whisper had placed a word inside a removed silence",
+   "chose": "text from each clip's own transcript, clock corrected against whisper on the joined voice"
+  },
+  {
+   "question": "How tight can a punch-in go on selfie footage",
+   "measured": "at 1.17 his face filled the frame chin to hairline; at 1.10 it reads as a punch",
+   "chose": "cap tight at 1.12"
+  },
+  {
+   "question": "Proof captures at desktop or phone width",
+   "measured": "1080 CSS px capture shown at 9:16 put body text near 14 px on screen; 640 CSS px puts it near 22 px",
+   "chose": "640 wide, page placed x 70 to 940"
+  },
+  {
+   "question": "Caption legibility over a bright sky",
+   "measured": "thin white 400 with a shadow vanished over leaves in two of four test stills",
+   "chose": "weight 500 plus a soft radial dark bloom behind the line"
+  },
+  {
+   "question": "Music level with a cue on every motion",
+   "measured": "18 LU under read as no music; 10 LU is the level of the cue-light reels",
+   "chose": "12 LU under"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Voice silent from 77 s to the end in the first mix, and in the tail of several earlier pieces",
+   "cause": "-ss after -i: afade out st=<piece length> was applied on the clip's own clock, muting everything past that point of the clip",
+   "fix": "-ss before -i; build.py voice rebuilds the track and reports silent pieces; caught by r=nan in the sync check, not by eye"
+  },
+  {
+   "problem": "Card type drifted left of x 80",
+   "cause": "the camera creep scaled outward from the card centre and the drift only ever moved one way",
+   "fix": "creep now ends at exactly 100% and the drift is centred on the card's midpoint"
+  },
+  {
+   "problem": "Several clips begin mid-word",
+   "cause": "he starts talking as he taps record",
+   "fix": "none possible in the edit; captions carry the full sentence. Ask for a one-second beat before the first word"
+  },
+  {
+   "problem": "A still taken exactly on a caption boundary showed no caption",
+   "cause": "captions fade in over 0.07 s from their start time",
+   "fix": "not a bug; check stills a tenth of a second later"
+  }
+ ]
+}

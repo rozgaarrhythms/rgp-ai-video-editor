@@ -1,0 +1,903 @@
+{
+ "id": "126tpl",
+ "slug": "126-nano-banana-3-tpl",
+ "title": "Nano Banana 3 vs EVERYONE",
+ "dark": true,
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.2,
+  "gap": 0.22
+ },
+ "keyword": "BANANA",
+ "credits": [
+  "Demo footage: Google, Google DeepMind."
+ ],
+ "fix": {
+  "2 .5": "2.5",
+  "2 .6": "2.6",
+  "Higgs Field": "Higgsfield",
+  "colors": "colours",
+  "gray": "grey",
+  "$0 .03": "$0.03",
+  "text code": "hex code"
+ },
+ "caption": {
+  "body": "Google just dropped Nano Banana 3 🍌 Tap any object to edit just that, split images into layers, exact hex colours, live editable text, real transparent PNGs. Free in the Gemini app, live in Google Flow, and about $0.034 per 1K image on the API (half Nano Banana 2's 1K price).\n\nSo we tested it against Nano Banana 2, Nano Banana Pro, GPT Image 2.5 and GPT Image 2.6: same prompts, same settings, 45 jobs on launch day.\n✅ Real transparent stickers (NB2 and Pro paint a fake checkerboard)\n✅ Most precise object swap, fastest, cheapest on Higgsfield (1.75 credits)\n❌ Furthest from an exact hex colour, one of Google's headline claims\n❌ 3 of 12 jobs failed on launch day\n\nOur take: Google's best image model yet. GPT Image 2.6 still edges it on photos and exact colour.\n\nComment BANANA and I'll send every prompt plus the full report with all the images.",
+  "keywords": [
+   "Nano Banana 3",
+   "Gemini image model",
+   "GPT Image 2.6",
+   "AI image test",
+   "Google Flow"
+  ],
+  "hashtags": [
+   "nanobanana",
+   "gemini",
+   "googleflow",
+   "gptimage",
+   "aiimage",
+   "aitools"
+  ]
+ },
+ "beats": [
+  {
+   "spoken": "Google launched Nano Banana 3, and they say it's their best image model yet. We put it against Nano Banana 2, Pro, and GPT Image two point five and two point six. Same prompts, same settings.",
+   "card": "ModelLineup",
+   "anchor_word": "Google launched",
+   "emph": [
+    "Google",
+    "Banana",
+    "best",
+    "Nano",
+    "GPT",
+    "2.5",
+    "Same"
+   ],
+   "props": {
+    "title": "Nano Banana 3\nvs *EVERYONE*",
+    "title_size": 102,
+    "media": {
+     "src": "public/nanobanana126/gdm_hook.mp4",
+     "credit": "Launch film: Google DeepMind",
+     "dim_say": "we put it against",
+     "chip": {
+      "text": "\"our best image model yet\" · Google",
+      "say": "best image model yet",
+      "until_say": "we put it against"
+     }
+    },
+    "items": [
+     {
+      "name": "Nano Banana 2",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "say": "against nano banana 2"
+     },
+     {
+      "name": "Nano Banana Pro",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "say": "pro and gpt"
+     },
+     {
+      "name": "Nano Banana 3",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "hero": true,
+      "say": "we put it against",
+      "sfx": "thud"
+     },
+     {
+      "name": "GPT Image 2.5",
+      "mark": "logo:openai",
+      "say": "gpt image two point five",
+      "sfx": "pop"
+     },
+     {
+      "name": "GPT Image 2.6",
+      "mark": "logo:openai",
+      "say": "and two point six",
+      "sfx": "pop"
+     }
+    ],
+    "chips": [
+     {
+      "text": "same prompts · same settings",
+      "say": "same prompts"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "First, what's new. Rename the text on a soda can, and the new word still wraps around the metal.",
+   "card": "DemoClip",
+   "anchor_word": "first what's new",
+   "emph": [
+    "new",
+    "soda",
+    "wraps",
+    "metal"
+   ],
+   "props": {
+    "title": "What's *new*",
+    "media": {
+     "src": "public/nanobanana126/soda.mp4",
+     "credit": "Demo: Google"
+    },
+    "chips": [
+     {
+      "text": "Rename text: SOAP → ~SODA~",
+      "say": "rename the text"
+     },
+     {
+      "text": "still wraps around the metal",
+      "style": "red",
+      "say": "still wraps around"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Tap any object and change only that.",
+   "card": "DemoClip",
+   "anchor_word": "tap any object",
+   "emph": [
+    "object",
+    "only"
+   ],
+   "props": {
+    "title": "Tap any *object*",
+    "media": {
+     "src": "public/nanobanana126/fashion.mp4",
+     "from": 1.0,
+     "aspect": 2.458,
+     "credit": "Demo: Google"
+    },
+    "chips": [
+     {
+      "text": "edit one thing in the photo",
+      "at": 0.3
+     },
+     {
+      "text": "change only that",
+      "style": "red",
+      "say": "change only that"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Split a flat picture into layers.",
+   "card": "DemoClip",
+   "anchor_word": "split a flat",
+   "emph": [
+    "Split",
+    "layers"
+   ],
+   "props": {
+    "title": "Split into *layers*",
+    "media": {
+     "src": "public/nanobanana126/gdm_layers.mp4",
+     "from": 0.6,
+     "credit": "Demo: Google"
+    },
+    "chips": [
+     {
+      "text": "one flat picture → separate layers",
+      "say": "into layers"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Pick colours by exact hex code.",
+   "card": "DemoClip",
+   "anchor_word": "pick colours by",
+   "emph": [
+    "colours",
+    "hex"
+   ],
+   "props": {
+    "title": "Exact *hex* colours & type",
+    "media": {
+     "src": "public/nanobanana126/refl.mp4",
+     "from": 5.6,
+     "credit": "Demo: Google"
+    },
+    "chips": [
+     {
+      "text": "GAMBIT → ~KNIGHT~, live text",
+      "at": 0.2
+     },
+     {
+      "text": "pick by hex code",
+      "style": "red",
+      "mark": "#00A3FF",
+      "say": "exact hex code"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "It's free in the Gemini app, and it's live in Google Flow. Through the API, about three cents an image, half the price of Nano Banana 2.",
+   "card": "StatBoard",
+   "anchor_word": "it's free in",
+   "emph": [
+    "free",
+    "live",
+    "Google",
+    "API",
+    "cents",
+    "$0.03",
+    "half",
+    "Nano"
+   ],
+   "props": {
+    "media": {
+     "src": "public/nanobanana126/flow.mp4",
+     "from": 8.0,
+     "credit": "Demo: Google Flow, new Image Editor"
+    },
+    "rows": [
+     {
+      "label": "Gemini app",
+      "value": "FREE",
+      "value_style": "green",
+      "at": 0.2
+     },
+     {
+      "label": "Google Flow",
+      "value": "LIVE",
+      "value_style": "green",
+      "say": "live in google flow"
+     },
+     {
+      "label": "API · Nano Banana 3 (1K)",
+      "value": "$0.034",
+      "note": "per image",
+      "hero": true,
+      "say": "through the api",
+      "count": {
+       "to": 0.034,
+       "decimals": 3,
+       "prefix": "$",
+       "say": "three cents an image",
+       "sfx": "count"
+      }
+     },
+     {
+      "label": "Nano Banana 2 (1K)",
+      "value": "$0.067",
+      "note": "reported",
+      "say": "half the price"
+     }
+    ],
+    "ring": {
+     "rows": [
+      2,
+      3
+     ],
+     "say": "half the price",
+     "chip": "½ the price, both at 1K"
+    }
+   }
+  },
+  {
+   "spoken": "Those are Google's demos. Here's what our test found.",
+   "card": "StampCut",
+   "anchor_word": "those are google's",
+   "emph": [
+    "demos",
+    "test"
+   ],
+   "props": {
+    "before": {
+     "title": "Google's demos",
+     "media": {
+      "src": "public/nanobanana126/soda.mp4",
+      "from": 3.0,
+      "credit": "Demo: Google"
+     }
+    },
+    "grid": [
+     "public/nanobanana126/grid_0.jpg",
+     "public/nanobanana126/grid_1.jpg",
+     "public/nanobanana126/grid_2.jpg",
+     "public/nanobanana126/grid_3.jpg",
+     "public/nanobanana126/grid_4.jpg",
+     "public/nanobanana126/grid_5.jpg",
+     "public/nanobanana126/grid_6.jpg",
+     "public/nanobanana126/grid_7.jpg",
+     "public/nanobanana126/grid_8.jpg"
+    ],
+    "stamp": {
+     "text": "OUR TEST",
+     "say": "here's what our test"
+    },
+    "caption": "45 jobs · 5 models · NB3 launch day"
+   }
+  },
+  {
+   "spoken": "Transparent stickers first. Nano Banana 2 and Pro just painted a grey checkerboard. Drop it on any background and the squares come with it. Nano Banana 3 gave a real transparent file.",
+   "card": "Verdict",
+   "anchor_word": "transparent stickers first",
+   "emph": [
+    "Transparent",
+    "Nano",
+    "checkerboard",
+    "squares",
+    "real"
+   ],
+   "props": {
+    "title": "Transparent *stickers*",
+    "stage": {
+     "color": "#CF2029",
+     "label": "any background"
+    },
+    "groups": [
+     {
+      "say": "nano banana 2 and pro",
+      "drop_say": "drop it on any",
+      "sfx": "whip",
+      "chip": {
+       "text": "a painted checkerboard, no alpha",
+       "say": "grey checkerboard"
+      },
+      "items": [
+       {
+        "img": "public/nanobanana126/sticker_nb2.png",
+        "label": "Nano Banana 2",
+        "verdict": "n",
+        "verdict_say": "squares come with",
+        "flat": true,
+        "sfx": "thud"
+       },
+       {
+        "img": "public/nanobanana126/sticker_pro.png",
+        "label": "NB Pro",
+        "verdict": "n",
+        "verdict_say": "squares come with",
+        "flat": true
+       }
+      ]
+     },
+     {
+      "say": "nano banana 3 gave",
+      "x": 250,
+      "dy": 30,
+      "chip": {
+       "text": "Nano Banana 3 · 58% transparent pixels",
+       "mark": "img:tools/faceless/examples/assets/banana.svg",
+       "say": "nano banana 3 gave"
+      },
+      "items": [
+       {
+        "img": "public/nanobanana126/sticker_nb3.png",
+        "verdict": "y",
+        "verdict_say": "real transparent file",
+        "sfx": "ding"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "We swapped a saxophone for a trumpet. Nano Banana 3 touched the least of everything else.",
+   "card": "BarRace",
+   "anchor_word": "we swapped a",
+   "emph": [
+    "saxophone",
+    "trumpet",
+    "Nano",
+    "least"
+   ],
+   "props": {
+    "title": "Swap one object",
+    "image": {
+     "a": "public/nanobanana126/swap_base.jpg",
+     "b": "public/nanobanana126/swap_nb3.jpg",
+     "say": "for a trumpet",
+     "label_a": "base: saxophone",
+     "label_b": "Nano Banana 3: trumpet"
+    },
+    "bars_title": "% of photo changed",
+    "format": {
+     "decimals": 1,
+     "suffix": "%"
+    },
+    "max": 5.2,
+    "ring_say": "touched the least",
+    "bars": [
+     {
+      "label": "NB3",
+      "value": 3.4,
+      "hero": true
+     },
+     {
+      "label": "NB2",
+      "value": 3.9
+     },
+     {
+      "label": "GPT 2.5",
+      "value": 4.5
+     },
+     {
+      "label": "Pro",
+      "value": 4.8
+     },
+     {
+      "label": "GPT 2.6",
+      "value": 5.2
+     }
+    ],
+    "chips": [
+     {
+      "text": "NB3 touched the least",
+      "style": "red",
+      "size": 34,
+      "say": "touched the least",
+      "sfx": "tick"
+     },
+     {
+      "text": "lower = the rest of the photo left alone",
+      "size": 26,
+      "say": "everything else"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "But when we asked for one exact blue, it landed furthest away.",
+   "card": "BarRace",
+   "anchor_word": "but when we asked",
+   "emph": [
+    "blue",
+    "furthest"
+   ],
+   "props": {
+    "swatch": "#00A3FF",
+    "title": "Asked for ~#00A3FF~",
+    "sub": "distance from the target colour · lower is better",
+    "sub_say": "one exact blue",
+    "format": {
+     "decimals": 1
+    },
+    "ring_say": "furthest away",
+    "bars": [
+     {
+      "label": "NB3",
+      "value": 51.4,
+      "hero": true,
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "thumb": "public/nanobanana126/cube_nb3.jpg"
+     },
+     {
+      "label": "NB2",
+      "value": 22.9,
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "thumb": "public/nanobanana126/cube_nb2.jpg"
+     },
+     {
+      "label": "Pro",
+      "value": 12.2,
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "thumb": "public/nanobanana126/cube_pro.jpg"
+     },
+     {
+      "label": "GPT 2.6",
+      "value": 8.6,
+      "mark": "logo:openai",
+      "thumb": "public/nanobanana126/cube_g26.jpg"
+     },
+     {
+      "label": "GPT 2.5",
+      "value": 7.3,
+      "mark": "logo:openai",
+      "thumb": "public/nanobanana126/cube_g25.jpg"
+     }
+    ],
+    "stamp": {
+     "text": "FURTHEST",
+     "say": "furthest away",
+     "x": 470,
+     "y": 136,
+     "size": 56,
+     "rot": -5
+    },
+    "note": {
+     "text": "Through the API. Google's app has its own Select tool.",
+     "say": "furthest away"
+    }
+   }
+  },
+  {
+   "spoken": "On Higgsfield it was the cheapest and the fastest.",
+   "card": "StatBoard",
+   "anchor_word": "on higgsfield it",
+   "emph": [
+    "Higgsfield",
+    "cheapest",
+    "fastest"
+   ],
+   "props": {
+    "title": "On *Higgsfield* (2K)",
+    "columns": [
+     {
+      "name": "Model",
+      "w": 300
+     },
+     {
+      "name": "Credits",
+      "w": 170
+     },
+     {
+      "name": "≈ $ on Plus",
+      "w": 170
+     },
+     {
+      "name": "Direct from maker",
+      "small": true
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Nano Banana 3",
+       "1.75",
+       "$0.086",
+       "$0.050 (2K)"
+      ],
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "hero": true
+     },
+     {
+      "cells": [
+       "Nano Banana 2",
+       "2",
+       "$0.098",
+       "$0.067 (1K)*"
+      ],
+      "mark": "img:tools/faceless/examples/assets/banana.svg"
+     },
+     {
+      "cells": [
+       "Nano Banana Pro",
+       "2",
+       "$0.098",
+       "$0.134 (1K)*"
+      ],
+      "mark": "img:tools/faceless/examples/assets/banana.svg"
+     },
+     {
+      "cells": [
+       "GPT Image 2.5",
+       "2.25",
+       "$0.111",
+       "tokens"
+      ],
+      "mark": "logo:openai"
+     },
+     {
+      "cells": [
+       "GPT Image 2.6",
+       "2",
+       "$0.098",
+       "tokens"
+      ],
+      "mark": "logo:openai"
+     }
+    ],
+    "hero_say": "the cheapest",
+    "foot": "Plus plan: $59 / 1,200 credits. * reported, not on Google's page. GPT: token priced.",
+    "stamp": {
+     "text": "CHEAPEST",
+     "say": "the cheapest",
+     "x": 430,
+     "y": 640,
+     "size": 48,
+     "rot": -6,
+     "sfx": "count"
+    },
+    "timer": {
+     "to": 30,
+     "label": "NB3 ~{v} s",
+     "sub": "median per image · fastest",
+     "say": "and the fastest",
+     "sfx": "tick"
+    }
+   }
+  },
+  {
+   "spoken": "But three of its twelve jobs failed on launch day.",
+   "card": "FailGrid",
+   "anchor_word": "but three of",
+   "emph": [
+    "three",
+    "12",
+    "failed"
+   ],
+   "props": {
+    "title": "Failed jobs",
+    "subject": {
+     "name": "Nano Banana 3",
+     "mark": "img:tools/faceless/examples/assets/banana.svg"
+    },
+    "total": 12,
+    "fails": [
+     3,
+     7,
+     10
+    ],
+    "say": "twelve jobs failed",
+    "sfx": "thud",
+    "others": [
+     {
+      "name": "Nano Banana 2",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "value": "0/8 failed"
+     },
+     {
+      "name": "Nano Banana Pro",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "value": "0/8 failed"
+     },
+     {
+      "name": "GPT Image 2.5",
+      "mark": "logo:openai",
+      "value": "0/8 failed"
+     },
+     {
+      "name": "GPT Image 2.6",
+      "mark": "logo:openai",
+      "value": "0/9 failed"
+     }
+    ],
+    "chips": [
+     {
+      "text": "Higgsfield API, launch day · 1 image + both SVG tries",
+      "style": "red",
+      "size": 30,
+      "say": "on launch day"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Early users are split. Some call it juicier than GPT. Others say GPT still looks more real.",
+   "card": "QuoteCard",
+   "anchor_word": "early users are",
+   "emph": [
+    "split",
+    "juicier",
+    "GPT",
+    "real"
+   ],
+   "props": {
+    "title": "Early users are *split*",
+    "quotes": [
+     {
+      "who": "@TimJayas",
+      "letter": "T",
+      "letter_bg": "#1D1D1D",
+      "say": "some call it juicier",
+      "hl_say": "some call it juicier",
+      "sfx": "pop",
+      "text": "\"nano banana looks so much ==juicier and tastier== while gpt still struggles with noise\"",
+      "label": "Quote card · post on X, pre-release Arena test"
+     },
+     {
+      "who": "A reply",
+      "letter": "↳",
+      "letter_bg": "#CF2029",
+      "say": "others say gpt",
+      "hl_say": "looks more real",
+      "sfx": "pop",
+      "text": "\"the GPT image looks ==more realistic==\"",
+      "label": "Quote card · reply on X"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Our take? The best image model Google has made. But for photos and exact colours, GPT Image two point six still edges it.",
+   "card": "Scoreboard",
+   "anchor_word": "our take",
+   "emph": [
+    "take",
+    "best",
+    "Google",
+    "photos",
+    "colours",
+    "GPT",
+    "edges"
+   ],
+   "props": {
+    "corner": "Our test",
+    "columns": [
+     {
+      "name": "NB2",
+      "mark": "img:tools/faceless/examples/assets/banana.svg"
+     },
+     {
+      "name": "NB Pro",
+      "mark": "img:tools/faceless/examples/assets/banana.svg"
+     },
+     {
+      "name": "NB3",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "hero": true
+     },
+     {
+      "name": "GPT 2.5",
+      "mark": "logo:openai"
+     },
+     {
+      "name": "GPT 2.6",
+      "mark": "logo:openai"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Text",
+      "cells": [
+       "y",
+       "y",
+       "y",
+       "y",
+       "y"
+      ]
+     },
+     {
+      "label": "Photorealism",
+      "cells": [
+       "y",
+       "y",
+       "y",
+       "y",
+       "w"
+      ]
+     },
+     {
+      "label": "Infographic",
+      "cells": [
+       "y",
+       "y",
+       "y",
+       "y",
+       "w"
+      ]
+     },
+     {
+      "label": "Real transparency",
+      "cells": [
+       "n",
+       "n",
+       "y",
+       "y",
+       "y"
+      ]
+     },
+     {
+      "label": "UI screenshot",
+      "cells": [
+       "y",
+       "warn",
+       "w",
+       "w",
+       "y"
+      ]
+     },
+     {
+      "label": "Swap (% changed)",
+      "cells": [
+       "3.9%",
+       "4.8%",
+       "3.4%!",
+       "4.5%",
+       "5.2%"
+      ]
+     },
+     {
+      "label": "Exact hex (dist.)",
+      "cells": [
+       "22.9",
+       "12.2",
+       "51.4?",
+       "7.3!",
+       "8.6"
+      ]
+     },
+     {
+      "label": "Editable SVG",
+      "cells": [
+       "n/a",
+       "n/a",
+       "n",
+       "n/a",
+       "w"
+      ]
+     },
+     {
+      "label": "Median time",
+      "cells": [
+       "39 s",
+       "36 s",
+       "30 s!",
+       "35 s",
+       "54 s"
+      ]
+     },
+     {
+      "label": "Credits / 2K",
+      "cells": [
+       "2",
+       "2",
+       "1.75!",
+       "2.25",
+       "2"
+      ]
+     },
+     {
+      "label": "Failed jobs",
+      "cells": [
+       "0/8",
+       "0/8",
+       "3/12?",
+       "0/8",
+       "0/9"
+      ]
+     }
+    ],
+    "highlight": [
+     {
+      "col": 2,
+      "say": "the best image model",
+      "until_say": "but for photos"
+     },
+     {
+      "col": 4,
+      "say": "but for photos"
+     }
+    ],
+    "chips": [
+     {
+      "text": "Google's best yet",
+      "style": "red",
+      "mark": "img:tools/faceless/examples/assets/banana.svg",
+      "say": "the best image model",
+      "sfx": "ding"
+     },
+     {
+      "text": "GPT 2.6: photos + colour",
+      "mark": "logo:openai",
+      "say": "but for photos"
+     }
+    ]
+   }
+  },
+  {
+   "spoken": "Leave a comment below, and I will share every prompt and the full report with you.",
+   "card": "CommentKeyword",
+   "anchor_word": "leave a comment",
+   "emph": [
+    "comment",
+    "prompt",
+    "report"
+   ],
+   "props": {
+    "word": "BANANA",
+    "mark": "img:tools/faceless/examples/assets/banana.svg",
+    "chips": [
+     {
+      "text": "every prompt",
+      "say": "every prompt",
+      "sfx": "tick"
+     },
+     {
+      "text": "+ the full test report",
+      "style": "red",
+      "say": "the full report"
+     }
+    ]
+   }
+  }
+ ]
+}

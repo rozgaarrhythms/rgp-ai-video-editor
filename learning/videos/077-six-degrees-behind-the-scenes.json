@@ -1,0 +1,55 @@
+{
+ "type": "Type 2 Yap (src/SixDeg, copy of src/Yap), Manvendra's own 4K take + 2 proof cutaways",
+ "date": "2026-11-24",
+ "id": "077-six-degrees-behind-the-scenes",
+ "runtime_s": 52.7,
+ "verdict": "V1 REJECTED by Manvendra 24 Nov 01:03: 'face is super zoomed', use Type 6 with him landscape + motion on top. V2 rebuilt as a band",
+ "source": {
+  "clips": 1,
+  "resolution": "4K 60 fps CFR landscape, tight head shot, pink room, face at 67% width",
+  "audio": "camera mic, -26.8 LUFS"
+ },
+ "settings": {
+  "crop": "1215x2160 @ x1953",
+  "silence_db": -32,
+  "min_silence": 0.22,
+  "pieces": 27,
+  "caption_y": 1450,
+  "level_db": 5,
+  "mix_lufs": -22.0
+ },
+ "decisions": [
+  {
+   "question": "Manvendra's chest-level caption rule on a tight head shot",
+   "measured": "chest starts below y ~1640, under IG UI",
+   "chose": "lowest safe line y 1450 (on the chin); flagged to the QA lead"
+  },
+  {
+   "question": "40-50 s from an 82.7 s ramble",
+   "measured": "49.1 s after cutting the 20 s page-list and 'but it's good'",
+   "chose": "content cut on whole lines, never speed"
+  }
+ ],
+ "problems": [
+  {
+   "problem": "Manvendra rejected V1: face super zoomed",
+   "cause": "4K landscape cropped 1215x2160 into a face-filling 9:16 (Type 2 yap), as the brief asked",
+   "fix": "NEVER crop Manvendra's landscape: keep 16:9 whole as a band (Type 5/6 lineage) with concept motion around it"
+  },
+  {
+   "problem": "yap_assemble audio ran 45 ms long over 27 pieces",
+   "cause": "off-grid cuts round video to frames but not audio",
+   "fix": "snap every cut to the 30 fps grid in yap_assemble.py (now 12 ms)"
+  },
+  {
+   "problem": "whisper small.en mangled the take (CO for QA lead, invented lines)",
+   "cause": "quiet, fast, mumbled speech",
+   "fix": "medium.en on the source and on the stage; captions from the stage transcript"
+  },
+  {
+   "problem": "cutout --person found nobody",
+   "cause": "it keeps the person under the image centre; he sat off-centre",
+   "fix": "measure from a frame by eye or crop first"
+  }
+ ]
+}

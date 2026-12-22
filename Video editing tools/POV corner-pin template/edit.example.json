@@ -1,0 +1,225 @@
+{
+ "prompt": "Awesome Design dot MD. DESIGN.md. Claude, Cursor, Apple, Tesla, Stripe, Ferrari, Nintendo.",
+ "accents": [
+  "Apple",
+  "Tesla",
+  "Nike",
+  "Stripe",
+  "Ferrari",
+  "Nintendo",
+  "DESIGN.md",
+  "free",
+  "brand",
+  "brand.",
+  "file",
+  "Claude",
+  "Cursor",
+  "130",
+  "2001",
+  "install",
+  "never",
+  "lookalike",
+  "comment",
+  "repo",
+  "template",
+  "you"
+ ],
+ "fix": {
+  "md": "DESIGN.md",
+  "design.md": "DESIGN.md"
+ },
+ "parts": {
+  "1A": {
+   "clip": "Raw/163_part1A.mp4",
+   "graphics": [
+    {
+     "text": [
+      [
+       "Generic AI site",
+       null
+      ],
+      [
+       "↓",
+       [
+        40,
+        170,
+        255
+       ]
+      ],
+      [
+       "billion dollar brand",
+       [
+        60,
+        255,
+        120
+       ]
+      ]
+     ],
+     "size": 92,
+     "y": 270
+    }
+   ],
+   "gain_db": 1.8
+  },
+  "1B": {
+   "clip": "Raw/163_part1B.mp4",
+   "graphics": [
+    {
+     "text": [
+      [
+       "Your AI,",
+       null
+      ],
+      [
+       "designing like",
+       null
+      ],
+      [
+       "Apple",
+       [
+        40,
+        170,
+        255
+       ]
+      ]
+     ],
+     "size": 104,
+     "y": 260
+    }
+   ],
+   "gain_db": 0.6
+  },
+  "2": {
+   "clip": "Raw/part2-redo.mp4",
+   "graphics": [
+    {
+     "image": "screen/p2-generic.png",
+     "y": 260,
+     "sub": "Fine. And nobody in particular.",
+     "sub_color": [
+      180,
+      180,
+      190
+     ]
+    }
+   ]
+  },
+  "3": {
+   "clip": "Raw/163_part3.mp4",
+   "kind": "pov",
+   "screen": "screen/p3-repo.mp4",
+   "screen_rate": 1.0,
+   "gain_db": -1.2
+  },
+  "4": {
+   "clip": "Raw/163_part4.mp4",
+   "kind": "pov",
+   "screen": "screen/p4-apple-designmd.mp4",
+   "screen_rate": 1.1,
+   "gain_db": -1.4
+  },
+  "5": {
+   "clip": "Raw/163_part5.mp4",
+   "kind": "pov",
+   "screen": "screen/p5-setup.mp4",
+   "screen_rate": 1.0
+  },
+  "6a": {
+   "clip": "Raw/163_part6a.mp4",
+   "graphics": [
+    {
+     "image": "frame:screen/p5-setup.mp4@1.0",
+     "y": 260,
+     "mark": "x",
+     "mark_at": 0.6,
+     "border": [
+      240,
+      49,
+      61
+     ],
+     "sub": "Tesla look, for a bakery",
+     "sub_color": [
+      240,
+      49,
+      61
+     ]
+    }
+   ],
+   "gain_db": 0.8
+  },
+  "6b": {
+   "clip": "Raw/163_part6b.mp4",
+   "graphics": [
+    {
+     "image": "screen/p6-own-brand.png",
+     "y": 260,
+     "mark": "v",
+     "mark_at": 0.6,
+     "border": [
+      40,
+      230,
+      110
+     ],
+     "sub": "Write your own DESIGN.md",
+     "sub_color": [
+      60,
+      255,
+      120
+     ]
+    }
+   ]
+  },
+  "7": {
+   "clip": "Raw/163_part7.mp4",
+   "graphics": [
+    {
+     "text": [
+      [
+       "COMMENT",
+       null
+      ],
+      [
+       "BRAND",
+       [
+        40,
+        170,
+        255
+       ]
+      ]
+     ],
+     "size": 150,
+     "y": 300,
+     "sub": "repo + blank template",
+     "sub_color": [
+      200,
+      200,
+      210
+     ]
+    }
+   ],
+   "gain_db": 2.3
+  }
+ },
+ "exports": {
+  "163A-awesome-design-md-V1": [
+   "1A",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6a",
+   "6b",
+   "7"
+  ],
+  "163B-awesome-design-md-V1": [
+   "1B",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6a",
+   "6b",
+   "7"
+  ]
+ }
+}
